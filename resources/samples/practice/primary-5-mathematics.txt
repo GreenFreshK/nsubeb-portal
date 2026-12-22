@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Large numbers
+## 1.1 Place value to millions | Read and write numbers to 1,000,000
+s | In 4,672,105 the digit 6 stands for | 6,000 | *600,000 | 60,000 | 6 is in the hundred thousands place.
+n | Write three hundred and five thousand as a number. | 305000 | 305 thousands is 305,000.
+s | Which is one million? | 100,000 | *1,000,000 | 10,000,000 | One million has six zeros.
+## 1.2 Rounding | Round to the nearest ten, hundred and thousand
+n | Round 347 to the nearest ten. | 350 | 7 ones round up.
+n | Round 2,481 to the nearest hundred. | 2500 | 81 rounds up to 100.
+s | Round 6,499 to the nearest thousand. | 7,000 | *6,000 | 6,500 | 499 is less than half a thousand.
+
+# Factors and multiples
+## 2.1 Factors | List the factors of a number
+m | Choose all the factors of 12. | *3 | 5 | *4 | 7 | *6 | 3, 4 and 6 divide 12 exactly.
+n | How many factors has 7? | 2 | 7 is prime: 1 and 7.
+t | 9 is a prime number. | F | 9 = 3 x 3.
+## 2.2 LCM and HCF | Find the LCM and HCF of two numbers
+n | Find the LCM of 4 and 6. | 12 | 12 is the first number in both tables.
+n | Find the HCF of 18 and 24. | 6 | 6 is the biggest number that divides both.
+s | Which is a common multiple of 3 and 5? | 8 | *15 | 20 | 15 is in both tables.
+
+# Fractions
+## 3.1 Equivalent fractions | Find fractions of the same size
+s | Which fraction equals 1/2? | 2/3 | *3/6 | 1/3 | 3/6 simplifies to 1/2.
+s | Simplify 8/12. | 4/8 | *2/3 | 3/4 | Divide top and bottom by 4.
+t | 2/4 and 1/2 are equal. | T | Both are a half.
+## 3.2 Adding fractions | Add fractions with the same denominator
+s | 2/7 + 3/7 = | 5/14 | *5/7 | 6/7 | Add the tops; the bottom stays 7.
+s | 1/2 + 1/4 = | 2/6 | *3/4 | 2/4 | 1/2 is 2/4, and 2/4 + 1/4 = 3/4.
+n | What is 3/10 + 4/10 as tenths? Give the number of tenths. | 7 | 3 tenths and 4 tenths are 7 tenths.
+
+# Decimals and percentages
+## 4.1 Decimals | Read and add decimals
+n | What is 2.5 + 1.3? | 3.8 | Line up the points.
+s | Which is the biggest? | 0.45 | *0.6 | 0.09 | 0.6 is six tenths.
+n | Write 3/10 as a decimal. | 0.3 | Three tenths is 0.3.
+## 4.2 Percentages | Find a percentage of an amount
+n | What is 50% of 80? | 40 | 50% is a half.
+n | What is 10% of 250 naira? | 25 | Divide by 10.
+s | 25% is the same as | 1/2 | *1/4 | 1/5 | 25 out of 100 is a quarter.

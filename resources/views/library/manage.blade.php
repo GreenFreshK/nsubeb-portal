@@ -1,0 +1,12 @@
+@extends('layout')
+@section('title', 'Manage the library')
+@section('body')
+<x-page-header title="Manage the library" subtitle="One officer adds a book. Another officer opens it and approves it."><x-button href="/elibrary" variant="secondary" icon="library">See the library</x-button><x-button href="/elibrary/new" icon="plus">Add a book</x-button></x-page-header>
+@if($waiting->isNotEmpty())<section class="card"><h2>Waiting for your approval</h2><ul class="lh-list">@foreach($waiting as $i)<li><span class="lh-dot"><x-icon :name="App\ELibrary::FORMATS[$i->format][1]"/></span><span><strong>{{ $i->title }}</strong><small>{{ $i->category_name }} · added by {{ $i->by }} on {{ date('j M Y', strtotime($i->created_at)) }}</small></span><x-button href="/elibrary/{{ $i->id }}" size="sm">Open and check</x-button></li>@endforeach</ul></section>@endif
+<section class="card"><h2>All items</h2><form method="get" class="ll-filter"><label>Title<input name="q" value="{{ $f['q'] ?? '' }}" maxlength="100"></label><label>State<select name="state" data-plain data-autosubmit><option value="">All</option>@foreach(App\ELibrary::STATES as $k => $name)<option value="{{ $k }}" @selected(($f['state'] ?? '') === $k)>{{ $name[0] }} ({{ $count[$k] ?? 0 }})</option>@endforeach</select></label><button class="btn btn-secondary"><x-icon name="funnel"/>Show</button></form>
+@if($rows->isEmpty())<x-empty icon="library" title="Nothing here">Add a book to start.</x-empty>
+@else<div class="table-wrap plain"><table><thead><tr><th>Title</th><th>For</th><th>Office</th><th>State</th><th class="n">Opened</th><th class="n">Downloads</th></tr></thead><tbody>@foreach($rows as $i)
+@php [$name, $tone] = App\ELibrary::STATES[$i->state]; $late = $i->state === 'published' && $i->licence_expires && $i->licence_expires < today()->toDateString(); @endphp
+<tr><td><a href="/elibrary/{{ $i->id }}"><strong>{{ $i->title }}</strong></a><br><small class="muted">{{ $i->category_name }} · {{ App\ELibrary::FORMATS[$i->format][0] }} · {{ $i->by }}</small></td><td>{{ ['all' => 'Everyone', 'staff' => 'Staff', 'learner' => 'Learners'][$i->audience] }}<br><small class="muted">{{ $i->level_name ?? 'All classes' }}</small></td><td>{{ $i->unit_name }}</td><td><x-badge :type="$late ? 'warning' : $tone">{{ $late ? 'Permission ended' : $name }}</x-badge></td><td class="n">{{ $use[$i->id]->opened ?? 0 }}</td><td class="n">{{ $use[$i->id]->saved ?? 0 }}</td></tr>@endforeach</tbody></table></div><x-pagination :rows="$rows"/>
+@endif</section>
+@endsection

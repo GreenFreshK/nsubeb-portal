@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Plants
+## 1.1 Parts of a plant | Name the parts of a plant
+s | Which part of a plant is under the ground? | Leaf | *Root | Flower | Roots hold the plant in the soil.
+s | Which part holds the plant up? | *Stem | Seed | Fruit | The stem holds it up.
+t | Leaves are usually green. | T | Most leaves are green.
+## 1.2 Uses of plants | Say how plants help us
+s | Which plant gives us food? | Grass | *Maize | Thorn bush | We eat maize.
+s | Which comes from trees? | Glass | *Wood | Iron | Wood comes from trees.
+t | Some plants are used as medicine. | T | Some leaves and roots are medicine.
+
+# Weather
+## 2.1 Kinds of weather | Name kinds of weather
+s | When the sun shines brightly, the day is | rainy | *sunny | windy | Sunny means the sun shines.
+s | Which season brings a lot of rain in Nigeria? | Harmattan | *Rainy season | Dry season | The rainy season brings rain.
+t | Harmattan is dry and dusty. | T | Harmattan winds bring dust.
+## 2.2 Dressing for the weather | Choose clothes for the weather
+s | What do we use when it rains? | Sunglasses | *An umbrella | A fan | An umbrella keeps us dry.
+s | In the cold harmattan mornings we wear | *a sweater | a swimsuit | nothing | A sweater keeps us warm.
+t | We wear light clothes when it is hot. | T | Light clothes keep us cool.
+
+# Water
+## 3.1 Sources of water | Name where water comes from
+s | Which is a source of water? | *A well | A chair | A road | Wells hold water.
+s | Rain falls from | the ground | *clouds | trees | Rain falls from clouds.
+t | A river is a source of water. | T | Rivers carry water.
+## 3.2 Clean water | Make water safe to drink
+s | How can we make water safe to drink? | *Boil it | Add sand | Leave it open | Boiling kills germs.
+s | Which water is safest to drink? | Pond water | *Boiled water | Gutter water | Boiled water is safest.
+t | We should cover our water pots. | T | Covering keeps dirt out.
+
+# Safety
+## 4.1 Safety at home | Avoid danger at home
+s | Which is dangerous for a child to play with? | A ball | *A knife | A book | Knives can cut.
+s | What should you do if you see fire? | Touch it | *Call an adult | Hide under a bed | Call an adult for help.
+t | We should not put things in electric sockets. | T | It can shock you.
+## 4.2 Road safety | Cross the road safely
+s | Before crossing the road, look | up and down | *left and right | at the sky | Look both ways.
+s | Where is the safest place to cross? | Behind a bus | *At a zebra crossing | On a bend | Use the zebra crossing.
+t | We should play football on the road. | F | Play away from the road.

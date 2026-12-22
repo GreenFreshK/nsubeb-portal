@@ -1,0 +1,35 @@
+1. Which of these numbers has 7 in the hundreds place?
+A) 7,215
+B) 4,721
+C) 3,472
+D) 1,547
+ANSWER: B
+EXPLANATION: In 4,721 the 7 stands for 700.
+MARKS: 1
+DIFFICULTY: easy
+TOPIC: Place value
+WEEK: 1
+
+2. Choose every fraction that is equal to $\frac{1}{2}$.
+A) $\frac{2}{4}$
+B) $\frac{3}{5}$
+C) $\frac{5}{10}$
+D) $\frac{4}{6}$
+ANSWER: A, C
+EXPLANATION: $\frac{2}{4} = \frac{1}{2}$ and $\frac{5}{10} = \frac{1}{2}$.
+MARKS: 2
+
+3. A square has four equal sides.
+TYPE: true/false
+ANSWER: TRUE
+
+4. What do we call the bottom number of a fraction?
+TYPE: short answer
+ANSWER: denominator | the denominator
+
+5. Work out \( 12.5 \div 4 \). Give your answer to two decimal places.
+TYPE: number
+ANSWER: 3.13
+TOLERANCE: 0.01
+EXPLANATION: \[ 12.5 \div 4 = 3.125 \approx 3.13 \]
+DIFFICULTY: hard

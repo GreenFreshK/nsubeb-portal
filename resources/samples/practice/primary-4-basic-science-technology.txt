@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Living things
+## 1.1 Characteristics | Know the signs of life
+m | Choose all the signs of life. | *Growth | *Breathing | Painting | *Feeding | Living things grow, breathe and feed.
+s | Which of these can move from place to place on its own? | A tree | *A goat | A stone | Animals move about.
+t | Plants make their own food. | T | Leaves use sunlight to make food.
+## 1.2 Habitats | Match animals to their homes
+s | A bird lives in a | burrow | *nest | hive | Birds build nests.
+s | Bees live in a | nest | *hive | pond | Bees live in hives.
+t | A frog can live on land and in water. | T | Frogs are amphibians.
+
+# Energy
+## 2.1 Forms of energy | Name forms of energy
+s | Which gives us heat energy? | *Fire | Ice | Wind | Fire gives heat.
+s | A torch changes battery energy into | sound | *light | food | The bulb gives light.
+t | Food gives our body energy. | T | We get energy from food.
+## 2.2 Saving energy | Use energy wisely
+s | Which saves electricity? | *Switching off lights we do not need | Leaving the fan on all day | Opening the fridge often | Switch off what you do not use.
+s | Which is a renewable source of energy? | Petrol | *Sunlight | Kerosene | The sun will not run out.
+t | Solar panels change sunlight into electricity. | T | They use the sun's energy.
+
+# Simple machines
+## 3.1 Levers | Know levers and their uses
+s | Which is a lever? | *A bottle opener | A ball | A cup | It lifts the cap with less effort.
+s | A see-saw is a kind of | wheel | *lever | pulley | It turns on a point.
+t | Simple machines make work easier. | T | They help us lift and move things.
+## 3.2 Wheels and pulleys | Know wheels and pulleys
+s | A pulley helps us to | *lift heavy things | cut paper | cook food | It lifts loads with a rope.
+s | Which uses wheels? | *A wheelbarrow | A hoe | A cutlass | A wheelbarrow has a wheel.
+t | A pulley is used to draw water from a well. | T | The rope runs over the pulley.
+
+# Computers
+## 4.1 Parts of a computer | Name the main parts
+s | Which part shows pictures and words? | Keyboard | *Monitor | Mouse | The monitor is the screen.
+s | Which part do we type with? | *Keyboard | Speaker | Monitor | We type on the keyboard.
+t | The mouse is used to point and click. | T | The mouse moves the pointer.
+## 4.2 Using a computer safely | Use a computer safely
+s | Before you leave a computer, you should | pour water on it | *shut it down properly | pull the cable | Shut it down the right way.
+s | Which is safe online? | Telling a stranger your address | *Keeping your password secret | Sharing your password | Keep passwords secret.
+t | We should eat and drink near a computer. | F | Food and drinks can damage it.

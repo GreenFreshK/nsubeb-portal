@@ -1,0 +1,1 @@
+@if($trend === 'Better')<span class="pill pill-open"><x-icon name="trending-up"/> Better</span>@elseif($trend === 'Worse')<span class="pill pill-danger"><x-icon name="triangle-alert"/> Worse</span>@elseif($trend !== '')<span class="pill">{{ $trend }}</span>@endif

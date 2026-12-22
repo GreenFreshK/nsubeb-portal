@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Vocabulary
+## 1.1 Synonyms | Choose words with the same meaning
+s | A word that means the same as "big" is | tiny | *large | short | Big and large mean the same.
+s | A word that means the same as "begin" is | *start | end | stop | Begin and start mean the same.
+a | Give a word that means the same as "happy". | glad / joyful / cheerful | Happy, glad and joyful are alike.
+## 1.2 Antonyms | Choose words with the opposite meaning
+s | The opposite of "ancient" is | old | *modern | broken | Ancient means very old.
+s | The opposite of "generous" is | kind | *mean | rich | A generous person shares.
+t | "Arrive" and "depart" are opposites. | T | One means come, the other go.
+
+# Grammar
+## 2.1 Subject and verb agreement | Match the verb to the subject
+s | The children ... playing football. | is | *are | was | Children is plural: are.
+s | Each of the boys ... a book. | have | *has | are | Each is singular: has.
+t | "She don't like rice" is correct. | F | We say "She doesn't like rice."
+## 2.2 Active and passive | Change a sentence from active to passive
+s | "Musa kicked the ball." In the passive: | The ball kicks Musa. | *The ball was kicked by Musa. | Musa was kicked. | The object becomes the subject.
+s | Which sentence is passive? | The cook fried the fish. | *The fish was fried by the cook. | The cook is frying. | It uses was + fried + by.
+t | In a passive sentence the doer can come after "by". | T | ... by the cook.
+
+# Figures of speech
+## 3.1 Similes | Spot comparisons with like or as
+s | Which is a simile? | The sun smiled. | *Her teeth are as white as milk. | Time is money. | It compares with "as ... as".
+s | "He runs like the wind." This is a | metaphor | *simile | proverb | It uses "like".
+t | A simile compares two things using "like" or "as". | T | That is a simile.
+## 3.2 Proverbs and idioms | Know what common sayings mean
+s | "A stitch in time saves nine" means | sew every day | *mend a problem early | count your stitches | Acting early saves work later.
+s | To "lend a hand" means to | give a hand away | *help | borrow money | It means to help.
+t | "It is raining cats and dogs" means it is raining heavily. | T | It is an idiom for heavy rain.
+
+# Writing
+## 4.1 Formal letters | Know the parts of a formal letter
+s | A formal letter to the head teacher ends with | Your loving son | *Yours faithfully | Cheers | Formal letters end with Yours faithfully.
+s | A formal letter has | one address | *two addresses | no address | The writer's and the receiver's.
+t | A formal letter has a heading that says what it is about. | T | The heading comes after the greeting.
+## 4.2 Essays | Plan an essay
+s | Which part of an essay comes first? | Conclusion | *Introduction | Signature | The introduction opens it.
+s | Each paragraph should have | many ideas | *one main idea | no full stops | One main idea per paragraph.
+t | The conclusion ends an essay. | T | It sums up.

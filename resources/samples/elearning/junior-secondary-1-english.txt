@@ -1,0 +1,106 @@
+; Original sample content, written for this portal. The layout is explained in primary-4-mathematics.txt.
+
+# Parts of speech
+## 1.1 Nouns and pronouns | Find nouns; Use a pronoun in place of a noun
+> A noun names a person, place, thing or idea. A pronoun stands in place of a noun, so that we do not repeat it.
+> "Halima lost Halima's book" sounds strange. "Halima lost her book" is better.
+T Noun;Pronoun / Halima;she, her / the boys;they, them / the book;it
+s | Choose the pronoun: Danjuma said he was tired. | Danjuma | said | *he | tired | He stands in place of Danjuma.
+m | Choose all the nouns: Honesty brings peace to a home. | *Honesty | brings | *peace | *home | Honesty and peace name ideas, and home names a place.
+## 1.2 Verbs | Tell action verbs from being verbs; Find the verb
+> An action verb tells what somebody does: run, build, think. A being verb links the subject to a word that describes it: is, are, was, seem.
+- The carpenter built a stool. (action)
+- The stool is strong. (being)
+> A sentence may have a helping verb too: "She has finished her work."
+s | Which sentence has a being verb? | Garba kicked the ball. | *The water was cold. | They sang loudly. | We dug a well. | Was links water to cold. It shows no action.
+t | In "She has finished", the word "has" is a helping verb. | T | It helps the main verb, finished.
+## 1.3 Adjectives and adverbs | Use an adjective with a noun; Use an adverb with a verb
+> An adjective describes a noun: a careful driver. An adverb often describes a verb: he drives carefully.
+= \text{careful} + \text{ly} = \text{carefully}
+> Many adverbs end in ly, but not all. Fast, hard and well are adverbs too.
+s | Choose the right word: The nurse spoke ___ to the child. | gentle | *gently | gentleness | gentler | The word describes how she spoke, so an adverb is needed.
+s | Finish the word sum: $\text{happy} + \text{ly} = \text{?}$ | happyly | *happily | happly | happiely | Change y to i, then add ly.
+## 1.4 Prepositions and conjunctions | Use prepositions of place and time; Join ideas
+> A preposition shows how a noun is related to another word: on the desk, at noon, in March. A conjunction joins words or sentences: and, but, or, because.
+T Use;For;Example / at;a clock time;at 8 o'clock / on;a day;on Friday / in;a month or year;in June
+s | Choose the right word: The meeting begins ___ 9 o'clock. | in | on | *at | by the | We use at with a clock time.
+s | {ball on | A ball on top of a table} Complete the sentence: The ball is ___ the table. | under | *on | between | into | The ball touches the top of the table.
+a | Give the word that joins: We stayed inside because it rained. | because | Because gives the reason.
+## 1.5 Interjections and review | Know all eight parts of speech
+> An interjection is a short word of strong feeling: Oh! Wow! Ouch! It often has an exclamation mark.
+- Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections are the eight parts of speech.
+> One word can do different work. In "a light bag" light is an adjective. In "light the lamp" it is a verb.
+s | What part of speech is "Ouch"? | noun | verb | adverb | *interjection | It is a sudden word of feeling.
+n | How many parts of speech are there in this week's lesson? | 8 | Count them in the list.
+
+# Building words
+## 2.1 Prefixes | Add a prefix to change the meaning
+> A prefix is a part joined to the front of a word. It changes the meaning.
+T Prefix;Meaning;Example / un;not;unfair / re;again;rewrite / pre;before;preview / mis;wrongly;misread
+= \text{re} + \text{write} = \text{rewrite}
+s | What does "rewrite" mean? | write badly | *write again | write first | not write | Re means again.
+s | Finish the word sum: $\text{mis} + \text{spell} = \text{?}$ | mispell | *misspell | misspel | mispel | Keep both letters s.
+s | Finish the word sum: $\text{dis} + \text{agree} = \text{?}$ | dissagree | unagree | *disagree | disagre | Join the two parts without changing them.
+## 2.2 Suffixes | Add a suffix to make a new word; Change the part of speech
+> A suffix is a part joined to the end of a word. It often changes the part of speech.
+= \text{teach} + \text{er} = \text{teacher}
+- kind (adjective) and ness make kindness (noun)
+- care (noun) and ful make careful (adjective)
+s | Finish the word sum: $\text{kind} + \text{ness} = \text{?}$ | kindnes | *kindness | kindeness | kindly | Ness makes a noun from an adjective.
+s | Finish the word sum: $\text{beauty} + \text{ful} = \text{?}$ | beautyful | beautifull | *beautiful | beutiful | Change y to i, and write ful with one l.
+m | Which suffixes can make a noun for a person? | *er | ly | *ist | ful | Teacher and artist name people.
+s | Finish the word sum: $\text{hope} + \text{less} = \text{?}$ | hopless | *hopeless | hopeles | hoppless | Less begins with a consonant, so the e of hope stays.
+## 2.3 Compound words | Join two words to make one
+> A compound word is made of two smaller words: class and room make classroom.
+= \text{sun} + \text{light} = \text{sunlight}
+> Some are written as one word (football), some with a hyphen (mother-in-law) and some as two words (bus stop).
+s | Finish the word sum: $\text{rain} + \text{coat} = \text{?}$ | rain coat's | *raincoat | rainycoat | coatrain | It is a coat for the rain.
+a | Join "tooth" and "brush" to make one word. | toothbrush | It is a brush for teeth.
+s | Finish the word sum: $\text{note} + \text{book} = \text{?}$ | notbook | bookenote | *notebook | notesbook | Join the two words as they are.
+## 2.4 Synonyms | Choose a word with the same meaning
+> Synonyms are words with nearly the same meaning: big and large, quick and fast.
+> They are not always equal. "Thin" and "slim" are close, but slim sounds kinder. Choose the word that fits your sentence.
+- Try it: find a synonym for brave, tired and shout.
+s | Which word is nearest in meaning to "brave"? | weak | *courageous | careless | noisy | A brave person has courage.
+t | "Purchase" and "buy" are synonyms. | T | Both mean to get something with money.
+## 2.5 Antonyms | Choose a word with the opposite meaning
+> Antonyms are opposites: ancient and modern, accept and refuse.
+= \text{im} + \text{polite} = \text{impolite}
+> Some opposites are new words and some take a prefix: honest and dishonest, possible and impossible.
+s | What is the opposite of "ancient"? | old | *modern | large | broken | Ancient means very old. Modern means of our own time.
+s | Finish the word sum: $\text{im} + \text{possible} = \text{?}$ | inpossible | unpossible | *impossible | imposible | Before p we use im.
+
+# Sentences
+## 3.1 Subject and predicate | Find the subject; Find the predicate
+s | What is the subject: The tall farmer planted maize. | planted maize | maize | *The tall farmer | tall | The subject is who did it.
+a | Write the verb in this sentence: The rain stopped suddenly. | stopped | It tells what the rain did.
+## 3.2 Subject and verb agree | Make the verb agree with its subject
+s | Choose the right word: Each of the girls ___ a bag. | have | *has | having | are | Each means one by one, so the verb is singular.
+s | Choose the right word: The boys and their coach ___ here. | is | was | *are | has | Two subjects joined by and take a plural verb.
+## 3.3 Kinds of sentences | Tell statements, questions, commands and exclamations
+m | Choose all the commands. | *Close the gate. | The gate is closed. | *Wait for me. | Is the gate closed? | A command tells somebody to do something.
+t | "What a lovely song!" is a question. | F | It shows strong feeling, so it is an exclamation.
+## 3.4 Simple tenses | Use past, present and future
+s | Choose the right word: Tomorrow we ___ the museum. | visited | visits | *will visit | have visited | Tomorrow has not come yet.
+a | Write the past of "teach". | taught | Teach changes to taught.
+## 3.5 Punctuation | Use commas and apostrophes
+s | Which is punctuated correctly? | We bought yams beans and oil. | *We bought yams, beans and oil. | We bought, yams beans and oil. | We, bought yams beans and oil. | A comma separates the things in a list.
+s | Choose the short form: $\text{do} + \text{not} = \text{?}$ | do'nt | dont | *don't | donot | The apostrophe stands where the letter o was.
+s | Choose the short form: $\text{I} + \text{am} = \text{?}$ | Iam | *I'm | Im | Ia'm | The apostrophe stands where the letter a was.
+
+# Reading and speaking
+## 4.1 Reading a notice | Get facts from a notice
+s | {sign NO PARKING 8 TO 4 | A sign that says: No parking, 8 to 4} When may a driver park here? | At 9 in the morning | At noon | At 3 in the afternoon | *At 6 in the evening | The sign forbids parking only from 8 to 4.
+s | {sign EXAM IN PROGRESS | A sign that says: Exam in progress} What should people near this room do? | Sing | *Keep quiet | Open the door | Switch off the light | Learners inside are writing an examination.
+## 4.2 Reading a chart | Get facts from a chart
+s | {chart Walk:24,Bus:9,Bicycle:13 | A bar chart of how learners come to school: walk 24, bus 9, bicycle 13} Which sentence is supported by the chart? | Most learners come by bus. | *More learners ride a bicycle than take a bus. | Nobody walks to school. | Bus and bicycle are equal. | 13 is more than 9.
+n | {chart Walk:24,Bus:9,Bicycle:13 | A bar chart of how learners come to school: walk 24, bus 9, bicycle 13} How many learners are in the chart altogether? | 46 | $24 + 9 + 13 = 46$.
+## 4.3 Telling the time in English | Say clock times in words
+s | {clock 4 45 | A clock that shows a quarter to five} Say the time on the clock in words. | a quarter past four | a quarter to four | *a quarter to five | half past four | Fifteen minutes are left before five.
+t | "Half past ten" and "10:30" are the same time. | T | Half an hour has passed since ten.
+## 4.4 Polite speech | Choose polite words; Make a request
+s | Which is the most polite request? | Give me that pen. | I want that pen. | *May I use your pen, please? | Pen! | May I and please show respect.
+a | Which magic word do we say after we receive help? Write "thank ___". | you / thank you | Thank you shows that we are grateful.
+## 4.5 Vowel sounds | Hear long and short vowels
+s | Which word has the same vowel sound as "seat"? | sit | *feet | set | sat | Seat and feet both have the long sound.
+m | Which words have the short sound in "ship"? | *bit | sheep | *fill | seal | Bit and fill have the same short sound as ship.

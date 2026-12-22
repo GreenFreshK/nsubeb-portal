@@ -1,0 +1,2 @@
+<x-page-header :title="$title" subtitle="Academic standards set by NSUBEB headquarters. Every change is versioned or audited." :crumbs="['Academic standards' => '/standards/calendar', $title => null]"/>
+<nav class="std-nav" aria-label="Academic standards">@foreach($pages as $key => [$label, $right])@if(App\Standards::allowed($key))<a href="/standards/{{ $key }}" @if($key === $page) aria-current="page" @endif>{{ $label }}</a>@endif @endforeach</nav>

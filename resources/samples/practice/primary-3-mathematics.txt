@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Numbers to 1,000
+## 1.1 Hundreds, tens and ones | Read three-digit numbers
+n | How many hundreds are in 400? | 4 | 400 is four hundreds.
+s | In 365, the digit 6 stands for | 6 | *60 | 600 | 6 is in the tens place.
+n | 3 hundreds, 2 tens and 7 ones make what number? | 327 | 300 + 20 + 7 = 327.
+## 1.2 Order of numbers | Put numbers in order
+s | Which number is the biggest? | 589 | *895 | 859 | 895 has the most hundreds.
+s | Which number is the smallest? | *209 | 290 | 920 | 209 has the fewest hundreds and tens.
+t | 450 is more than 405. | T | 5 tens is more than 0 tens.
+
+# Adding and taking away
+## 2.1 Adding three-digit numbers | Add numbers to 1,000
+n | What is 245 + 132? | 377 | Add ones, tens, then hundreds.
+n | What is 358 + 127? | 485 | 8 + 7 = 15, carry 1.
+s | A school has 214 boys and 198 girls. How many pupils? | 402 | *412 | 312 | 214 + 198 = 412.
+## 2.2 Subtracting three-digit numbers | Take away numbers to 1,000
+n | What is 586 - 243? | 343 | Take away ones, tens, then hundreds.
+n | What is 500 - 125? | 375 | 500 - 100 = 400, then 400 - 25 = 375.
+t | 300 - 100 = 100 | F | 300 - 100 = 200.
+
+# Multiplication
+## 3.1 Times tables 2, 5 and 10 | Recall the tables of 2, 5 and 10
+n | What is 5 x 6? | 30 | Five sixes are thirty.
+n | What is 2 x 9? | 18 | Two nines are eighteen.
+s | What is 10 x 7? | 17 | *70 | 700 | Ten sevens are seventy.
+## 3.2 Equal groups | Multiply equal groups
+n | There are 4 benches with 3 pupils on each. How many pupils? | 12 | 4 x 3 = 12.
+n | A hen lays 2 eggs a day. How many eggs in 5 days? | 10 | 5 x 2 = 10.
+t | 3 x 4 is the same as 4 x 3. | T | Both make 12.
+
+# Fractions
+## 4.1 Halves and quarters | Name a half and a quarter
+s | An orange is cut into 2 equal parts. Each part is | *a half | a quarter | a third | Two equal parts are halves.
+s | A cake is cut into 4 equal parts. Each part is | a half | *a quarter | a whole | Four equal parts are quarters.
+n | How many halves make one whole? | 2 | Two halves make a whole.
+## 4.2 Half of a number | Find half of a small number
+n | What is half of 10? | 5 | 10 shared into 2 equal groups is 5.
+n | What is half of 20? | 10 | 20 shared into 2 is 10.
+s | Kemi has 8 sweets and gives half to Tunde. How many does Tunde get? | 2 | *4 | 6 | Half of 8 is 4.

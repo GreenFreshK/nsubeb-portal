@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# The human body
+## 1.1 The digestive system | Follow food through the body
+s | Digestion starts in the | stomach | *mouth | intestine | Chewing starts digestion.
+s | Which organ stores food for a while and churns it? | Heart | *Stomach | Lungs | The stomach churns food.
+t | The small intestine takes in food into the blood. | T | Food passes into the blood there.
+## 1.2 The breathing system | Know how we breathe
+s | We breathe in | carbon dioxide | *oxygen | smoke | We need oxygen.
+s | Air goes to the lungs through the | food pipe | *windpipe | blood | The windpipe carries air.
+t | Smoking harms the lungs. | T | Smoke damages the lungs.
+
+# Matter
+## 2.1 States of matter | Name solids, liquids and gases
+s | Water is a | solid | *liquid | gas | Water flows.
+s | Ice is | *a solid | a liquid | a gas | Ice keeps its shape.
+s | Steam is | a solid | a liquid | *a gas | Steam spreads out.
+## 2.2 Changes of state | Describe melting and boiling
+s | When ice gets warm it | boils | *melts | freezes | It turns into water.
+s | Water boils and changes to | ice | *steam | sand | Boiling makes steam.
+t | Wet clothes dry because water evaporates. | T | The water goes into the air.
+
+# Electricity
+## 3.1 Simple circuits | Make a simple circuit
+s | A bulb lights when the circuit is | open | *closed | broken | Current flows round a closed circuit.
+m | Choose all the parts of a simple circuit. | *A battery | *Wires | A cup | *A bulb | A battery, wires and a bulb.
+t | A switch can open and close a circuit. | T | It turns the bulb on and off.
+## 3.2 Conductors and insulators | Group materials by how they carry electricity
+s | Which is a good conductor? | Rubber | *Copper | Wood | Copper wires carry current.
+s | Which is an insulator? | Iron | *Plastic | Aluminium | Plastic does not carry current.
+t | We should touch electric wires with wet hands. | F | Water carries current and can shock you.
+
+# Environment
+## 4.1 Pollution | Name kinds of pollution
+s | Smoke from cars causes | water pollution | *air pollution | noise only | Smoke dirties the air.
+s | Which pollutes rivers? | *Dumping refuse in them | Planting trees | Fishing with a line | Refuse dirties water.
+t | Loud music all night is noise pollution. | T | Too much noise harms people.
+## 4.2 Caring for the environment | Protect the environment
+s | Which helps the environment? | Burning bushes | *Planting trees | Cutting all trees | Trees clean the air.
+s | Old plastic bottles can be | *recycled | eaten | planted | Recycling makes new things.
+t | Erosion can be reduced by planting grass. | T | Roots hold the soil.

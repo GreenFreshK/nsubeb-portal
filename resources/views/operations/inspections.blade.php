@@ -1,0 +1,14 @@
+@extends('layout')
+@section('title','Inspection and supervision')
+@section('body')
+@include('education.nav')
+<h1>Inspection and supervision</h1>
+<form class="card row"><label>Unit<select name="unit">@foreach($units as $u)<option value="{{ $u->id }}" @selected($u->id==$unit)>{{ $u->name }}</option>@endforeach</select></label><button>Open</button> <a href="/inspections/report?unit={{ $unit }}">Activity report</a>@if(App\Ops::can('inspection.manage')) <a href="/inspections/checklists?unit={{ $unit }}">Checklists</a>@endif</form>
+@if(App\Ops::can('inspection.manage',$unit))<details class="card"><summary>Schedule an inspection</summary><form method="post">@csrf<input type="hidden" name="action" value="schedule"><div class="grid">
+<label>School<select name="school">@foreach($schools as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach</select></label><label>Type<select name="type">@foreach($types as $t)<option value="{{ $t->code }}">{{ $t->name }}</option>@endforeach</select></label>
+<label>Checklist<select name="checklist">@foreach($checklists as $c)<option value="{{ $c->code }}">{{ $c->title }} v{{ $c->version }}</option>@endforeach</select></label><label>Inspector<select name="inspector">@foreach($inspectors as $x)<option value="{{ $x->id }}">{{ $x->name }}</option>@endforeach</select></label>
+<label>Planned date<input type="date" name="planned_on" required></label></div><button>Schedule</button></form></details>@endif
+<table><thead><tr><th>Date</th><th>School</th><th>Type</th><th>Inspector</th><th>Status</th><th>Score</th></tr></thead><tbody>@forelse($inspections as $i)<tr><td><a href="/inspections/{{ $i->id }}">{{ $i->planned_on }}</a></td><td>{{ $i->school }}</td><td>{{ $i->type_name }}</td><td>{{ $i->inspector_name }}</td><td>{{ $i->state }}</td><td>{{ $i->maximum ? $i->score.' / '.$i->maximum : '-' }}</td></tr>@empty<tr><td colspan="6">No inspections.</td></tr>@endforelse</tbody></table>
+<section class="card"><h2>Findings and actions</h2>@forelse($findings as $f)<div class="line"><p><span class="pill">{{ $f->severity_name }}</span> {{ $f->school }} / due {{ $f->due }}@if(in_array($f->state,['open','in_progress']) && $f->due < today()->toDateString()) <strong>Overdue</strong>@endif / {{ $f->state }} / {{ $f->responsible_name }}</p><p>{{ $f->finding }}</p><p><small>Recommendation: {{ $f->recommendation }}</small></p>
+@if($f->responsible===auth()->id() && in_array($f->state,['open','in_progress']))<form method="post" class="inline">@csrf<input type="hidden" name="action" value="update"><input type="hidden" name="finding" value="{{ $f->id }}"><input name="note" required placeholder="Action taken" aria-label="Action taken"><button name="state" value="in_progress">In progress</button><button name="state" value="resolved">Resolved</button></form>@endif</div>@empty<p>No findings.</p>@endforelse</section>
+@endsection

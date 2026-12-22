@@ -1,0 +1,16 @@
+@extends('layout')
+@section('title', 'Subject developers')
+@section('body')
+<x-page-header title="Subject developers" subtitle="Staff who write SUBEB's lessons, questions, tests and videos. They can be from any school or office."/>
+<x-card title="Add a developer"><form method="get" class="ll-filter"><label>Find a member of staff<input type="search" name="q" value="{{ request('q') }}" maxlength="80" placeholder="Name or staff ID" required></label><button class="btn btn-secondary"><x-icon name="search"/>Find</button></form>
+@if(request()->filled('q'))
+@if($found->isEmpty())<p class="muted">No member of staff matches.</p>
+@else
+<form method="post">@csrf<input type="hidden" name="action" value="assign"><fieldset><legend>Choose the person</legend><div class="cd-people">@foreach($found as $p)<label class="check"><input type="radio" name="person" value="{{ $p->id }}" required @disabled(! $p->user_id) @checked($found->count() === 1 && $p->user_id)><span><strong>{{ $p->surname }}, {{ $p->first_name }} {{ $p->middle_name }}</strong><small class="muted">{{ $p->identifier }} · {{ $p->unit_name ?? 'No posting' }}{{ $p->user_id ? '' : ' · no login yet' }}</small></span></label>@endforeach</div></fieldset>
+<div class="grid"><label>Subject<select name="subject" data-searchable required><option value="">Choose</option>@foreach($subjects as $s)<option value="{{ $s->id }}">{{ $s->name }}</option>@endforeach</select></label><x-input name="starts" type="date" label="From" :value="$today" required/><x-input name="ends" type="date" label="Until (empty = no end)"/></div>
+<fieldset><legend>Classes</legend><div class="cd-levels">@foreach($levels as $l)<label class="check"><input type="checkbox" name="levels[]" value="{{ $l->id }}">{{ $l->name }}</label>@endforeach</div></fieldset><button><x-icon name="check"/>Assign</button></form>
+@endif
+@endif</x-card>
+<section class="card"><h2>Assignments</h2>@if($rows->isEmpty())<x-empty icon="user-check" title="No developers yet">Find a member of staff above to begin.</x-empty>@else<div class="table-wrap plain"><table><thead><tr><th>Developer</th><th>Subject and class</th><th>Dates</th><th class="n">Written</th><th>State</th><th></th></tr></thead><tbody>
+@foreach($rows as $d)@php $live = ! $d->revoked_at && $d->starts <= $today && (! $d->ends || $d->ends >= $today); @endphp<tr><td><strong>{{ $d->surname }}, {{ $d->first_name }}</strong><br><small class="muted">{{ $d->identifier }} · {{ $d->unit_name }}</small></td><td>{{ $d->subject_name }}<br><small class="muted">{{ $d->level_name }}</small></td><td>{{ date('j M Y', strtotime($d->starts)) }} to {{ $d->ends ? date('j M Y', strtotime($d->ends)) : 'no end' }}</td><td class="n">{{ ($written[$d->user_id] ?? 0) + ($items[$d->user_id] ?? 0) }}</td><td><x-status :active="$live" :label="$live ? 'Active' : ($d->revoked_at ? 'Ended' : ($d->starts > $today ? 'Not yet started' : 'Time over'))"/></td><td>@if(! $d->revoked_at)<x-modal-button label="End" title="End this assignment" :wide="false"><form method="post">@csrf<input type="hidden" name="action" value="end"><input type="hidden" name="id" value="{{ $d->id }}"><x-input name="reason" label="Reason" required minlength="3" maxlength="240"/><button class="btn btn-danger">End it</button></form></x-modal-button>@endif</td></tr>@endforeach</tbody></table></div>@endif</section>
+@endsection

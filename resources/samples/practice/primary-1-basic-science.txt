@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Living and non-living things
+## 1.1 Living things | Name things that are alive
+s | Which one is a living thing? | A stone | *A goat | A chair | A goat eats, grows and breathes.
+s | Which one is NOT a living thing? | A tree | A fish | *A bucket | A bucket does not grow.
+t | Plants are living things. | T | Plants grow and need water.
+## 1.2 What living things need | Say what living things need
+s | What do all living things need? | *Water | Shoes | Money | Every living thing needs water.
+s | What do we breathe? | Water | *Air | Sand | We breathe air.
+t | A plant needs sunlight. | T | Plants need light to grow.
+
+# Our senses
+## 2.1 The five senses | Name the five senses
+n | How many senses do we have? | 5 | Sight, hearing, smell, taste and touch.
+s | We taste with our | ears | *tongue | eyes | The tongue tastes food.
+s | We feel hot and cold with our | *skin | hair | teeth | The skin feels touch.
+## 2.2 Using our senses | Use the senses to learn
+s | Which sense tells you that a mango is sweet? | Sight | *Taste | Hearing | We taste sweetness.
+s | Which sense tells you the bell is ringing? | Smell | *Hearing | Touch | We hear the bell.
+t | We use our eyes to smell. | F | We smell with our nose.
+
+# Animals around us
+## 3.1 Domestic animals | Name animals kept at home
+s | Which animal gives us milk? | A dog | *A cow | A cat | Cows give milk.
+s | Which animal lays eggs? | A goat | *A hen | A dog | Hens lay eggs.
+t | A dog can guard a house. | T | Dogs bark at strangers.
+## 3.2 Wild animals | Name animals that live in the bush
+s | Which is a wild animal? | A sheep | *A lion | A hen | Lions live in the wild.
+s | Where does a fish live? | *In water | In a tree | In a nest | Fish live in water.
+t | A snake is a domestic animal. | F | Snakes live in the wild.
+
+# Keeping clean
+## 4.1 Washing | Keep the body clean
+s | When should we wash our hands? | *Before eating | Only on Sunday | Never | Clean hands keep germs away.
+s | What do we use to wash our hands? | Sand | *Soap and water | Oil | Soap and water remove dirt.
+t | We should brush our teeth every day. | T | Brush every morning and night.
+## 4.2 A clean place | Keep our home and school clean
+s | Where should we put rubbish? | On the road | *In a dustbin | In the classroom | Rubbish goes in a dustbin.
+s | Which keeps flies away? | Leaving food open | *Covering food | Throwing rubbish | Covered food stays clean.
+t | Dirty water can make us sick. | T | Drink clean water.

@@ -1,0 +1,1 @@
+<div class="row">@if($rows->previousPageUrl())<a href="{{ $rows->previousPageUrl() }}">&larr; Previous</a>@endif @if($rows->nextPageUrl())<a href="{{ $rows->nextPageUrl() }}">Next &rarr;</a>@endif</div>

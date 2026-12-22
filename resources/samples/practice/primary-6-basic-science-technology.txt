@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Health
+## 1.1 Diseases | Know how some diseases spread
+s | Malaria is spread by | flies | *mosquitoes | goats | A mosquito bite passes malaria.
+s | Cholera is spread through | *dirty water | sunlight | clean air | Germs in dirty water.
+t | Sleeping under a treated net helps prevent malaria. | T | The net keeps mosquitoes away.
+## 1.2 Immunisation | Know why we immunise children
+s | Immunisation protects children from | *some diseases | rain | hunger | Vaccines prevent diseases.
+s | Which disease does immunisation help prevent? | *Polio | Hunger | Sunburn | Polio vaccine protects children.
+t | Vaccines are given at health centres. | T | Health workers give them.
+
+# Forces
+## 2.1 Push and pull | Name forces
+s | Opening a door away from you is a | pull | *push | lift | You push it away.
+s | The force that pulls things down to the ground is | magnetism | *gravity | friction | Gravity pulls things down.
+t | A force can change the speed of an object. | T | A push can speed a ball up.
+## 2.2 Friction and magnets | Know friction and magnetism
+s | Friction is greater on a | wet tile floor | *rough road | smooth glass | Rough surfaces grip.
+s | A magnet attracts | wood | *iron nails | paper | Magnets pull iron.
+t | Two north poles of magnets attract each other. | F | Like poles push apart.
+
+# The solar system
+## 3.1 The sun and planets | Name the planets
+n | How many planets go round the sun? | 8 | Mercury to Neptune.
+s | Which planet do we live on? | Mars | *Earth | Venus | We live on Earth.
+s | Which is closest to the sun? | *Mercury | Earth | Jupiter | Mercury is closest.
+## 3.2 Day and night | Explain day and night
+s | Day and night happen because the Earth | moves away from the sun | *turns on its axis | stops moving | The Earth spins.
+n | How many hours does the Earth take to turn once? | 24 | One turn makes one day.
+t | The sun rises in the east. | T | It rises in the east and sets in the west.
+
+# Technology
+## 4.1 The internet | Use the internet wisely
+s | A web browser is used to | *visit websites | type letters only | print photos only | Browsers open websites.
+s | Which is a safe password? | 12345 | *Tz7!ruka9 | password | Mix letters, numbers and signs.
+t | You should check if information online is true. | T | Not everything online is true.
+## 4.2 Tools and safety | Use tools safely
+s | Which tool is used to drive in nails? | Saw | *Hammer | Screwdriver | A hammer drives nails.
+s | Which tool cuts wood? | *Saw | Pliers | Spanner | A saw cuts wood.
+t | Goggles protect the eyes in a workshop. | T | They keep dust and chips out.

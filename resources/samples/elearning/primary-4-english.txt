@@ -1,0 +1,112 @@
+; Original sample content, written for this portal. The layout is explained in primary-4-mathematics.txt.
+
+# Nouns
+## 1.1 Naming words | Say what a noun is; Find nouns in a sentence
+> A noun is a naming word. It names a person, an animal, a place or a thing.
+T Person;Animal;Place;Thing / teacher;goat;market;pencil / farmer;hen;Lafia;basket
+> In the sentence "The farmer sold a goat", the words farmer and goat are nouns.
+- Look around the class and name five things. Every word you say is a noun.
+s | Which word is a noun? | quickly | sing | *basket | happy | A basket is a thing, so the word that names it is a noun.
+m | Choose all the nouns in this sentence: The teacher opened the window. | *teacher | opened | *window | the | A teacher is a person and a window is a thing.
+## 1.2 Common and proper nouns | Tell common nouns from proper nouns; Use capital letters for proper nouns
+> A common noun names any person, place or thing. A proper noun is the special name of one of them, and it begins with a capital letter.
+T Common noun;Proper noun / girl;Ladi / town;Akwanga / river;Benue
+> We write "My friend Ladi lives in Akwanga", not "my friend ladi lives in akwanga".
+s | Which of these is a proper noun? | river | *Keffi | school | doctor | Keffi is the special name of one town.
+t | The names of days, like Monday, begin with a capital letter. | T | Days have special names, so they are proper nouns.
+## 1.3 One and more than one | Make plurals with s and es; Use plurals in sentences
+> Singular means one. Plural means more than one.
+- Most nouns add s: one book, two books.
+- Nouns that end in s, x, ch or sh add es: one box, two boxes.
+- Nouns that end in a consonant and y change y to ies: one baby, two babies.
+s | Finish the word sum: $\text{box} + \text{es} = \text{?}$ | boxs | *boxes | boxies | boxen | A noun that ends in x adds es.
+a | Write the plural of "baby". | babies | Change y to i and add es.
+s | Finish the word sum: $\text{brush} + \text{es} = \text{?}$ | brushs | brushies | *brushes | brush | A noun that ends in sh adds es.
+## 1.4 Plurals that change | Learn plurals with a new spelling; Use them in sentences
+> Some nouns do not add s. They change inside, or they stay the same.
+T One;Many / child;children / man;men / tooth;teeth / foot;feet / sheep;sheep
+> Say: "One child is here. Three children are there."
+s | Choose the right word: Two ___ are playing outside. | childs | child | *children | childrens | The plural of child is children.
+a | Write the plural of "tooth". | teeth | The middle of the word changes.
+t | The plural of "sheep" is "sheeps". | F | Sheep stays the same: one sheep, ten sheep.
+## 1.5 Nouns that show owning | Use 's to show the owner
+> We add 's to a noun to show that something belongs to somebody.
+- The bag of Musa is Musa's bag.
+- The tail of the dog is the dog's tail.
+> The small mark is called an apostrophe. It stands before the s when there is one owner.
+s | Which is correct for one girl who owns a pen? | the girls pen | *the girl's pen | the girls' pen | the girl pen | One owner takes 's.
+s | Finish the word sum: $\text{Musa} + \text{'s} + \text{ball} = \text{?}$ | Musas ball | Musa ball | *Musa's ball | Musas' ball | The ball belongs to Musa.
+
+# Verbs
+## 2.1 Doing words | Say what a verb is; Find the verb in a sentence
+> A verb is a doing word. It tells what a person, an animal or a thing does.
+- Birds fly. The verb is fly.
+- Amina reads a story. The verb is reads.
+> Every full sentence has a verb. To find it, ask: what is happening?
+s | Which word is the verb: The goat ate the yam peels. | goat | *ate | yam | peels | Ate tells what the goat did.
+m | Choose all the verbs. | *jump | table | *write | green | You can jump and you can write, so these are doing words.
+## 2.2 Things we do every day | Use the simple present; Add s after he, she and it
+> We use the present form for things that happen every day. After he, she, it or one name, the verb adds s.
+T I, you, we, they;He, she, it / walk;walks / eat;eats / go;goes
+> I walk to school. Danladi walks to school too.
+s | Choose the right word: My mother ___ rice every Sunday. | cook | *cooks | cooking | cooked | My mother can be called she, so the verb adds s.
+s | Finish the word sum: $\text{go} + \text{es} = \text{?}$ | gos | goess | *goes | going | Go adds es after he, she and it.
+## 2.3 Things we did before | Add ed for the past; Spell past verbs
+> For something that is finished, most verbs add ed: yesterday we played.
+- cook, cooked
+- dance, danced (only d, because e is there)
+- carry, carried (y changes to i)
+- stop, stopped (double the p)
+s | Finish the word sum: $\text{carry} + \text{ed} = \text{?}$ | carryed | *carried | carred | carryd | Change y to i, then add ed.
+a | Write the past of "dance". | danced | The word already ends in e, so add only d.
+## 2.4 Past verbs that change | Learn verbs that do not add ed; Use them in a story
+> Some verbs get a new word in the past.
+T Now;Before / go;went / eat;ate / see;saw / buy;bought / run;ran
+> Yesterday Ene went to the market. She saw her aunt and bought a mango.
+s | Choose the right word: Last week we ___ to Nasarawa Eggon. | goed | go | *went | gone | The past of go is went.
+a | Write the past of "buy". | bought | Buy changes to bought.
+t | "She eated the mango" is correct English. | F | The past of eat is ate.
+## 2.5 Now, at this moment | Use am, is and are with ing
+> For something happening now we use am, is or are and a verb with ing.
+- I am writing.
+- The baby is sleeping.
+- They are singing.
+> Listen to the sounds around you. Say three things that are happening now.
+s | Choose the right word: The boys ___ playing football now. | is | am | *are | be | The boys can be called they, and they takes are.
+s | Finish the word sum: $\text{write} + \text{ing} = \text{?}$ | writeing | *writing | writting | writin | Drop the e before ing.
+s | {clock 7 30 | A clock that shows half past seven} What time does the clock show? | Half past six | Seven o'clock | *Half past seven | Quarter past seven | The short hand is between 7 and 8 and the long hand points to 6.
+
+# Words that describe
+## 3.1 Adjectives | Say what an adjective does; Use adjectives
+s | Which word describes the noun: a tall tree | a | *tall | tree | none of them | Tall tells what kind of tree it is.
+m | Choose all the words that can describe a mango. | *sweet | *yellow | slowly | eat | Sweet and yellow tell what it is like.
+## 3.2 Comparing two things | Add er to compare two
+s | Finish the word sum: $\text{small} + \text{er} = \text{?}$ | smaler | *smaller | more small | smallest | Add er to compare two things.
+s | {chart Ada:8,Bala:5,Chi:11 | A bar chart of books read: Ada 8, Bala 5, Chi 11} Which sentence is true? | Bala read more books than Ada. | *Ada read more books than Bala. | Ada read the most books. | Chi read fewer books than Bala. | Ada read 8 books and Bala read 5.
+## 3.3 Comparing many things | Add est to compare three or more
+s | Finish the word sum: $\text{big} + \text{est} = \text{?}$ | bigest | bigger | *biggest | most big | Double the g, then add est.
+a | Complete: good, better, ___ | best | Good changes to better and best.
+s | Finish the word sum: $\text{happy} + \text{est} = \text{?}$ | happyest | *happiest | happest | most happy | Change y to i, then add est.
+## 3.4 Opposites | Give the opposite of a word; Make opposites with un
+s | Finish the word sum: $\text{un} + \text{happy} = \text{?}$ | *unhappy | happyless | unhapy | dishappy | Un at the front means not.
+s | What is the opposite of "full"? | heavy | *empty | large | closed | A cup with nothing in it is empty.
+## 3.5 Words of nearly the same meaning | Choose a word with the same meaning
+s | Which word means nearly the same as "begin"? | end | *start | wait | stop | To begin a race is to start it.
+t | "Glad" and "happy" mean nearly the same. | T | Both tell of a good feeling.
+
+# Sentences and where things are
+## 4.1 Telling sentences | Begin with a capital letter; End with a full stop
+s | Which is a full telling sentence? | On the mat | *The hen is on the mat. | Is the hen on the mat? | The brown hen | It tells something, has a verb and ends with a full stop.
+n | How many words are in this sentence: The old man sat down. | 5 | The, old, man, sat, down.
+## 4.2 Asking sentences | Use a question mark; Use who, what, where and when
+s | Which word asks about a place? | Who | When | *Where | Why | Where is your school? The answer is a place.
+t | An asking sentence ends with a question mark. | T | For example: Where are you going?
+## 4.3 In, on and under | Use words that tell where
+s | {ball under | A ball on the floor below a table} Where is the ball? | It is on the table. | *It is under the table. | It is in the box. | It is behind the door. | The ball is below the table, so it is under it.
+s | {ball on | A ball on top of a table} Where is the ball? | *It is on the table. | It is under the table. | It is in the bag. | It is beside the table. | The ball touches the top of the table.
+## 4.4 Joining sentences | Join with and, but and because
+s | Choose the right word: I was late ___ it rained. | but | *because | and | or | Because gives the reason.
+s | Choose the right word: The soup is hot, ___ it tastes good. | because | or | *but | so | But joins two ideas that seem different.
+## 4.5 Reading signs | Read short signs; Say what to do
+s | {sign KEEP OFF THE GRASS | A sign that says: Keep off the grass} What does the sign tell you to do? | Cut the grass. | Sit on the grass. | *Do not walk on the grass. | Water the grass. | Keep off means do not step on it.
+s | {sign WASH YOUR HANDS | A sign that says: Wash your hands} Where would you most likely see this sign? | On a bus | *Near a tap | On a tree | On a goat | Hands are washed at a tap.

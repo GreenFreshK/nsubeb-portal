@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Parts of speech
+## 1.1 Adverbs | Find words that tell how, when or where
+s | "She sang sweetly." Which word is the adverb? | She | sang | *sweetly | Sweetly tells how she sang.
+s | Which word tells when? | quickly | *yesterday | here | Yesterday tells when.
+t | Many adverbs end in -ly. | T | slowly, kindly, loudly.
+## 1.2 Prepositions | Use words that show place
+s | The cat is hiding ... the table. | *under | quickly | and | Under shows where.
+s | We travelled from Keffi ... Lafia. | on | *to | at | From one place to another.
+t | "between" is a preposition. | T | It shows position.
+
+# Tenses
+## 2.1 Simple past | Use the past form of common verbs
+s | Yesterday I ... to the market. | go | *went | gone | Go becomes went.
+s | Last week we ... a new song. | sing | *sang | sung | Sing becomes sang.
+a | The past form of "eat" is ... | ate | Today I eat; yesterday I ate.
+## 2.2 Future time | Use will and going to
+s | Tomorrow it ... rain. | was | *will | did | Will points to the future.
+s | Which sentence is about the future? | I cooked rice. | *I will cook rice. | I cook rice. | Will cook is future.
+t | "I am going to visit my aunt" is about the future. | T | Going to shows a plan.
+
+# Punctuation
+## 3.1 Commas | Use commas in lists
+s | Which is written correctly? | I bought yams rice and beans. | *I bought yams, rice and beans. | I, bought yams rice, and beans. | Commas separate items in a list.
+t | We put a comma between items in a list. | T | Commas break up the list.
+s | Which mark shows strong feeling? | . | *! | , | The exclamation mark.
+## 3.2 Speech marks | Show the words someone says
+s | Which is correct? | *"Come here," said Mother. | Come here, "said Mother." | "Come here, said Mother." | The spoken words go inside the marks.
+t | Speech marks go around the words a person says. | T | That is their use.
+s | "Where are you going?" asked Bala. Who is asking? | *Bala | Mother | The teacher | Bala asked the question.
+
+# Comprehension and writing
+## 4.1 Main idea | Find what a passage is mostly about
+s | "Bees collect nectar from flowers. They turn it into honey and store it in the hive." The passage is mostly about | flowers | *how bees make honey | hives for sale | Every sentence is about bees making honey.
+s | Where do bees store honey? | In flowers | *In the hive | In the soil | The passage says the hive.
+t | The main idea is the most important point of a passage. | T | That is the main idea.
+## 4.2 Letter writing | Know the parts of an informal letter
+s | Which part comes first in an informal letter? | *The writer's address | The signature | The body | The address is at the top right.
+s | Which ending suits a letter to a friend? | Yours faithfully | *Your loving friend | Yours sincerely, Sir | A friendly ending.
+t | An informal letter is written to a friend or family member. | T | Formal letters go to offices.

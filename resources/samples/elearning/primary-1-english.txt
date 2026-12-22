@@ -1,0 +1,97 @@
+; Original sample content, written for this portal. The layout is explained in primary-4-mathematics.txt.
+
+# Letters and sounds
+## 1.1 The letters a to e | Say the letters a, b, c, d, e; Say the sound of each
+> Letters make words. Every letter has a sound.
+T Letter;Word / a;ant / b;ball / c;cup / d;dog / e;egg
+- Say the letter, then the word.
+s | {thing ball | A round ball} Which letter begins the name of this picture? | a | *b | d | t | Ball begins with b.
+s | {thing cup | A cup with a handle} Which letter begins the name of this picture? | *c | e | a | d | Cup begins with c.
+## 1.2 The letters f to j | Say the letters f, g, h, i, j
+> Listen to the first sound in each word.
+T Letter;Word / f;fish / g;goat / h;house / i;ink / j;jug
+s | {thing fish | A fish with a tail} Which letter begins the name of this picture? | h | g | *f | s | Fish begins with f.
+s | {thing house | A house with a door and a roof} Which letter begins the name of this picture? | f | *h | j | m | House begins with h.
+## 1.3 The letters k to t | Say the letters k to t
+> k is for kite, l is for leg, m is for mat, n is for nose, p is for pot, s is for sun and t is for tree.
+- Find something in your class that begins with p.
+s | {thing sun | The sun with its rays} Which letter begins the name of this picture? | t | m | *s | n | Sun begins with s.
+s | {thing tree | A tree with leaves on top} Which letter begins the name of this picture? | *t | s | l | p | Tree begins with t.
+## 1.4 The five vowels | Name the five vowels
+> Five letters are called vowels: a, e, i, o, u. Most words have one of them.
+- c a t has the vowel a.
+- p e n has the vowel e.
+n | How many vowels are there? | 5 | They are a, e, i, o and u.
+m | Choose all the vowels. | *a | b | *o | t | a and o are vowels. b and t are not.
+t | The letter u is a vowel. | T | The vowels are a, e, i, o, u.
+## 1.5 Building short words | Join three sounds to make a word
+> Say each sound. Then say them fast, together.
+- c, a, t makes cat.
+- p, e, n makes pen.
+- b, u, s makes bus.
+a | Join the sounds and write the word: c, a, t | cat | Say the sounds fast: cat.
+s | Which letter is missing: p _ n (you write with it) | b | *e | o | t | p, e, n makes pen.
+
+# Naming words
+## 2.1 Names of people | Say names of people; Use a big letter for a name
+> Everybody has a name. A name begins with a big letter.
+- Musa, Ada, Ene, James
+- father, mother, teacher, baby
+s | How do we begin the name James? | with a small j | *with a big J | with a number | with a full stop | A name begins with a big letter.
+s | Who teaches you in school? | a farmer | a driver | *a teacher | a baby | A teacher teaches children.
+## 2.2 Names of animals | Name animals around us
+> Goat, hen, dog, cow and fish are names of animals.
+- A goat says "meh".
+- A dog says "woof".
+s | Which word is the name of an animal? | cup | *goat | book | chair | A goat is an animal.
+s | Which animal lives in water? | hen | goat | *fish | cow | Fish swim in water.
+## 2.3 Names of things | Name things at home and in school
+> Things have names too: table, chair, book, pot, spoon.
+- Touch your book and say: "This is my book."
+m | Choose all the things you find in a class. | *book | cow | *chair | river | We read a book and sit on a chair.
+s | What do we use to eat soup? | a pencil | *a spoon | a shoe | a bed | We put a spoon in the bowl.
+## 2.4 One and many | Add s to say more than one
+> One cup. Two cups. We add s when there is more than one.
+T One;Many / cup;cups / book;books / dog;dogs
+s | Choose the right word: I have two ___. | book | *books | bookes | boook | Two is more than one, so we add s.
+a | Write the word for more than one "cup". | cups | Add s to cup.
+## 2.5 Parts of my body | Name parts of the body
+> I have one head, two eyes, two ears, one nose and one mouth.
+- I see with my eyes.
+- I hear with my ears.
+s | What do we see with? | ears | *eyes | feet | nose | We use our eyes to see.
+n | How many hands do you have? | 2 | One on the left and one on the right.
+
+# Short sentences
+## 3.1 This is | Say what a thing is
+s | {thing cup | A cup with a handle} Choose the right sentence. | This is a tree. | *This is a cup. | This is a dog. | This is a hat. | The picture shows a cup.
+s | {thing house | A house with a door and a roof} Choose the right sentence. | *This is a house. | This is a fish. | This is a ball. | This is a bus. | The picture shows a house.
+## 3.2 He and she | Use he for a boy and she for a girl
+s | Choose the right word: My mother is here. ___ is happy. | He | *She | It | They | Mother is a woman, so we say she.
+s | Choose the right word: Musa is a boy. ___ is tall. | *He | She | It | We | Musa is a boy, so we say he.
+## 3.3 I can | Say what you can do
+s | Which one can a bird do? | read | cook | *fly | write | Birds have wings.
+m | Choose all the things you can do with your legs. | *run | eat | *jump | hear | We run and jump with our legs.
+## 3.4 Ending a sentence | Put a full stop at the end
+s | What do we put at the end of "I like rice"? | a big letter | *a full stop | a number | nothing | A telling sentence ends with a full stop.
+t | A sentence begins with a big letter. | T | For example: The dog ran.
+## 3.5 Is and are | Use is for one and are for many
+s | Choose the right word: The cat ___ small. | are | *is | am | be | There is one cat.
+s | Choose the right word: The boys ___ in school. | is | am | *are | be | There is more than one boy.
+
+# Talking with others
+## 4.1 Greetings | Greet people at the right time
+s | What do we say when we wake up? | Good night | *Good morning | Goodbye | Thank you | We say good morning at the start of the day.
+s | What do we say before we sleep? | *Good night | Good morning | Welcome | Sorry | We say good night when we go to bed.
+## 4.2 Please and thank you | Use polite words
+a | Someone gives you a gift. Write "thank ___". | you / thank you | Thank you shows you are glad.
+s | Which word do we use when we ask for something? | No | *Please | Go | Bad | Please is a polite word.
+## 4.3 Colours | Name colours
+s | {shape circle | A round blue shape} What colour is the shape inside? | red | green | *blue | yellow | The shape is blue like the sky.
+s | What colour is grass? | blue | *green | red | black | Fresh grass is green.
+## 4.4 On and under | Say where a thing is
+s | {ball on | A ball on top of a table} Where is the ball? | *on the table | under the table | in a bag | on a tree | The ball is on top.
+s | {ball under | A ball on the floor below a table} Where is the ball? | on the table | *under the table | in a cup | on a bed | The ball is below the table.
+## 4.5 Days of the week | Say the days in order
+n | How many days are in one week? | 7 | Count them: Monday to Sunday.
+s | Which day comes after Monday? | Sunday | *Tuesday | Friday | Saturday | Monday, then Tuesday.

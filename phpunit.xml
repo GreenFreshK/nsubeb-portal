@@ -1,0 +1,24 @@
+<phpunit bootstrap="vendor/autoload.php" cacheResult="false">
+<testsuites><testsuite name="Portal"><directory>tests</directory></testsuite></testsuites>
+<php>
+<env name="APP_ENV" value="testing" force="true"/>
+<env name="DB_HOST" value="127.0.0.1" force="true"/>
+<env name="DB_PORT" value="3387" force="true"/>
+<env name="DB_DATABASE" value="nsubebtest" force="true"/>
+<env name="BCRYPT_ROUNDS" value="4" force="true"/>
+<env name="SESSION_DRIVER" value="array" force="true"/>
+<env name="CACHE_STORE" value="array" force="true"/>
+<env name="AI_API_KEY" value="" force="true"/>
+<env name="CLOUDINARY_CLOUD_NAME" value="" force="true"/>
+<env name="CLOUDINARY_API_KEY" value="" force="true"/>
+<env name="CLOUDINARY_API_SECRET" value="" force="true"/>
+<env name="BUNNY_STREAM_LIBRARY_ID" value="" force="true"/>
+<env name="BUNNY_STREAM_API_KEY" value="" force="true"/>
+<env name="BUNNY_STREAM_TOKEN_KEY" value="" force="true"/>
+<env name="BREVO_API_KEY" value="" force="true"/>
+<env name="AI_PROVIDER" value="" force="true"/>
+<env name="AI_KEY_GROQ" value="" force="true"/>
+<env name="AI_KEY_GEMINI" value="" force="true"/>
+<env name="AI_KEY_OPENAI" value="" force="true"/>
+</php>
+</phpunit>

@@ -1,0 +1,100 @@
+; Original sample content, written for this portal. The layout is explained in primary-4-mathematics.txt.
+
+# Counting
+## 1.1 Counting to 5 | Count things up to 5; Touch one thing for each number
+> Point to each thing and say one number. The last number tells how many.
+= 1,\ 2,\ 3,\ 4,\ 5
+- Count your fingers on one hand. You have 5.
+s | {dots 1 4 | Four dots in a row} How many dots are there? | 3 | *4 | 5 | 2 | Point and count: one, two, three, four.
+n | {dots 1 5 | Five dots in a row} Count the dots. Write the number. | 5 | The last number you say is five.
+## 1.2 Counting to 10 | Count things up to 10
+> After five we say six, seven, eight, nine, ten.
+= 6,\ 7,\ 8,\ 9,\ 10
+- Count ten bottle tops with a friend.
+s | {dots 2 4 | Two rows of four dots} How many dots are there? | 6 | 7 | *8 | 10 | Four and four more make eight.
+n | {dots 2 5 | Two rows of five dots} Count all the dots. | 10 | Five and five more make ten.
+## 1.3 Numbers and their names | Match a number with its name
+> Each number has a name that we can write.
+T Number;Name / 1;one / 2;two / 3;three / 4;four / 5;five
+s | Which number is "three"? | 2 | *3 | 4 | 5 | Three is written 3.
+a | Write the name of the number 2. | two | Two is written t, w, o.
+## 1.4 What comes next | Say the number that comes next; Say the number before
+> When we count forward, we add one more.
+= 3,\ 4,\ 5,\ 6
+> The number after 5 is 6. The number before 5 is 4.
+n | Which number comes next: $4, 5, 6, \ldots$ | 7 | After six we say seven.
+s | Which number comes before 9? | 7 | *8 | 10 | 6 | We count seven, eight, nine.
+t | When we count, 10 comes after 9. | T | We say nine, then ten.
+## 1.5 More and less | Say which group has more; Say which number is bigger
+> The group with more things has the bigger number.
+- 7 is more than 4.
+- 2 is less than 6.
+s | Which number is the biggest? | 3 | 5 | *9 | 6 | Nine comes last when we count.
+m | Choose all the numbers that are less than 5. | *2 | 7 | *4 | 9 | Two and four come before five.
+
+# Adding
+## 2.1 Putting together | Put two groups together; Count them all
+> Adding means putting together. Two oranges and one orange make three oranges.
+= 2 + 1 = 3
+- Show it with your fingers.
+n | What is $2 + 2$? | 4 | Two and two more make four.
+s | Ada has 3 pencils. Musa gives her 1 more. How many pencils has she now? | 2 | 3 | *4 | 5 | $3 + 1 = 4$.
+## 2.2 The plus sign | Read the signs + and =
+> The sign $+$ means add. The sign $=$ means "is the same as".
+= 3 + 2 = 5
+> We read it: three plus two equals five.
+s | Which sign tells us to add? | $-$ | *$+$ | $=$ | $<$ | Plus means put together.
+n | What is $4 + 1$? | 5 | One more than four is five.
+## 2.3 Adding to 10 | Add two numbers up to 10
+> Start from the bigger number and count on.
+= 6 + 3 = 9
+- Say six. Then count on: seven, eight, nine.
+n | What is $5 + 5$? | 10 | Two hands have ten fingers.
+s | What is $6 + 2$? | 7 | *8 | 9 | 4 | Say six, then seven, eight.
+## 2.4 Adding zero | Add zero to a number
+> Zero means nothing. When we add nothing, the number stays the same.
+= 4 + 0 = 4
+- An empty plate has zero mangoes.
+n | What is $7 + 0$? | 7 | Nothing was added.
+t | $3 + 0 = 0$ | F | Adding nothing leaves 3.
+## 2.5 Ways to make a number | Find pairs that make 5; Find pairs that make 6
+> Different pairs can make the same number.
+= 1 + 4 = 5
+= 2 + 3 = 5
+- Hold up five fingers on two hands in different ways.
+m | Choose all the pairs that make 6. | *$3 + 3$ | $2 + 2$ | *$5 + 1$ | $4 + 4$ | Three and three make six. Five and one make six.
+s | What must we add to 2 to make 5? | 2 | *3 | 4 | 5 | $2 + 3 = 5$.
+
+# Taking away
+## 3.1 Taking some away | Take things away; Count what is left
+n | There are 5 birds on a tree. 2 fly away. How many are left? | 3 | $5 - 2 = 3$.
+s | Ene had 4 sweets. She ate 1. How many are left? | 1 | 2 | *3 | 5 | $4 - 1 = 3$.
+## 3.2 The minus sign | Read the sign -
+s | Which sign tells us to take away? | $+$ | *$-$ | $=$ | $>$ | Minus means take away.
+n | What is $6 - 1$? | 5 | One less than six is five.
+## 3.3 Taking away within 10 | Take away small numbers
+n | What is $9 - 3$? | 6 | Count back from nine: eight, seven, six.
+s | What is $8 - 4$? | 2 | 3 | *4 | 5 | Four and four make eight.
+## 3.4 Nothing left | Take away all; Take away zero
+n | What is $5 - 5$? | 0 | All are gone, so nothing is left.
+t | $8 - 0 = 8$ | T | Nothing was taken away.
+## 3.5 Add or take away | Choose to add or to take away
+s | Bala had 6 eggs. 2 broke. What do we do to find how many are left? | add | *take away | count to 10 | nothing | Broken eggs are gone, so we take away.
+m | Choose all that give 3. | *$4 - 1$ | $3 + 3$ | *$2 + 1$ | $5 - 4$ | One less than four is three. Two and one make three.
+
+# Shapes and size
+## 4.1 Circle and square | Name a circle and a square
+s | {shape circle | A round shape} What is the name of this shape? | square | *circle | triangle | star | A circle is round like the moon.
+s | {shape square | A shape with four equal sides} What is the name of this shape? | *square | circle | triangle | line | A square has four equal sides.
+## 4.2 Triangle and rectangle | Name a triangle and a rectangle
+s | {shape triangle | A shape with three sides} What is the name of this shape? | circle | square | *triangle | rectangle | A triangle has three sides.
+n | {shape triangle | A shape with three sides} How many sides has this shape? | 3 | Go round it with your finger and count.
+## 4.3 Shapes around us | Find shapes in things
+s | Which thing has the shape of a circle? | a book | a door | *a plate | a ruler | A plate is round.
+t | A ball can roll. | T | It is round.
+## 4.4 Long and short, big and small | Compare two things
+s | Which one is the longest? | a pin | a pencil | *a road | a spoon | You can walk along a road for a long time.
+s | Which animal is big? | an ant | *a cow | a fly | a bee | A cow is much bigger than the others.
+## 4.5 Sharing in two | Share things in two equal parts
+s | {bar 2 1 | A bar cut in two equal parts, one of them shaded} How much of the bar is blue? | all | *half | none | two | One of two equal parts is a half.
+n | Share 4 oranges between 2 children. How many does each one get? | 2 | Two for one child and two for the other.

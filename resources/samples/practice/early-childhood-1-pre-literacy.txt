@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal. The teacher reads each question aloud to the child.
+
+# Listening
+## 1.1 Sounds around us | Name sounds we hear
+s | Which animal says "moo"? | *A cow | A cat | A dog | The cow says moo.
+s | Which animal says "baa"? | A hen | *A sheep | A dog | The sheep says baa.
+t | A cat says "meow". | T | That is the sound a cat makes.
+## 1.2 Loud and soft | Say if a sound is loud or soft
+s | Which sound is loud? | A whisper | *A drum | A feather | A drum is loud.
+s | Which sound is soft? | *A whisper | A lorry horn | A big drum | We whisper softly.
+t | Thunder is a soft sound. | F | Thunder is very loud.
+
+# My body
+## 2.1 Parts of my face | Name parts of the face
+s | What do we see with? | *Eyes | Ears | Nose | We see with our eyes.
+s | What do we hear with? | Eyes | *Ears | Mouth | We hear with our ears.
+s | What do we smell with? | Ears | Hands | *Nose | We smell with our nose.
+## 2.2 Hands and feet | Name hands and feet
+s | What do we walk with? | Hands | *Feet | Ears | We walk on our feet.
+s | What do we clap with? | *Hands | Feet | Nose | We clap our hands.
+t | We eat with our ears. | F | We eat with our mouth.
+
+# Letters a, b, c
+## 3.1 The letter a | Say the sound of a
+s | Which word starts with "a"? | *apple | ball | cup | Apple starts with a.
+s | Which letter is this: a? | *a | b | c | It is the letter a.
+t | "ant" starts with a. | T | a, ant.
+## 3.2 The letters b and c | Say the sounds of b and c
+s | Which word starts with "b"? | apple | *ball | cat | Ball starts with b.
+s | Which word starts with "c"? | ball | egg | *cup | Cup starts with c.
+t | "bag" starts with c. | F | Bag starts with b.
+
+# Colours
+## 4.1 Red, yellow, blue | Name three colours
+s | What colour is a ripe tomato? | *Red | Blue | Green | A ripe tomato is red.
+s | What colour is the sky on a clear day? | Red | *Blue | Black | The clear sky is blue.
+s | What colour is a ripe banana? | Blue | *Yellow | Red | A ripe banana is yellow.
+## 4.2 Green and white | Name green and white
+s | What colour are leaves? | *Green | Red | White | Most leaves are green.
+s | What colour is milk? | Black | *White | Green | Milk is white.
+t | Grass is green. | T | Grass is green.

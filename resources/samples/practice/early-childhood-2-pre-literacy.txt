@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal. The teacher reads each question aloud to the child.
+
+# Letter sounds
+## 1.1 Letters d, e, f | Say the sounds of d, e and f
+s | Which word starts with "d"? | *dog | egg | fan | Dog starts with d.
+s | Which word starts with "e"? | dog | *egg | fish | Egg starts with e.
+s | Which word starts with "f"? | cat | egg | *fish | Fish starts with f.
+## 1.2 Letters g, h, i | Say the sounds of g, h and i
+s | Which word starts with "g"? | *goat | hat | ink | Goat starts with g.
+s | Which word starts with "h"? | goat | *hen | ink | Hen starts with h.
+t | "ink" starts with i. | T | i, ink.
+
+# Rhyming words
+## 2.1 Words that sound alike | Find words that rhyme
+s | Which word rhymes with "cat"? | dog | *hat | cup | Cat and hat end the same way.
+s | Which word rhymes with "pen"? | *hen | pot | bag | Pen and hen end the same way.
+t | "sun" and "fun" rhyme. | T | Both end with "un".
+## 2.2 More rhymes | Say a rhyming word
+s | Which word rhymes with "bed"? | *red | cup | sit | Bed and red end the same way.
+s | Which word rhymes with "log"? | cat | *dog | bus | Log and dog end the same way.
+t | "car" and "box" rhyme. | F | They end differently.
+
+# Our family
+## 3.1 People at home | Name people in a family
+s | Who is your father's son? | Your aunt | *Your brother | Your grandmother | A son of your father is your brother.
+s | Your mother's mother is your | sister | *grandmother | cousin | She is your grandmother.
+t | A family can have a father, a mother and children. | T | That is a family.
+## 3.2 Kind words | Use kind words
+s | What do we say when someone helps us? | *Thank you | Go away | No | We say thank you.
+s | What do we say when we ask for something? | *Please | Stop | Bye | We say please.
+t | We say "sorry" when we hurt someone. | T | Saying sorry is kind.
+
+# Things we use
+## 4.1 At school | Name things at school
+s | What do we write with? | *A pencil | A plate | A spoon | We write with a pencil.
+s | Where do we sit in class? | *On a chair | On a roof | On a tree | We sit on a chair.
+t | We read a book. | T | Books are for reading.
+## 4.2 At home | Name things at home
+s | What do we sleep on? | *A bed | A pot | A cup | We sleep on a bed.
+s | What do we cook in? | A bed | *A pot | A shoe | We cook food in a pot.
+t | We drink water from a cup. | T | A cup holds water.

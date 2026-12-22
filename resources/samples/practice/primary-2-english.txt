@@ -1,0 +1,42 @@
+; Original sample practice questions, written for this portal.
+
+# Naming words
+## 1.1 Nouns | Find naming words
+s | Which word is a naming word? | run | *goat | happy | A goat is a thing we can name.
+s | Find the naming word: "The boy kicks the ball." | kicks | *ball | the | Ball names a thing.
+t | "Lafia" is a naming word. | T | Lafia is the name of a town.
+## 1.2 One and many | Add s for more than one
+s | One cup, two ... | cup | *cups | cupes | Add s: cups.
+s | One box, two ... | boxs | *boxes | box | Words ending in x take es.
+a | One hen, three ... | hens | Add s to hen.
+
+# Action words
+## 2.1 Verbs | Find doing words
+s | Which word is a doing word? | table | *jump | blue | We can jump.
+s | "Ngozi sings a song." Which word is the doing word? | Ngozi | *sings | song | Singing is what she does.
+t | "eat" is a doing word. | T | We eat food.
+## 2.2 Now and yesterday | Use -ed for yesterday
+s | Today I play. Yesterday I ... | play | *played | playing | Add ed for the past.
+s | Today we walk. Yesterday we ... | walks | *walked | walking | Walk becomes walked.
+a | Today I jump. Yesterday I ... | jumped | Add ed to jump.
+
+# Sentences
+## 3.1 Capital letters and full stops | Begin with a capital and end with a full stop
+s | Which sentence is written well? | the dog is big | *The dog is big. | dog The big is. | It begins with a capital and ends with a full stop.
+t | A sentence begins with a capital letter. | T | Always start with a capital.
+s | Which mark ends a telling sentence? | ? | *. | , | A telling sentence ends with a full stop.
+## 3.2 Asking sentences | Use a question mark
+s | Which is an asking sentence? | I am six. | *Where is my bag? | Go home. | It asks and ends with ?
+s | Which word begins many questions? | *What | Cat | Run | What, where and who begin questions.
+t | "How old are you?" ends with a full stop. | F | It ends with a question mark.
+
+# Reading
+## 4.1 A short story | Read and answer
+; Story: Musa went to the farm with his father. They planted maize. Then it rained and they ran home.
+s | Musa went to the farm with his father. They planted maize. Who went with Musa? | His sister | *His father | His friend | The story says his father.
+s | In the story, what did they plant? | Yams | *Maize | Rice | They planted maize.
+s | Why did they run home? | It was night | *It rained | They were hungry | Then it rained and they ran home.
+## 4.2 Opposites | Give the opposite of a word
+s | The opposite of "hot" is | warm | *cold | big | Hot and cold are opposites.
+s | The opposite of "up" is | *down | in | on | Up and down are opposites.
+a | The opposite of "big" is ... | small / little | Big and small are opposites.

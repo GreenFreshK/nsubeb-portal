@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Whole numbers
+## 1.1 Order of operations | Work out mixed sums in the right order
+n | What is 6 + 4 x 2? | 14 | Multiply first: 4 x 2 = 8, then 6 + 8.
+n | What is (6 + 4) x 2? | 20 | Brackets first: 10 x 2.
+s | 20 - 12 / 4 = | 2 | *17 | 8 | Divide first: 12 / 4 = 3, then 20 - 3.
+## 1.2 Squares and square roots | Find squares and square roots
+n | What is 9 squared? | 81 | 9 x 9 = 81.
+n | What is the square root of 64? | 8 | 8 x 8 = 64.
+t | 15 squared is 225. | T | 15 x 15 = 225.
+
+# Ratio and proportion
+## 2.1 Ratio | Write and share in a ratio
+s | There are 12 boys and 8 girls. The ratio of boys to girls is | 12:20 | *3:2 | 2:3 | 12:8 simplifies to 3:2.
+n | Share 30 oranges in the ratio 2:1. How many in the bigger share? | 20 | 3 parts of 10; the bigger is 2 parts.
+t | 4:6 is the same ratio as 2:3. | T | Divide both by 2.
+## 2.2 Direct proportion | Use the unitary method
+n | 3 exercise books cost 450 naira. What do 5 cost in naira? | 750 | One costs 150; 5 x 150 = 750.
+n | A bus uses 4 litres of fuel for 60 km. How many km for 1 litre? | 15 | 60 / 4 = 15.
+s | If 2 pens cost 100 naira, 6 pens cost | 200 naira | *300 naira | 600 naira | One pen costs 50 naira.
+
+# Measurement
+## 3.1 Area and perimeter | Find the area and perimeter of rectangles
+n | A rectangle is 8 m long and 5 m wide. What is its area in square metres? | 40 | Area = length x width.
+n | What is the perimeter in m of the same 8 m by 5 m rectangle? | 26 | 8 + 5 + 8 + 5 = 26.
+s | A square has sides of 6 cm. Its area is | 24 square cm | *36 square cm | 12 square cm | 6 x 6 = 36.
+## 3.2 Volume | Find the volume of a cuboid
+n | A box is 4 cm by 3 cm by 2 cm. What is its volume in cubic cm? | 24 | 4 x 3 x 2 = 24.
+n | A cube has edges of 3 cm. What is its volume in cubic cm? | 27 | 3 x 3 x 3 = 27.
+t | Volume is measured in square units. | F | Volume uses cubic units.
+
+# Data
+## 4.1 Averages | Find the mean of a set of numbers
+n | Find the mean of 4, 6 and 8. | 6 | (4 + 6 + 8) / 3 = 6.
+n | Five pupils scored 10, 12, 8, 14 and 6. What is the mean score? | 10 | 50 / 5 = 10.
+s | The mode of 3, 5, 5, 7, 9 is | 3 | *5 | 7 | 5 appears most often.
+## 4.2 Charts | Read a simple chart
+s | A pictogram shows 1 picture for 10 learners. How many learners do 4 pictures show? | 14 | *40 | 400 | 4 x 10 = 40.
+t | In a bar chart, a taller bar shows a bigger number. | T | Height shows the amount.
+n | In a class, 12 like rice and 9 like beans. How many more like rice? | 3 | 12 - 9 = 3.

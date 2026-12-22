@@ -1,0 +1,103 @@
+What can I ask here?
+also: help menu what can you do options assistance
+You can ask about signing in, login cards, admission, results, lessons, tests, the e-library, certificates, transfers and staff records. If I do not know the answer, a person from our team will help you.
+
+I cannot sign in. What should I do?
+also: login problem wrong password sign in failed cannot log in cant login portal not opening not working page access denied account
+Check that you typed your user ID and password exactly as they are on your login card. Learners have an ID that starts with STU, and staff have one that starts with STF. Wait one minute after several wrong tries. If it still fails, learners should ask their school office, and staff should ask their head teacher or local education office.
+
+I forgot my password
+also: lost password reset new password change password remember recover
+Learners: ask your school for a new login card. Staff with an email address on their account: choose "Forgot password?" on the sign-in page. Other staff: ask your head teacher or local education office for a new password. Never send your password in this chat.
+
+How do I change my password?
+also: update password new password account
+Staff: sign in, press your name at the top right, choose "My account" and fill in "Change password". Learners cannot change their own password. Ask your school if you need a new one.
+
+I lost my login card
+also: card missing login card damaged replace print card user id lost id forgot user id number where find my user id
+Ask your school office for a new login card. They can print it for you, with your user ID on it.
+
+How do I sign in?
+also: login website enter first time where sign in page
+Choose "Portal login" at the top of the website. Type your user ID, or your email address if your account has one, and your password.
+
+How do I get admission for my child?
+also: register child enrol enroll son daughter pupil new school place apply application admit primary one jss
+Schools admit learners. Visit the school you want, or the local education office (LGEA) of your area, and ask for a place. The school office registers the child and gives you a user ID and a login card.
+
+What do I need to bring for admission?
+also: documents requirements birth certificate papers admission register
+The school needs your child's full name, date of birth, gender and religion. Please ask the school which papers it wants to see, because I do not have an approved list.
+
+How much are the school fees?
+also: fee pay payment cost money levy charges free price
+I do not have approved information about fees. Choose "Talk to a person", or ask the school or the local education office.
+
+How can I see my result?
+also: results report card report sheet marks score published term check result view
+Learners: sign in and open "Published results". You see a result after the school has checked and released it. If it is not there yet, ask your class teacher.
+
+My result is wrong
+also: mistake error missing score mark incorrect result correction subject missing
+Please tell your class teacher or head teacher. Only the school can check the marks and correct them. If the school cannot help, choose "Talk to a person".
+
+How do I practise questions?
+also: practice cbt past questions exercise quiz revise revision english mathematics
+Learners: sign in and open "Practice CBT". Choose a subject and a topic, and start. You can practise as many times as you like. Practice does not change your marks.
+
+How do I take a test or examination?
+also: exam assessed test cbt start test online timer
+Learners: sign in and open "Assessed tests". Choose the test and press start. Your answers are saved as you go. Hand it in before the time ends.
+
+My test stopped or the network went off
+also: internet connection lost test closed power light out disconnected exam interrupted browser
+Open "Assessed tests" again and go back into the test. The answers that were saved are still there, but the clock keeps running. If the time is over, tell your teacher.
+
+Where are the lessons and videos?
+also: lesson video watch learn study subject notes class teaching
+Learners: sign in and open "Lessons and Videos". Teachers: open "Lessons and videos" in the menu.
+
+How do I read books in the e-library?
+also: library book textbook read download borrow
+Sign in and open "E-library". Choose a book to read it on the screen. You can also search by the name of the book.
+
+How can I check a certificate?
+also: verify certificate genuine fake barcode qr code original confirm
+Open "Check a certificate" on the sign-in page, or scan the QR code on the certificate. Type the code under the barcode. The page shows at once if the certificate is genuine.
+
+How do I get my certificate?
+also: graduate graduation primary 6 jss 3 leaving certificate collect testimonial
+Certificates are for learners who were marked as graduated from Primary 6 or JSS 3. Please ask your school office for it.
+
+How do I change school?
+also: transfer move another school new school learner transfer relocate change of school
+Ask your present school or the local education office for a transfer. The learner keeps the same user ID and all school records.
+
+How can a teacher be transferred?
+also: staff transfer posting redeploy move teacher another school
+Please speak to your head teacher or local education office. They send staff transfers in the portal, and your record moves with you.
+
+How do I complete my staff record?
+also: staff profile my record passport photo qualification employment details update upload teacher information
+Staff: sign in and open "My record". Fill in each part and save it. The page shows what is still missing.
+
+How do teachers enter marks?
+also: marks entry scores ca continuous assessment exam input result teacher enter
+Teachers: sign in and open "Marks entry". Choose the class and the subject, then type the marks. Subjects show only for the classes you were given.
+
+A learner is missing from my class
+also: student pupil not on list missing name class list register teacher
+Please ask your head teacher or the EMIS officer of your school to check the learner's class and arm. They can correct it.
+
+My name or date of birth is wrong
+also: correct name spelling change name wrong birthday details correction mistake record
+Please ask your school office to correct it. Bring a paper that shows the right name or date.
+
+Where is your office? How can I contact you?
+also: address phone number telephone email location visit office contact reach
+Please open the "Contact" page on this website. You can also choose "Talk to a person" here.
+
+How do I make a complaint?
+also: complain report problem teacher school bad treatment unfair unhappy
+I am sorry to hear that. Choose "Talk to a person" and tell our team what happened. Give the name of the school. You do not need to write names of children.

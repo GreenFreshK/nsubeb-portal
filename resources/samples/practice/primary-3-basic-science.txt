@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Our body
+## 1.1 Body organs | Name some organs and their work
+s | Which organ pumps blood? | Lungs | *Heart | Stomach | The heart pumps blood.
+s | We breathe with our | *lungs | kidneys | bones | The lungs take in air.
+t | The brain helps us think. | T | The brain controls the body.
+## 1.2 Teeth | Care for our teeth
+s | Which teeth cut food? | *Front teeth | Back teeth | No teeth | Front teeth cut.
+s | Too many sweets can cause | *tooth decay | strong teeth | long hair | Sugar harms teeth.
+t | We should visit a dentist. | T | Dentists check our teeth.
+
+# Food
+## 2.1 Classes of food | Group foods
+s | Which food gives us energy? | *Rice | Water | Salt | Rice is a carbohydrate.
+s | Which food helps the body grow? | Sugar | *Beans | Oil | Beans give protein.
+s | Which food protects us from sickness? | *Oranges | Sweets | Soft drinks | Fruits give vitamins.
+## 2.2 A balanced meal | Choose a balanced meal
+s | Which is a balanced meal? | Rice only | *Rice, beans and vegetables | Sweets and soda | It has many food classes.
+t | Eating only one kind of food is healthy. | F | We need many kinds of food.
+t | Water is important for the body. | T | We need clean water every day.
+
+# Materials
+## 3.1 Hard and soft | Group materials
+s | Which is hard? | Cotton | *Stone | Sponge | A stone is hard.
+s | Which is soft? | Iron | *Cotton wool | Glass | Cotton wool is soft.
+t | Glass can break easily. | T | Glass is brittle.
+## 3.2 Floating and sinking | Test what floats
+s | Which floats on water? | A stone | *A piece of wood | A nail | Wood floats.
+s | Which sinks in water? | A leaf | A feather | *A key | A key is heavy for its size.
+t | A plastic bottle with air floats. | T | The air helps it float.
+
+# Light and sound
+## 4.1 Light | Name sources of light
+s | Which is a source of light? | *The sun | A stone | A chair | The sun gives light.
+s | A shadow forms when light is | *blocked | coloured | loud | Something stops the light.
+t | The moon makes its own light. | F | The moon reflects light from the sun.
+## 4.2 Sound | Make and hear sounds
+s | Sound is made when things | *vibrate | sleep | melt | Vibration makes sound.
+s | Which instrument is beaten to make sound? | Flute | *Drum | Guitar | We beat a drum.
+t | We hear sound with our ears. | T | Ears hear sound.

@@ -1,0 +1,2 @@
+{{-- Delete button for a standards item or a draft version. Expects $id and $label; optional $action (default delete). The server refuses, and lists why, while anything uses the item. --}}
+<form method="post" class="inline">@csrf<input type="hidden" name="action" value="{{ $action ?? 'delete' }}"><input type="hidden" name="id" value="{{ $id }}"><x-button size="sm" variant="danger" data-confirm="Delete only {{ $label }}? Nothing else is deleted. If anything uses {{ $label }}, it is kept and you will see what uses it.">Delete</x-button></form>

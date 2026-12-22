@@ -1,0 +1,2 @@
+{{-- Website CMS sub-navigation, inside the admin shell. Styling now comes from admin.css tokens. --}}
+<nav class="editor" aria-label="Website CMS"><a class="btn btn-secondary btn-sm" href="/admin/website">Edit the website</a><a class="btn btn-secondary btn-sm" href="/admin/website/all">All content and drafts</a><a class="btn btn-secondary btn-sm" href="/admin/website/media">Pictures and files</a><a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">View the website</a></nav>

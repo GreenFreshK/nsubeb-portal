@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal. The teacher reads each question aloud to the child.
+
+# Counting to ten
+## 1.1 Six, seven, eight | Count up to eight
+s | What comes after six? | 5 | *7 | 8 | Six, then seven.
+n | Count: one, two, three, four, five, six. How many? | 6 | We stopped at six.
+t | Eight comes after seven. | T | Seven, then eight.
+## 1.2 Nine and ten | Count up to ten
+n | Two hands have how many fingers? | 10 | Five and five make ten.
+s | What comes after nine? | 8 | *10 | 7 | Nine, then ten.
+s | What comes before ten? | *9 | 8 | 11 | Nine comes just before ten.
+
+# More and less
+## 2.1 Which has more | Compare two groups
+s | Tanko has 3 mangoes. Ngozi has 5 mangoes. Who has more? | Tanko | *Ngozi | Same | Five is more than three.
+s | Which number is more? | 2 | *6 | 4 | Six is the most.
+t | 1 is more than 4. | F | 4 is more than 1.
+## 2.2 Which has less | Compare two groups
+s | Which number is less? | 7 | 9 | *3 | Three is the smallest.
+s | Amina has 2 sweets. Halima has 8 sweets. Who has less? | *Amina | Halima | Same | Two is less than eight.
+t | 5 is less than 9. | T | We count 5 before 9.
+
+# Adding one more
+## 3.1 One more | Add one more to a group
+n | You have 2 oranges. Mama gives you 1 more. How many now? | 3 | Two and one more make three.
+n | 4 and 1 more make how many? | 5 | Four, then five.
+s | 6 and 1 more make | 5 | *7 | 8 | One more than six is seven.
+## 3.2 Putting together | Put two small groups together
+n | 2 cups and 2 cups make how many cups? | 4 | One, two, three, four.
+n | 3 hens and 2 hens make how many hens? | 5 | Three and two make five.
+t | 1 and 1 make 2. | T | One and one make two.
+
+# Patterns
+## 4.1 What comes next | Finish a pattern
+s | Red, blue, red, blue, red, ... What comes next? | Red | *Blue | Green | The colours take turns.
+s | Big, small, big, small, ... What comes next? | *Big | Small | Tall | Big and small take turns.
+s | 1, 2, 3, 4, ... What comes next? | 3 | *5 | 6 | We count on by one.
+## 4.2 Days of the week | Say the days in order
+s | Which day comes after Monday? | Sunday | *Tuesday | Friday | Monday, then Tuesday.
+n | How many days are in a week? | 7 | Sunday to Saturday is seven days.
+t | Saturday comes after Friday. | T | Friday, then Saturday.

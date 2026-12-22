@@ -1,0 +1,1 @@
+<figure class="portrait">@if($image = $v->cover())<img src="/media/{{ $image->key }}" width="800" height="1000" alt="{{ $image->alt }}">@else<span class="person"><span class="pic"><span class="initials" aria-hidden="true">{{ App\Ui::initials($v->title) }}</span></span></span>@endif</figure>

@@ -1,0 +1,101 @@
+; Original sample content, written for this portal. The layout is explained in primary-4-mathematics.txt.
+
+# Whole numbers
+## 1.1 Place value to millions | Read and write numbers to millions; Give the value of a digit
+> Each place is ten times the place on its right. After thousands come ten thousands, hundred thousands and millions.
+= 3\,482\,506 = 3\,000\,000 + 482\,000 + 506
+> We read it in groups of three: three million, four hundred and eighty-two thousand, five hundred and six. The digit 8 stands for 80,000.
+s | What is the value of 6 in $2\,650\,418$? | 6,000 | 60,000 | *600,000 | 6,000,000 | The 6 is in the hundred thousands place.
+n | Write one million, two hundred and five thousand in figures. | 1205000 | There are 1,205 thousands.
+## 1.2 Factors | List the factors of a number; Find common factors
+> A factor of a number divides it and leaves no remainder. Factors come in pairs.
+= 12 = 1 \times 12 = 2 \times 6 = 3 \times 4
+> So the factors of 12 are 1, 2, 3, 4, 6 and 12. A common factor is a factor of two or more numbers.
+m | Choose all the factors of 18. | *2 | 4 | *6 | 8 | *9 | $18 = 2 \times 9 = 3 \times 6$.
+n | How many factors has the number 16? | 5 | They are 1, 2, 4, 8 and 16.
+## 1.3 Prime numbers | Say what a prime number is; Write a number as a product of primes
+> A prime number has exactly two factors: 1 and itself. The first five are 2, 3, 5, 7 and 11. The number 1 is not prime, because it has only one factor.
+= 60 = 2 \times 2 \times 3 \times 5 = 2^2 \times 3 \times 5
+> Divide by the smallest prime that works, again and again, until 1 is left.
+s | Which of these is a prime number? | 21 | 27 | *29 | 33 | $21 = 3 \times 7$, $27 = 3 \times 9$ and $33 = 3 \times 11$. Only 29 has two factors.
+t | The number 1 is a prime number. | F | It has only one factor.
+s | Write 36 as a product of primes. | $2 \times 18$ | *$2^2 \times 3^2$ | $2^3 \times 3$ | $4 \times 9$ | $36 = 2 \times 2 \times 3 \times 3$.
+## 1.4 Highest common factor | Find the HCF of two numbers; Use the HCF in problems
+> The HCF is the greatest number that divides two or more numbers exactly.
+= 24 = 2^3 \times 3, \qquad 36 = 2^2 \times 3^2
+> Take the primes found in both, each with its lower power: $2^2 \times 3 = 12$. The HCF of 24 and 36 is 12.
+n | Find the HCF of 18 and 30. | 6 | $18 = 2 \times 3^2$ and $30 = 2 \times 3 \times 5$, so the HCF is $2 \times 3$.
+s | Two ropes are 28 m and 42 m long. They are cut into equal pieces with nothing left. What is the greatest length of a piece? | 7 m | *14 m | 21 m | 84 m | The HCF of 28 and 42 is 14.
+## 1.5 Lowest common multiple | Find the LCM of two numbers; Use the LCM in problems
+> A multiple of a number is in its times table. The LCM is the smallest multiple two numbers share.
+- Multiples of 6: 6, 12, 18, 24
+- Multiples of 8: 8, 16, 24
+> The LCM of 6 and 8 is 24. With primes, take every prime with its higher power: $2^3 \times 3 = 24$.
+n | Find the LCM of 4 and 10. | 20 | $2^2 \times 5 = 20$.
+s | One bell rings every 6 minutes and another every 9 minutes. They ring together now. After how many minutes do they ring together again? | 3 | 15 | *18 | 54 | The LCM of 6 and 9 is 18.
+
+# Fractions
+## 2.1 Kinds of fractions | Tell proper and improper fractions; Change mixed numbers
+> A proper fraction is less than 1, like $\frac{3}{4}$. An improper fraction is 1 or more, like $\frac{7}{4}$. A mixed number has a whole part and a fraction.
+= \frac{7}{4} = 1\frac{3}{4}
+> To change $2\frac{1}{3}$, multiply the whole number by the denominator and add the numerator: $2 \times 3 + 1 = 7$, so it is $\frac{7}{3}$.
+s | Change $3\frac{2}{5}$ to an improper fraction. | $\frac{11}{5}$ | $\frac{15}{5}$ | *$\frac{17}{5}$ | $\frac{32}{5}$ | $3 \times 5 + 2 = 17$.
+m | Choose all the improper fractions. | *$\frac{9}{4}$ | $\frac{4}{9}$ | *$\frac{6}{6}$ | $\frac{1}{7}$ | The top is equal to or greater than the bottom.
+## 2.2 Equivalent fractions | Make equivalent fractions; Write a fraction in its lowest terms
+> Multiplying the top and the bottom by the same number does not change the size of a fraction.
+= \frac{3}{5} = \frac{3 \times 4}{5 \times 4} = \frac{12}{20}
+> To find the lowest terms, divide the top and the bottom by their HCF.
+s | {grid 3 4 9 | A rectangle of three rows and four columns, with nine small squares shaded} What fraction is shaded, in its lowest terms? | $\frac{9}{4}$ | $\frac{2}{3}$ | *$\frac{3}{4}$ | $\frac{1}{3}$ | $\frac{9}{12} = \frac{3}{4}$.
+n | What number is $n$ if $\frac{5}{8} = \frac{n}{24}$? | 15 | $24 = 8 \times 3$, so $n = 5 \times 3$.
+## 2.3 Adding and subtracting fractions | Find a common denominator; Add and subtract
+> Fractions can be added only when the parts are the same size. Use the LCM of the denominators.
+= \frac{1}{4} + \frac{2}{3} = \frac{3}{12} + \frac{8}{12} = \frac{11}{12}
+> Subtract in the same way.
+s | Work out $\frac{1}{2} + \frac{1}{3}$. | $\frac{2}{5}$ | $\frac{1}{6}$ | *$\frac{5}{6}$ | $\frac{2}{6}$ | $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.
+s | Work out $\frac{7}{8} - \frac{1}{4}$. | $\frac{6}{4}$ | *$\frac{5}{8}$ | $\frac{6}{8}$ | $\frac{3}{4}$ | $\frac{7}{8} - \frac{2}{8} = \frac{5}{8}$.
+## 2.4 Multiplying fractions | Multiply two fractions; Find a fraction of a quantity
+> Multiply the tops, then multiply the bottoms. Cancel first when you can.
+= \frac{2}{3} \times \frac{9}{10} = \frac{18}{30} = \frac{3}{5}
+> The word "of" means multiply: $\frac{3}{4}$ of 20 is $\frac{3}{4} \times 20 = 15$.
+n | Find $\frac{2}{5}$ of 45. | 18 | $45 \div 5 = 9$ and $9 \times 2 = 18$.
+s | What is $\frac{3}{4} \times \frac{8}{9}$? | $\frac{11}{13}$ | *$\frac{2}{3}$ | $\frac{27}{32}$ | $\frac{1}{2}$ | $\frac{24}{36} = \frac{2}{3}$.
+## 2.5 Dividing fractions | Use the reciprocal; Solve problems
+> To divide by a fraction, multiply by its reciprocal. The reciprocal of $\frac{2}{3}$ is $\frac{3}{2}$.
+= \frac{5}{6} \div \frac{2}{3} = \frac{5}{6} \times \frac{3}{2} = \frac{5}{4} = 1\frac{1}{4}
+> It answers the question: how many times does the second fraction fit into the first?
+n | How many pieces of $\frac{1}{4}$ m can be cut from 6 m of cloth? | 24 | $6 \div \frac{1}{4} = 6 \times 4$.
+a | What do we call $\frac{7}{3}$ when we turn $\frac{3}{7}$ upside down? | reciprocal / the reciprocal | A number times its reciprocal is 1.
+
+# Decimals and percentages
+## 3.1 Decimal places | Read decimals; Round to decimal places
+s | What is the value of 7 in $4.073$? | 7 tenths | *7 hundredths | 7 thousandths | 7 units | It is in the second place after the point.
+n | Round 8.376 to two decimal places. | 8.38 | The third digit is 6, so the second goes up.
+## 3.2 Adding and multiplying decimals | Line up the points; Count the decimal places
+n | Work out $3.45 + 12.8$. | 16.25 | Line up the points: $3.45 + 12.80$.
+n | Work out $0.6 \times 0.7$. | 0.42 | $6 \times 7 = 42$, with two decimal places.
+## 3.3 Fractions as decimals | Change fractions to decimals
+n | Write $\frac{2}{3}$ as a decimal, to two decimal places. | 0.67 ~ 0.005 | $2 \div 3 = 0.666\ldots$
+t | $\frac{3}{8} = 0.375$ | T | $3 \div 8 = 0.375$.
+## 3.4 Percentages | Say what per cent means; Change fractions to percentages
+s | {grid 10 10 35 | A square of one hundred small squares, with thirty-five shaded} What percentage is shaded? | 3.5% | *35% | 65% | 53% | 35 of 100 squares is 35 per cent.
+m | Which of these are equal to 25%? | *$\frac{1}{4}$ | $\frac{2}{5}$ | *$0.25$ | $2.5$ | $\frac{25}{100} = \frac{1}{4} = 0.25$.
+## 3.5 Percentage of a quantity | Find a percentage of an amount
+n | Find 15% of 800 naira. | 120 | $\frac{15}{100} \times 800 = 120$.
+s | A phone costs 40,000 naira. The price goes up by 5%. What is the new price? | 40,500 naira | 41,000 naira | *42,000 naira | 45,000 naira | 5% of 40,000 is 2,000.
+
+# Angles and shapes
+## 4.1 Kinds of angles | Name acute, right, obtuse and reflex angles
+s | {angle 50 | An angle of about fifty degrees} What kind of angle is this? | *Acute | Right | Obtuse | Reflex | It is less than $90^\circ$.
+s | {angle 130 | An angle of about one hundred and thirty degrees} What kind of angle is this? | Acute | Right | *Obtuse | Reflex | It is between $90^\circ$ and $180^\circ$.
+## 4.2 Angles on a line | Use the sum of angles on a straight line
+n | Two angles are on a straight line. One is $65^\circ$. Find the other, in degrees. | 115 | $180 - 65 = 115$.
+t | Angles at a point add up to $360^\circ$. | T | They make one full turn.
+## 4.3 Angles in a triangle | Use the sum of angles in a triangle
+n | A triangle has angles of $48^\circ$ and $72^\circ$. Find the third angle, in degrees. | 60 | $180 - 48 - 72 = 60$.
+s | What is each angle of an equilateral triangle? | $45^\circ$ | *$60^\circ$ | $90^\circ$ | $120^\circ$ | $180 \div 3 = 60$.
+## 4.4 Perimeter | Find the perimeter of a rectangle
+n | {rect 12 5 cm | A rectangle 12 cm long and 5 cm wide} Find the perimeter of the rectangle, in cm. | 34 | $2 \times (12 + 5) = 34$.
+a | What is the name of a shape with five sides? | pentagon / a pentagon | Penta means five.
+## 4.5 Area | Find the area of a rectangle
+n | {rect 9 4 m | A rectangle 9 m long and 4 m wide} Find the area of the rectangle, in square metres. | 36 | $9 \times 4 = 36$.
+s | A square garden has an area of 49 m². How long is one side? | 4.9 m | *7 m | 12.25 m | 24.5 m | $7 \times 7 = 49$.

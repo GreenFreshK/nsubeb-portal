@@ -1,0 +1,41 @@
+; Original sample practice questions, written for this portal.
+
+# Describing words
+## 1.1 Adjectives | Find describing words
+s | Which word describes the noun? "a tall tree" | *tall | tree | a | Tall tells us about the tree.
+s | Find the describing word: "Aisha wore a red dress." | Aisha | *red | wore | Red describes the dress.
+t | "sweet" can describe a mango. | T | A sweet mango.
+## 1.2 Comparing | Use -er and -est
+s | A goat is big. A cow is ... | big | *bigger | biggest | Use -er to compare two.
+s | Of all the animals, the elephant is the ... | taller | *tallest | tall | Use -est for the most of all.
+a | fast, faster, ... | fastest | Add est to fast.
+
+# Pronouns
+## 2.1 He, she, it, they | Use words in place of names
+s | "Halima is sick." ... is sick. | He | *She | They | Halima is a girl, so we say she.
+s | "Peter and John are friends." ... are friends. | He | She | *They | Two people: they.
+t | We use "it" for a book. | T | A book is a thing: it.
+## 2.2 I and me | Use I and me correctly
+s | ... am going to school. | Me | *I | Him | We say I am.
+s | Mother gave ... a gift. | I | *me | she | Mother gave me.
+t | "Me went home" is correct. | F | We say "I went home."
+
+# Spelling
+## 3.1 Word families | Spell words with the same ending
+s | Which word belongs with "light", "night"? | *bright | bite | lit | All end in -ight.
+s | Choose the right spelling. | skool | *school | scool | School is spelled s-c-h-o-o-l.
+a | Spell the word for the number 7. | seven | s-e-v-e-n.
+## 3.2 Silent letters | Spot letters we do not say
+s | Which letter is silent in "knife"? | *k | n | f | We do not say the k.
+s | Which letter is silent in "write"? | *w | r | t | We do not say the w.
+t | In "lamb" the b is silent. | T | We say "lam".
+
+# Reading
+## 4.1 Reading for facts | Answer questions from a passage
+s | "The Farin Ruwa falls are in Nasarawa State. Water falls from a high rock." Where are the falls? | Lagos | *Nasarawa State | Kano | The passage says Nasarawa State.
+s | In the passage, what falls from a high rock? | Sand | *Water | Leaves | Water falls from a high rock.
+t | A passage is a short piece of writing. | T | We read a passage and answer questions.
+## 4.2 Joining words | Use and, but, because
+s | I like rice ... I like beans. | but | *and | because | And joins two things we like.
+s | I stayed home ... I was sick. | and | but | *because | Because gives the reason.
+s | Tunde is small ... he is strong. | *but | and | because | But shows a difference.

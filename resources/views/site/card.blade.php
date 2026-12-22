@@ -1,0 +1,2 @@
+<article><a href="/read/{{ $item->entry->slug }}">@if($image = $item->cover())<img loading="lazy" src="/media/{{ $image->key }}?small=1" alt="{{ $image->alt }}">@endif
+<span class="in"><small>{{ $item->category ?? config('website.types.'.$item->entry->type) }} &middot; {{ $item->publish_at->format('j M Y') }}</small><h3>{{ $item->title }}</h3><p>{{ $item->options['role'] ?? $item->summary }}</p></span></a></article>

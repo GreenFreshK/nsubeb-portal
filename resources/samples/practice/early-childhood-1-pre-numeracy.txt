@@ -1,0 +1,42 @@
+; Original sample practice questions, written for this portal. Same layout as samples/elearning/primary-4-mathematics.txt.
+; The teacher reads each question aloud to the child.
+
+# Counting to three
+## 1.1 One thing | Show one thing; Say "one"
+s | Musa has one ball. How many balls has Musa? | *1 | 2 | 3 | One ball means one.
+t | A child has one nose. | T | Each of us has one nose.
+s | Which number is one? | 3 | *1 | 2 | This is the number one.
+## 1.2 Two and three | Count two things; Count three things
+s | Ada has two hands. How many hands? | 1 | *2 | 3 | Count them: one, two.
+n | Count: cup, cup, cup. How many cups? | 3 | One, two, three cups.
+t | Two is more than three. | F | Three is more than two.
+
+# Counting to five
+## 2.1 Four things | Count four things
+n | A chair has four legs. How many legs? | 4 | One, two, three, four.
+s | What comes after three? | 2 | *4 | 5 | We say three, then four.
+t | We count one, two, three, four. | T | That is the right order.
+## 2.2 Five things | Count five things
+n | Show the fingers of one hand. How many fingers? | 5 | One hand has five fingers.
+s | What comes after four? | 3 | 2 | *5 | Four, then five.
+s | Which is the biggest number? | 2 | 3 | *5 | Five comes last when we count.
+
+# Shapes
+## 3.1 Circles | Find a round shape
+s | Which one is round like a circle? | *A plate | A book | A door | A plate is round.
+t | A ball is round. | T | A ball has no corners.
+s | How many corners has a circle? | *0 | 2 | 4 | A circle has no corners.
+## 3.2 Squares and triangles | Name a square and a triangle
+s | How many sides has a triangle? | 2 | *3 | 4 | A triangle has three sides.
+s | How many sides has a square? | 3 | *4 | 5 | A square has four sides that are the same.
+t | A square has three sides. | F | A square has four sides.
+
+# Big and small
+## 4.1 Big and small | Say which is big and which is small
+s | Which is bigger? | *An elephant | A goat | A hen | An elephant is very big.
+s | Which is smaller? | A cow | *An ant | A horse | An ant is very small.
+t | A baby is smaller than its mother. | T | Babies are small.
+## 4.2 Long and short | Say which is long and which is short
+s | Which is longer? | *A snake | A finger | A spoon | A snake is long.
+s | Which is taller? | A cat | *A tree | A cup | A tree is tall.
+t | A pencil is longer than a road. | F | A road is much longer.

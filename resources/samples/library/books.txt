@@ -1,0 +1,457 @@
+=== The Red Ball
+creator: NSUBEB sample library
+about: Ladi has a red ball. Where does it go? A first story to read aloud.
+category: textbooks
+subject: subject-english
+level: level-primary-1
+format: text
+audience: all
+
+Ladi has a ball. The ball is red.
+
+Ladi kicks the ball. Up, up, up it goes!
+
+Where is the ball? It is not on the mat. It is not in the box.
+
+Is it under the tree? No. A hen is under the tree.
+
+Is it on the roof? No. A cat is on the roof.
+
+"Look!" says Audu. "The goat has the ball!"
+
+The goat runs. Ladi runs. Audu runs.
+
+The goat stops to eat grass. The ball rolls back to Ladi.
+
+"Thank you, goat," says Ladi.
+
+# Talk about the story
+
+What colour is the ball?
+
+Who was under the tree?
+
+Where do you play with your ball?
+
+=== Count With Me
+creator: NSUBEB sample library
+about: Count the things on the way to school, from one to ten.
+category: textbooks
+subject: subject-mathematics
+level: level-primary-1
+format: text
+audience: all
+
+1. One sun is in the sky.
+
+2. Two shoes are on my feet.
+
+3. Three birds sit on the wall.
+
+4. Four wheels are on the bus.
+
+5. Five fingers are on my hand. Wave!
+
+6. Six mangoes are in the basket.
+
+7. Seven friends walk with me.
+
+8. Eight desks are in our room.
+
+9. Nine books are on the shelf.
+
+10. Ten children say, "Good morning!"
+
+# Now you try
+
+Count the windows in your room.
+
+Count the doors in your house.
+
+Count back from ten to one. Then jump!
+
+=== Zainab and the Borehole
+creator: NSUBEB sample library
+about: The village pump stops working, and Zainab notices something nobody else has seen.
+category: textbooks
+subject: subject-english
+level: level-primary-4
+format: text
+audience: all
+
+# The quiet pump
+
+Every morning Zainab heard the same sound: creak, splash, creak, splash. It was the borehole near the market, filling buckets for the whole village.
+
+One Tuesday there was no sound at all.
+
+People stood in a long line with empty buckets. "The pump is finished," said one man. "We must walk to the stream again."
+
+Zainab did not like the stream. It was far, and the water was brown.
+
+# Looking closely
+
+While the grown-ups talked, Zainab walked slowly around the pump. She looked at the handle. She looked at the pipe. Then she looked at the ground.
+
+The ground behind the pump was wet.
+
+"If the pump is dry," she thought, "why is the soil wet?"
+
+She pushed some leaves away with a stick. Under the leaves the pipe had a thin crack, and water was running quietly out of it.
+
+# A small voice
+
+"Excuse me," said Zainab. Nobody turned round.
+
+She took a deep breath. "The water is here!" she called. "It is leaving through this crack!"
+
+Everybody came to look. Mama Rahila, who repaired machines, knelt down and laughed. "This child has better eyes than all of us. I can mend this before noon."
+
+# Creak, splash
+
+By noon the old sound was back. Creak, splash. Creak, splash.
+
+That evening the village chose two people to check the pump every week. One was Mama Rahila. The other was Zainab.
+
+# Think about it
+
+1. What was the first sign that something was wrong?
+
+2. How did Zainab know that there was still water?
+
+3. Why did she have to speak twice?
+
+4. What do people in your community look after together?
+
+=== Fractions at the Market
+creator: NSUBEB sample library
+about: Halves, quarters and eighths with oranges, cloth and beans. Work through it, then try the questions.
+category: textbooks
+subject: subject-mathematics
+level: level-primary-4
+format: pdf
+audience: all
+
+# Sharing an orange
+
+Mama Ngozi cuts an orange into 2 equal parts. Each part is one half, written 1/2.
+
+She cuts each half again. Now there are 4 equal parts. Each part is one quarter, written 1/4.
+
+The number below the line tells how many equal parts make the whole. The number above the line tells how many parts we have.
+
+# The same amount, another name
+
+Two quarters of an orange are as much as one half.
+
+2/4 = 1/2
+
+We multiply or divide the top and the bottom by the same number, and the amount stays the same.
+
+1/2 = 2/4 = 4/8
+
+# Buying cloth
+
+Bala wants 3/4 of a metre of cloth. One metre is 100 centimetres.
+
+One quarter of 100 cm is 100 divided by 4, which is 25 cm.
+
+Three quarters are 3 times 25 cm, which is 75 cm.
+
+# Adding parts
+
+Amina buys 1/8 of a bag of beans in the morning and 3/8 in the evening. The parts are the same size, so we add the top numbers.
+
+1/8 + 3/8 = 4/8 = 1/2
+
+She has half a bag.
+
+# Try these
+
+1. Which is more, 1/4 or 1/8 of a melon?
+
+2. Write two other names for 1/2.
+
+3. What is 2/5 of 20 eggs?
+
+4. Find 2/6 + 3/6.
+
+# Answers
+
+1. 1/4 is more, because the parts are bigger.
+
+2. 2/4, 3/6, 4/8 and many others.
+
+3. 8 eggs.
+
+4. 5/6.
+
+=== Letters That Get Answers
+creator: NSUBEB sample library
+about: How to plan and write a formal letter, with a full example and a checklist.
+category: textbooks
+subject: subject-english
+level: level-junior-secondary-1
+format: pdf
+audience: all
+
+# Before you write
+
+Ask yourself three questions. Who will read this letter? What do I want that person to do? What does the person need to know first?
+
+Write your answers in short notes. They become your paragraphs.
+
+# The parts of a formal letter
+
+Your address and the date go at the top right.
+
+The address of the person you are writing to goes on the left, lower down.
+
+The greeting is "Dear Sir" or "Dear Madam" when you do not know the name.
+
+The heading says in a few words what the letter is about.
+
+The body has three short paragraphs: why you are writing, the details, and what you ask for.
+
+The closing is "Yours faithfully" after "Dear Sir" or "Dear Madam", and "Yours sincerely" after a name.
+
+# An example
+
+Dear Madam,
+
+REQUEST FOR A READING CORNER
+
+I write for the pupils of JSS 1A. We would like to make a reading corner in our classroom.
+
+We have collected twenty-four books and two mats. We need one shelf to keep the books clean and dry. Our class teacher has agreed to look after the key.
+
+Please may we use the empty shelf in the old store? We would be glad to carry it ourselves after school on Friday.
+
+Yours faithfully,
+
+Hauwa Yusuf
+
+# Checklist
+
+1. Is my reason in the first paragraph?
+
+2. Did I ask for one clear thing?
+
+3. Is every sentence polite?
+
+4. Does the closing match the greeting?
+
+# Your turn
+
+Write to the head of your school and ask for one thing that would help your class. Keep it to three paragraphs.
+
+=== The Last Yam
+creator: NSUBEB sample library
+about: Two brothers, one yam and a long dry season. A story about planning ahead.
+category: textbooks
+subject: subject-english
+level: level-junior-secondary-1
+format: text
+audience: all
+
+# Two barns
+
+Danjuma and Ishaya farmed fields that lay side by side, and in a good year nobody could tell whose yams were better.
+
+When the harvest ended, Danjuma filled his barn and counted. He set aside seed yams for planting, food for each month, and a small heap that he called "the heap for surprises".
+
+Ishaya laughed. "You count like a trader who is afraid of thieves," he said. He sold half his yams at once and gave a feast that people talked about for weeks.
+
+# The late rain
+
+The next year the rain came late. April passed, then May, and the sky stayed the colour of dust.
+
+By June, Ishaya's barn held a single yam. He sat looking at it. If he ate it, his children would sleep well for one night. If he planted it, they would go hungry now and eat later.
+
+# The heap for surprises
+
+Danjuma found him there. He did not talk about the feast.
+
+"My heap for surprises is still there," he said. "I think you are the surprise."
+
+They carried the yams together. Ishaya planted his last yam, and beside it he planted three from his brother.
+
+# The next harvest
+
+When the rain finally came, it came well. At harvest Ishaya filled his barn, and then he did something new. He counted.
+
+He made a heap for planting, a heap for eating, and a small heap near the door.
+
+"What is that one for?" asked his youngest child.
+
+"That one," said Ishaya, "belongs to somebody we have not met yet."
+
+# Discuss
+
+1. How are the two brothers different at the start of the story?
+
+2. Why does Danjuma not mention the feast?
+
+3. What does Ishaya mean in the last sentence?
+
+4. Write a paragraph about something you could plan better.
+
+=== Looking After Our Water
+creator: NSUBEB sample library
+about: Where our water comes from, how it becomes dirty, and what every family can do.
+category: reference
+subject: subject-basic-science
+level:
+format: text
+audience: all
+
+# Where water comes from
+
+Rain falls on the land. Some of it runs into streams and rivers. Some of it sinks into the soil and stays in the rocks below. A well or a borehole brings this hidden water up again.
+
+# How water becomes dirty
+
+Rubbish, animal waste and toilets that are too near a well can make water dirty. Dirty water may look clear. The living things that make us ill are too small to see.
+
+# Making water safer
+
+1. Cover the pot or tank where you keep water.
+
+2. Boil drinking water until large bubbles rise, then let it cool with a lid on.
+
+3. Use a clean cup with a handle, and keep hands out of the pot.
+
+4. Wash your hands with soap before eating and after using the toilet.
+
+# Saving water
+
+Mend a tap that drips. Use the water from washing vegetables on the garden. Collect rain from the roof in a clean, covered drum.
+
+# Find out
+
+Ask an older person where the family fetched water when they were young. What has changed?
+
+=== Words We Use at School
+creator: NSUBEB sample library
+about: A small word book with easy meanings, for learners and for anyone helping them at home.
+category: reference
+subject: subject-english
+level:
+format: pdf
+audience: all
+
+# People
+
+Classmate: someone who learns in the same class as you.
+
+Head teacher: the person who leads the school.
+
+Prefect: a learner who helps to keep good order.
+
+# Things
+
+Assembly: the time when the whole school meets together.
+
+Register: the list where the teacher marks who is present.
+
+Timetable: a plan that shows the subject for each period.
+
+Term: one of the three parts of the school year.
+
+# Words in questions
+
+Compare: say how two things are alike and how they are different.
+
+Define: give the meaning of a word.
+
+Describe: say what something is like.
+
+Explain: say how or why something happens.
+
+List: write short points, one after another.
+
+Solve: find the answer and show how you found it.
+
+# Words about results
+
+Average: the total shared equally over the number of marks.
+
+Attendance: how often you were at school.
+
+Remark: a short comment about your work.
+
+=== Ten Ways to Start a Lesson
+creator: NSUBEB sample library
+about: Short openings that need no equipment. For teachers.
+category: teaching-materials
+subject:
+level:
+format: text
+audience: staff
+
+A strong first five minutes settles the class and shows what learners already know. Choose one opening and keep it short.
+
+1. Show one object and ask for three questions about it.
+
+2. Write yesterday's main idea with one mistake in it. Learners find the mistake.
+
+3. Give the answer and ask what the question could be.
+
+4. Let pairs tell each other two things they remember. Ask three pairs to share.
+
+5. Draw half a picture on the board. The class says what is missing.
+
+6. Read two statements, one true and one false. Learners stand for true.
+
+7. Ask learners to guess a number, such as how many steps it takes to cross the compound. Check later.
+
+8. Tell a story of three sentences and stop before the end.
+
+9. Put four words on the board and ask which one does not belong. More than one answer can be right if the reason is good.
+
+10. Ask, "What would happen if there were no ...?" and use today's topic.
+
+# Afterwards
+
+Write one line in your lesson diary: what did the opening show you, and what did you change because of it?
+
+=== Small Experiments With Everyday Things
+creator: NSUBEB sample library
+about: Four safe experiments with water, paper and soil. Do them with an adult.
+category: reference
+subject: subject-basic-science
+level: level-primary-4
+format: pdf
+audience: all
+
+# Before you begin
+
+Ask an adult to be with you. Work on a table that may get wet. Write down what you think will happen before you start.
+
+# 1. Does it float?
+
+You need a bowl of water, a leaf, a stone, a bottle top and a pencil.
+
+Guess first: which will float? Put each one on the water gently. Make two lists, "floats" and "sinks".
+
+# 2. The climbing water
+
+You need a strip of tissue paper and a cup with a little water.
+
+Let one end of the paper touch the water. Watch the water climb. Plants draw water up thin tubes in a similar way.
+
+# 3. Which soil holds more water?
+
+You need three cups with small holes, some sand, some clay and some garden soil.
+
+Fill each cup with a different soil. Pour the same amount of water into each. Which cup lets the most water through?
+
+# 4. A paper bridge
+
+You need two books, sheets of paper and some bottle tops.
+
+Lay a flat sheet between the books and add bottle tops until it falls. Now fold a sheet into a zigzag and try again. Which bridge is stronger?
+
+# Write it down
+
+What did I think would happen? What happened? Why do I think so?

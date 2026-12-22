@@ -1,0 +1,12 @@
+{{-- The one filter row of the enrolment tables and charts. --}}
+@php $inLgea = $schools->when($f['lgea'] ?? null, fn ($c, $l) => $c->where('lgea_id', $l)); $zones = ($f['lgea'] ?? null) ? $inLgea->whereNotNull('zone_id')->unique('zone_id')->sortBy('zone') : collect(); @endphp
+<x-card><form method="get" action="{{ $path }}" class="ll-filter">@isset($last)<input type="hidden" name="last" value="{{ $last }}">@endisset
+<label>Session<select name="session" data-plain data-autosubmit>@foreach($sessions as $s)<option value="{{ $s->id }}" @selected((int) $s->id === $f['session'])>{{ $s->name }}{{ $s->eligible ? ' (current)' : '' }}</option>@endforeach</select></label>
+@if($schools->count() > 1)
+@if($schools->pluck('lgea_id')->unique()->count() > 1)<label>Local government<select name="lgea" data-plain data-autosubmit data-clears="zone,school,by"><option value="">All local governments</option>@foreach($schools->unique('lgea_id') as $l)<option value="{{ $l->lgea_id }}" @selected((int) ($f['lgea'] ?? 0) === (int) $l->lgea_id)>{{ $l->lgea }}</option>@endforeach</select></label>@endif
+@if($zones->isNotEmpty())<label>Ward<select name="zone" data-plain data-autosubmit data-clears="school"><option value="">All wards</option>@foreach($zones as $z)<option value="{{ $z->zone_id }}" @selected((int) ($f['zone'] ?? 0) === (int) $z->zone_id)>{{ $z->zone }}</option>@endforeach</select></label>@endif
+<label>School<select name="school" data-searchable data-autosubmit><option value="">All schools</option>@foreach($inLgea->when($f['zone'] ?? null, fn ($c, $z) => $c->where('zone_id', $z))->groupBy('lgea') as $lgea => $list)<optgroup label="{{ $lgea ?: 'Other' }}">@foreach($list as $s)<option value="{{ $s->id }}" @selected((int) ($f['school'] ?? 0) === (int) $s->id)>{{ $s->name }}</option>@endforeach</optgroup>@endforeach</select></label>
+@endif
+@if($schools->count() > 1 && empty($f['school']) && empty($f['zone']))@php $now = array_search(App\Reports\EnrolmentReport::by($f, $inLgea), App\Reports\EnrolmentReport::COMPARE, true); @endphp
+<label>Compare by<select name="by" data-plain data-autosubmit>@foreach(['lgea' => 'Local governments', 'zone' => 'Wards', 'school' => 'Schools'] as $k => $label)@continue($k === 'lgea' && ($f['lgea'] ?? null))@continue($k === 'zone' && $inLgea->whereNotNull('zone_id')->isEmpty())<option value="{{ $k }}" @selected($now === $k)>{{ $label }}</option>@endforeach</select></label>@endif
+<button class="btn btn-secondary"><x-icon name="funnel"/>Show</button></form></x-card>

@@ -1,0 +1,9 @@
+{{-- Version table for a definitions family. Expects $rows, $page and optional $second (needs a second officer). --}}
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>Version</th><th>State</th><th>Effective</th><th>Drafted by</th><th>Published by</th><th>Actions</th></tr></thead><tbody>
+@forelse($rows as $v)<tr><td><strong>{{ $v->title }}</strong></td><td>v{{ $v->version }}</td><td><span class="pill pill-{{ $v->state === 'published' ? 'open' : ($v->state === 'draft' ? 'planned' : 'closed') }}">{{ ucfirst($v->state) }}</span>@if(isset($used) && isset($used[$v->id])) <span class="pill">In use</span>@endif</td><td>{{ $v->effective }}</td><td>{{ $v->officer_name }}</td><td>{{ $v->publisher_name ?? '-' }}</td>
+<td><form method="post" class="inline">@csrf<input type="hidden" name="action" value="transition"><input type="hidden" name="id" value="{{ $v->id }}">
+@if($v->state === 'draft')<button name="do" value="publish" @if(($second ?? false) && $v->officer == auth()->id()) disabled title="A second HQ officer must publish this version" @endif>Publish</button>@endif
+@if(in_array($v->state, ['draft', 'published']))<button class="quiet" name="do" value="archive">Archive</button>@endif
+@isset($copyLink)<a href="?copy={{ $v->id }}#new">New version</a>@endisset @isset($previewLink)<a href="?preview={{ $v->id }}#preview">Preview</a>@endisset</form>@if($v->state === 'draft') @include('standards._delete', ['id' => $v->id, 'label' => 'draft '.$v->title.' v'.$v->version, 'action' => 'delete-version'])@endif</td></tr>
+@empty<tr><td colspan="7"><x-empty title="No versions yet">Create the first version below.</x-empty></td></tr>@endforelse</tbody></table></div>
+@if($second ?? false)<p class="muted">Publishing needs a second HQ officer: the officer who drafted a version cannot publish it (policy <code>standards_second_officer</code>).</p>@endif
