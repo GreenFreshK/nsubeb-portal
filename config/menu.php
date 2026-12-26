@@ -43,6 +43,7 @@ return [
         ['section' => 'support', 'key' => 'support.settings', 'label' => 'Chat settings', 'icon' => 'sliders-horizontal', 'url' => '/support/settings', 'order' => 40, 'permission' => 'support.manage'],
         // Central e-learning: developers (content.develop comes from a live assignment), reviewers and HQ.
         ['section' => 'content', 'key' => 'content.mine', 'label' => 'My content', 'icon' => 'notebook-pen', 'url' => '/content', 'order' => 10, 'permission' => 'content.develop'],
+        ['section' => 'content', 'key' => 'content.plan', 'label' => 'Plan by week and day', 'icon' => 'calendar', 'url' => '/content/plan', 'order' => 11, 'permission' => 'content.develop'],
         ['section' => 'content', 'key' => 'content.questions', 'label' => 'Central questions', 'icon' => 'list-checks', 'url' => '/questions', 'order' => 20, 'permission' => 'content.develop'],
         ['section' => 'content', 'key' => 'content.review', 'label' => 'Review and publish', 'icon' => 'clipboard-check', 'url' => '/content/review', 'order' => 30, 'permission' => 'content.review', 'root' => true],
         ['section' => 'content', 'key' => 'content.shared', 'label' => 'Notes shared by teachers', 'icon' => 'notebook', 'url' => '/shared-notes?view=subeb', 'order' => 35, 'permission' => 'content.review', 'root' => true],
@@ -194,7 +195,7 @@ return [
         ['section' => 'teacher', 'key' => 'teacher.scores', 'label' => 'Marks entry', 'icon' => 'pencil-line', 'url' => '/marks', 'order' => 50, 'permission' => 'results.enter'],
         ['section' => 'teacher', 'key' => 'teacher.results', 'label' => 'Results', 'icon' => 'clipboard-check', 'url' => '/results', 'order' => 52, 'permission' => 'results.enter'],
         ['section' => 'teacher', 'key' => 'teacher.cbt', 'label' => 'CBT', 'icon' => 'monitor-check', 'url' => '/cbt', 'order' => 60, 'permission' => 'cbt.manage'],
-        ['section' => 'teacher', 'key' => 'teacher.lessonscentral', 'label' => 'Lessons and videos', 'icon' => 'presentation', 'url' => '/teach', 'order' => 25, 'permission' => 'lesson.write'],
+        ['section' => 'teacher', 'key' => 'teacher.lessonscentral', 'label' => 'My teaching plan', 'icon' => 'presentation', 'url' => '/teach', 'order' => 25, 'permission' => 'lesson.write'],
         ['section' => 'teacher', 'key' => 'teacher.questions', 'label' => 'Question bank', 'icon' => 'list-checks', 'url' => '/questions?scope=school', 'order' => 61, 'permission' => 'cbt.manage'],
         ['section' => 'teacher', 'key' => 'teacher.learningreport', 'label' => 'Learning reports', 'icon' => 'chart-column', 'url' => '/reports/learning', 'order' => 62, 'permission' => 'cbt.manage'],
         ['section' => 'teacher', 'key' => 'teacher.elibrary', 'label' => 'E-library', 'icon' => 'book', 'url' => '/elibrary', 'order' => 72, 'permission' => 'library.read'],

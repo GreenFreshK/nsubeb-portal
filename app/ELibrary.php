@@ -211,14 +211,14 @@ class ELibrary
                 $mime = $upload->getMimeType();
                 $this->e->check((self::EXT[$ext] ?? null) === $d['format'] && in_array($mime, self::TYPES[$d['format']], true), 'The file type does not match the selected format. Allowed: PDF, MP3, OGG, M4A, MP4 and WEBM.');
                 $file = (string) Str::uuid();
-                abort_unless(Storage::disk('local')->putFileAs('library', $upload, $file), 500);
+                abort_unless(Images::put('library/'.$file, (string) file_get_contents($upload->getRealPath())), 500);
                 $d += ['mime' => $mime, 'size' => $upload->getSize()];
             }
             if ($old) {
                 DB::table('library_items')->where('id', $old->id)->update(collect($d)->except('unit')->all() + ['unit_id' => $d['unit'], 'file_id' => $file, 'updated_at' => now()]);
                 // The earlier file of this draft is no longer used by anything.
                 if ($old->file_id && $old->file_id !== $file) {
-                    DB::afterCommit(fn () => Storage::disk('local')->delete('library/'.$old->file_id));
+                    DB::afterCommit(fn () => Images::delete('library/'.$old->file_id));
                 }
                 Registry::audit('library.item.changed', ['item' => $old->id]);
 
@@ -264,9 +264,11 @@ class ELibrary
 
     private function stream(object $item, string $how)
     {
-        $path = Storage::disk('local')->path('library/'.$item->file_id);
         $name = Str::slug($item->title).'.'.array_search($item->format, self::EXT);
+        // The file is fetched from Cloudinary into a temporary copy, so the player can ask for parts of it (Range).
+        $path = tempnam(sys_get_temp_dir(), 'lib');
+        file_put_contents($path, (string) Images::get('library/'.$item->file_id));
 
-        return response()->file($path, ['Content-Type' => $item->mime, 'Content-Disposition' => $how.'; filename="'.$name.'"', 'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store']);
+        return response()->file($path, ['Content-Type' => $item->mime, 'Content-Disposition' => $how.'; filename="'.$name.'"', 'X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, no-store'])->deleteFileAfterSend(true);
     }
 }

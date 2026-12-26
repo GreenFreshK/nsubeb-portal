@@ -55,6 +55,11 @@ class Curriculum
 
     public function index(Request $r)
     {
+        // A teacher sees the NSUBEB scheme of their own subjects and ticks the weeks the class has completed (owner
+        // request, 26 December 2026). Offices that write schemes keep the page below.
+        if (! Ops::units('scheme.manage')->count() && LearningItems::taught()) {
+            return $this->forTeacher($r);
+        }
         $units = Ops::units('scheme.manage')->union(Ops::units('scheme.adapt'))->union(Ops::units('lesson.write'))->union(Ops::units('lesson.view'));
         abort_if($units->isEmpty(), 403);
         $unit = (int) ($r->integer('unit') ?: $units->keys()->first());
@@ -73,7 +78,54 @@ class Curriculum
         $refs = fn ($type) => DB::table('catalog')->where(['type' => $type, 'active' => 1])->orderBy('position')->orderBy('name')->get();
         $author = self::canAuthor($unit);
 
-        return view('operations.curriculum', compact('units', 'unit', 'schemes', 'open', 'weeks', 'author') + ['levels' => $refs('level'), 'subjects' => $refs('subject'), 'terms' => $refs('term')]);
+        return view('operations.curriculum', compact('units', 'unit', 'schemes', 'open', 'weeks', 'author') + ['levels' => $refs('level'), 'subjects' => $refs('subject'), 'terms' => DB::table('catalog as t')->join('catalog as s', 's.id', 't.parent_id')->where(['t.type' => 'term', 't.active' => 1])->orderByDesc('s.name')->orderBy('t.position')->get(['t.*', 's.name as session_name'])]);
+    }
+
+    /** The scheme of one class and subject for a term, week by week and day by day, with the weeks completed. */
+    private function forTeacher(Request $r)
+    {
+        $taught = LearningItems::taught();
+        $pick = (string) $r->input('for', array_key_first($taught));
+        abort_unless(isset($taught[$pick]), 403);
+        [$class, $subject] = $taught[$pick];
+        // Only the current term of the current session (owner decision, 26 December 2026).
+        $now = LearningItems::currentTerm($class);
+        $term = (int) ($now->position ?? 1);
+        $terms = DB::table('catalog')->where(['type' => 'term', 'parent_id' => $class->session, 'active' => 1])->orderBy('position')->get()->keyBy('position');
+        $items = Content::items((int) $class->level, (int) $subject->id, $term);
+        $weeks = $items->groupBy('week');
+        $day = LearningItems::dayNotes($class, (int) $subject->id, $items);
+        $done = DB::table('scheme_progress as p')->join('users as u', 'u.id', 'p.officer')->where(['p.class_id' => $class->id, 'p.subject' => $subject->id, 'p.term' => $term])->get(['p.week', 'p.done_at', 'u.name as by'])->keyBy('week');
+
+        return view('operations.scheme-teacher', compact('now', 'taught', 'pick', 'class', 'subject', 'term', 'terms', 'weeks', 'done', 'day') + ['session' => DB::table('catalog')->where('id', $class->session)->value('name')]);
+    }
+
+    /** Ticks or unticks a week of the scheme as completed by the class. */
+    public function week(Request $r)
+    {
+        $d = $r->validate(['for' => 'required|string|max:40', 'term' => 'required|integer|between:1,3', 'week' => 'required|integer|between:1,20', 'done' => 'nullable|boolean']);
+        // Only weeks of the current term are ticked.
+        $taught = LearningItems::taught();
+        abort_unless(isset($taught[$d['for']]), 403);
+        [$class, $subject] = $taught[$d['for']];
+        abort_unless((int) $d['term'] === (int) (LearningItems::currentTerm($class)->position ?? 0), 403, 'Only weeks of the current term can be ticked.');
+        AcademicCalendar::assertWritable((int) $class->session, 'lesson_notes');
+        $key = ['class_id' => $class->id, 'subject' => $subject->id, 'term' => $d['term'], 'week' => $d['week']];
+        if ($r->boolean('done')) {
+            // Only when the learners have a note for every day of the week that has a SUBEB lesson.
+            $days = Content::items((int) $class->level, (int) $subject->id, (int) $d['term'])->where('week', $d['week']);
+            $notes = LearningItems::dayNotes($class, (int) $subject->id, $days);
+            $names = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            $missing = $days->filter(fn ($i) => $notes[$i->id]['root'] && $notes[$i->id]['notes']->isEmpty())->map(fn ($i) => $names[$i->day])->values();
+            $this->e->check($days->contains(fn ($i) => $notes[$i->id]['root']), 'This week has no SUBEB lessons yet, so there is nothing to complete.');
+            $this->e->check($missing->isEmpty(), 'Add a note for your learners first, on '.$missing->implode(', ').'. Then mark the week as completed.');
+            DB::table('scheme_progress')->insertOrIgnore($key + ['officer' => auth()->id(), 'done_at' => now()]);
+        } else {
+            DB::table('scheme_progress')->where($key)->delete();
+        }
+        Registry::audit($r->boolean('done') ? 'scheme.week.done' : 'scheme.week.undone', $key);
+
+        return back()->with('status', 'Week '.$d['week'].($r->boolean('done') ? ' marked as completed.' : ' is no longer marked as completed.'));
     }
 
     public function save(Request $r)

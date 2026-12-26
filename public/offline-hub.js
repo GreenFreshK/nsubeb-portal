@@ -19,9 +19,11 @@
       var n = x[2].filter(function (r) { return !/\/__|\/offline\/pack|\/learn\/file\//.test(r.url); }).length;
       $('of-on').hidden = !!o || busy; $('of-update').hidden = $('of-off').hidden = !o || busy;
       if (o) {
-        $('of-title').textContent = 'Ready to use without internet';
-        $('of-state').textContent = (pack && pack.practice.length ? O.words(pack.practice.length, 'practice test') + ' and ' : '') + O.words(n, 'page') + ' kept. Last updated ' + O.when(o.at) + '. Connect at least once in ' + O.words(o.days, 'day') + ' to keep them.';
-      } else if (!busy) { $('of-title').textContent = 'Not switched on'; }
+        var until = new Date(o.at + o.days * 86400000).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+        $('of-title').textContent = 'Everything is on this device';
+        $('of-state').textContent = [pack && pack.practice.length ? O.words(pack.practice.length, 'practice test') : '', O.words(n, 'page'), pack && pack.videos && pack.videos.length ? O.words(pack.videos.length, 'video') : ''].filter(Boolean).join(', ') + '. Downloaded ' + O.when(o.since || o.at) + ', updated ' + O.when(o.at) + '.';
+        $('of-now').hidden = false; $('of-now').textContent = 'You can use it without internet until ' + until + '. Then press "Download again".';
+      } else if (!busy) { $('of-title').textContent = 'Nothing is on this device yet'; $('of-now').hidden = true; }
     });
   }
   function books() {
@@ -64,11 +66,15 @@
   }
   function fetchAll() {
     busy = true; bar.hidden = false; bar.value = 0; $('of-title').textContent = 'Saving to this device…'; $('of-state').textContent = 'Stay on this page until it is done.'; $('of-on').hidden = $('of-update').hidden = $('of-off').hidden = true;
-    return O.update(function (n, all, what) { bar.max = all; bar.value = n; $('of-state').textContent = what + ': ' + n + ' of ' + all + '. Stay on this page until it is done.'; })
-      .then(function () { O.toast('Ready. You can use the portal without internet now.', 'success'); }).catch(function (e) { O.toast(O.saved || !navigator.onLine ? 'Connect first, then try again.' : e.message || 'It was not finished. Try again.', 'danger'); })
-      .then(function () { busy = false; bar.hidden = true; return status(); }).then(books);
+    return O.update(function (n, all, what) { bar.max = all; bar.value = n; $('of-state').textContent = what + ' · ' + Math.round(n * 100 / Math.max(1, all)) + '% done. Stay on this page until it is done.'; }, !!box.querySelector('[data-videos="1"]'))
+      .then(function (p) { O.toast(p && p.failed ? 'Ready, but ' + O.words(p.failed, 'video') + ' could not be downloaded. Press "Download again" later.' : 'Everything is on this device. You can use it without internet now.', p && p.failed ? 'warning' : 'success'); }).catch(function (e) { O.toast(O.saved || !navigator.onLine ? 'Connect first, then try again.' : e.message || 'It was not finished. Try again.', 'danger'); })
+      .then(function () { busy = false; bar.hidden = true; return status(); }).then(books).then(videos);
   }
-  $('of-on').addEventListener('click', fetchAll); $('of-update').addEventListener('click', fetchAll);
+  function ask() {
+    var vids = box.querySelector('[data-videos="1"]');
+    Ask('Download everything to this device for ' + O.words(O.days, 'day') + '? ' + (vids ? 'It includes all the videos of your courses, which are large: use Wi-Fi if you can. ' : '') + 'Keep this page open until it is done.', { title: 'Download everything', yes: 'Download' }).then(function (y) { if (y) fetchAll(); });
+  }
+  $('of-on').addEventListener('click', ask); $('of-update').addEventListener('click', ask);
   $('of-off').addEventListener('click', function () { O.wipe().then(status).then(books).then(videos).then(function () { O.toast('The pages, books and videos were removed from this device.'); }); });
   $('of-send').addEventListener('click', function () { var b = this; b.disabled = true; O.flush(true).then(function (ok) { b.disabled = false; if (!ok) O.toast('There is no connection, or you are signed out. Your work is still here.', 'danger'); }); });
   document.addEventListener('offline:changed', work);

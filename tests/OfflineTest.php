@@ -46,6 +46,9 @@ class OfflineTest extends OperationsTestCase
         $pack = $this->getJson('/offline/pack')->assertOk()->json();
         $this->assertContains('/dashboard', $pack['pages']);
         $this->assertSame([], $pack['practice']);
+        // Staff keep pages; only a learner's download of everything brings the videos of their courses.
+        $this->assertSame([], $pack['videos']);
+        $this->assertSame(7, $pack['days']);
         foreach ($pack['pages'] as $page) {
             $this->withHeader('X-Offline-Save', '1')->get($page)->assertOk();
         }

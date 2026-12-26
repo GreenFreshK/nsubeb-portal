@@ -51,123 +51,178 @@
     });
   }
 
-  // A video the learner downloaded is kept by the app (sw.js) for the days headquarters allows, and plays from the
-  // device instead of the internet. What was watched without internet waits on the device and is sent later.
-  var VIDEOS = 'ns-videos', keep = document.querySelector('[data-video-keep]');
+  // ---- The course player ---------------------------------------------------------------------------------------
+  // Videos play one after another: when one ends it is marked as watched and the next starts at once, in the same
+  // page (the part inside .cs is swapped), so the browser lets it play with sound. Lessons to read and PDFs have a tab
+  // of their own. A video the learner downloaded is kept by the app (sw.js) for the days headquarters allows, and plays
+  // from the device instead of the internet. What was watched without internet waits on the device and is sent later.
+  var VIDEOS = 'ns-videos';
   var saved = function (url) {
     if (!url || !('caches' in window)) return Promise.resolve(null);
     return caches.match(url, { cacheName: VIDEOS }).then(function (r) { return r && +(r.headers.get('X-Until') || 0) > Date.now() ? r : null; }).catch(function () { return null; });
   };
   var size = function (n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; };
   var day = function (ms) { return new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  var stop = [];
 
-  var frame = document.getElementById('video-frame');
-  if (frame && frame.dataset.root) {
-    var root = frame.dataset.root, seen = {}, fresh = [], lastPart = -1, out2 = document.getElementById('video-progress'), WAIT = 'ns-watch-' + root;
-    try { (JSON.parse(localStorage.getItem(WAIT)) || []).forEach(function (p) { if (!seen[p]) { seen[p] = 1; fresh.push(p); } }); } catch (e) { /* nothing waiting */ }
-    var hold = function () { try { fresh.length ? localStorage.setItem(WAIT, JSON.stringify(fresh)) : localStorage.removeItem(WAIT); } catch (e) { /* no room */ } };
-    var flush = function () {
-      if (!fresh.length) return; var parts = fresh.splice(0, 100);
-      send('/learn/video/' + root + '/watched', { parts: parts }, true).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
-        hold();
-        if (out2) { out2.querySelector('progress').value = d.percent; out2.querySelector('span').textContent = d.done ? 'Watched. Well done!' : d.percent + '% watched'; }
-      }).catch(function () { parts.forEach(function (p) { fresh.push(p); }); hold(); });
-    };
-    var mark = function (p) {
-      for (var i = lastPart >= 0 && p > lastPart && p - lastPart <= 3 ? lastPart + 1 : p; i <= p; i++) if (!seen[i]) { seen[i] = 1; fresh.push(i); }
-      lastPart = p;
-    };
-    saved(keep && keep.dataset.videoKeep).then(function (copy) {
-      if (copy) {
-        var v = document.createElement('video');
-        v.controls = true; v.preload = 'auto'; v.playsInline = true; v.autoplay = /[?&]auto=1/.test(location.search);
-        v.src = keep.dataset.videoKeep; v.title = frame.title; v.className = 'cs-local';
-        v.addEventListener('timeupdate', function () { if (v.duration) mark(Math.min(99, Math.floor(v.currentTime * 100 / v.duration))); });
-        v.addEventListener('ended', function () { flush(); upNext(); });
-        v.addEventListener('pause', flush);
-        frame.replaceWith(v);
-      } else if (document.documentElement.getAttribute('data-saved')) {
-        var note = document.createElement('p'); note.className = 'of-note';
-        note.textContent = 'This video is not on this device. Connect to the internet to watch it, or to download it for later.';
-        frame.replaceWith(note);
-      } else if (window.playerjs) {
-        var player = new window.playerjs.Player(frame);
-        player.on('ready', function () {
-          player.on('timeupdate', function (d) {
-            if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
-            if (d && d.duration) mark(Math.min(99, Math.floor(d.seconds * 100 / d.duration)));
-          });
-          player.on('ended', function () { flush(); upNext(); });
-          player.on('pause', flush);
-        });
-      }
-    });
-    setInterval(flush, 10000);
-    window.addEventListener('pagehide', hold);
-  }
+  function course(fresh) {
+    stop.splice(0).forEach(function (f) { f(); });
+    var box = document.querySelector('.cs');
+    if (!box) return;
 
-  if (keep && 'caches' in window && 'serviceWorker' in navigator) {
-    var url = keep.dataset.videoKeep, title = keep.dataset.title, days = +keep.dataset.days, getB = keep.querySelector('[data-keep-save]'), outB = keep.querySelector('[data-keep-remove]');
-    var bar = keep.querySelector('progress'), words = keep.querySelector('[data-keep-words]'), first = words.textContent;
-    var show = function (r) {
-      getB.hidden = !!r; outB.hidden = !r;
-      words.textContent = r ? 'Saved on this device until ' + day(+r.headers.get('X-Until')) + '. It plays without internet.' : first;
-    };
-    saved(url).then(show);
-    var fetchIt = function () {
-      getB.disabled = true; bar.hidden = false; bar.value = 0; words.textContent = 'Downloading…';
-      fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Offline-Save': '1' } }).then(function (r) {
-        if (!r.ok) throw new Error(r.status === 403 ? 'Downloading videos is switched off for you.' : r.status === 503 ? 'The video storage cannot be reached now. Try again in a moment.' : 'The video could not be downloaded. Try again later.');
-        var total = +r.headers.get('Content-Length') || 0, got = 0, reader = r.body.getReader(), parts = [];
-        var pump = function () {
-          return reader.read().then(function (x) {
-            if (x.done) return;
-            parts.push(x.value); got += x.value.length;
-            if (total) bar.value = Math.round(got * 100 / total);
-            words.textContent = 'Downloading: ' + size(got) + (total ? ' of ' + size(total) : '') + '. Keep this page open.';
-            return pump();
-          });
-        };
-        return pump().then(function () {
-          if (total && got < total) throw new Error('The download stopped. Try again.');
-          var h = new Headers({ 'Content-Type': 'video/mp4', 'Content-Length': String(got), 'X-Until': r.headers.get('X-Until') || String(Date.now() + days * 86400000),
-            'X-Title': encodeURIComponent(title), 'X-Saved': String(Date.now()), 'X-Page': location.pathname + location.search.replace(/[?&]auto=1/, '') });
-          return caches.open(VIDEOS).then(function (c) { return c.put(url, new Response(new Blob(parts, { type: 'video/mp4' }), { headers: h })); });
+    // Tabs of the side list: videos, reading and PDFs, practice.
+    box.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        box.querySelectorAll('[data-tab]').forEach(function (x) {
+          var on = x === b; x.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('pane-' + x.dataset.tab).hidden = !on;
         });
-      }).then(function () {
-        bar.hidden = true; getB.disabled = false;
-        return saved(url).then(function (r) { show(r); if (window.Tell) window.Tell('"' + title + '" is on this device now. It plays here without internet until ' + day(+r.headers.get('X-Until')) + '.', { title: 'Video downloaded' }); });
-      }).catch(function (e) {
-        bar.hidden = true; getB.disabled = false;
-        words.textContent = e && e.name === 'QuotaExceededError' ? 'There is not enough room on this device. Remove other downloads and try again.' : (e && e.message) || 'The video could not be downloaded.';
       });
-    };
-    getB.addEventListener('click', function () {
-      caches.match('/__owner', { cacheName: 'ns-pages' }).then(function (r) { return r ? r.json() : null; }).then(function (o) {
-        if (!o || +o.user !== +document.body.getAttribute('data-user')) {
-          return window.Ask('To keep videos, first switch on "Use without internet" on this device. Open that page now?', { title: 'Use without internet', yes: 'Open it' }).then(function (y) { if (y) location.href = '/offline'; });
+    });
+
+    var frame = document.getElementById('video-frame'), keep = document.querySelector('[data-video-keep]'), ended = false, early = null, finished = null;
+    if (frame && frame.dataset.root) {
+      var root = frame.dataset.root, seen = {}, parts = [], lastPart = -1, bar = document.getElementById('video-progress'), WAIT = 'ns-watch-' + root;
+      try { (JSON.parse(localStorage.getItem(WAIT)) || []).forEach(function (p) { if (!seen[p]) { seen[p] = 1; parts.push(p); } }); } catch (e) { /* nothing waiting */ }
+      var hold = function () { try { parts.length ? localStorage.setItem(WAIT, JSON.stringify(parts)) : localStorage.removeItem(WAIT); } catch (e) { /* no room */ } };
+      var show = function (d) {
+        if (bar) { bar.querySelector('progress').value = d.percent; bar.querySelector('span').textContent = d.done ? 'Watched. Well done!' : d.percent + '% watched'; }
+        var state = document.getElementById('video-state');
+        if (state && d.done) state.innerHTML = '<span class="cs-badge is-done"><svg class="icon" aria-hidden="true"><use href="/vendor/lucide/icons.svg#circle-check"></use></svg>Watched</span>';
+        else if (state) state.querySelector('.cs-badge').lastChild.textContent = d.percent + '% watched';
+        if (d.done) finished = root;
+        var item = document.querySelector('.cs-list a[data-root="' + root + '"]');
+        if (item && d.done) { item.classList.add('is-done'); var u = item.querySelector('use'); if (u) u.setAttribute('href', '/vendor/lucide/icons.svg#circle-check'); }
+      };
+      // Sends what was played; the promise ends when the portal has it (or it waits on the device).
+      var flush = function (last) {
+        if (!parts.length && !last) return Promise.resolve();
+        var some = parts.splice(0, 100);
+        return send('/learn/video/' + root + '/watched', { parts: some.length ? some : [Math.max(0, lastPart)], ended: !!last }, true).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+          hold(); show(d);
+          if (parts.length) return flush(last);
+        }).catch(function () { some.forEach(function (p) { parts.push(p); }); hold(); });
+      };
+      var mark = function (p) {
+        for (var i = lastPart >= 0 && p > lastPart && p - lastPart <= 3 ? lastPart + 1 : p; i <= p; i++) if (!seen[i]) { seen[i] = 1; parts.push(i); }
+        lastPart = p;
+      };
+      // The end of a video, once: everything played is sent, then the next video starts.
+      var finish = function () { if (ended) return; ended = true; flush(true).then(upNext); };
+      var tick = function (now, length) {
+        if (!length) return;
+        mark(Math.min(99, Math.floor(now * 100 / length)));
+        // Near the end the next video's page is fetched already, so it starts at once.
+        if (!early && frame.dataset.next && (length - now < 25 || now / length > 0.85)) early = fetch(frame.dataset.next, { credentials: 'same-origin', headers: { 'Accept': 'text/html' } }).then(function (r) { if (!r.ok) throw r; return r.text(); }).catch(function () { return null; });
+        if (length - now < 0.6) finish();
+      };
+      saved(keep && keep.dataset.videoKeep).then(function (copy) {
+        if (copy) {
+          var v = document.createElement('video');
+          v.controls = true; v.preload = 'auto'; v.playsInline = true; v.autoplay = fresh || /[?&]auto=1/.test(location.search);
+          v.src = keep.dataset.videoKeep; v.title = frame.title; v.className = 'cs-local';
+          v.addEventListener('timeupdate', function () { tick(v.currentTime, v.duration); });
+          v.addEventListener('ended', finish);
+          v.addEventListener('pause', function () { flush(); });
+          frame.replaceWith(v);
+        } else if (document.documentElement.getAttribute('data-saved')) {
+          var note = document.createElement('p'); note.className = 'of-note';
+          note.textContent = 'This video is not on this device. Connect to the internet to watch it, or to download it for later.';
+          frame.replaceWith(note);
+        } else if (window.playerjs) {
+          var player = new window.playerjs.Player(frame); frame.player = player;
+          player.on('ready', function () {
+            player.on('timeupdate', function (d) {
+              if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+              if (d) tick(d.seconds, d.duration);
+            });
+            player.on('ended', finish);
+            player.on('pause', function () { flush(); });
+            if (fresh) { try { player.play(); } catch (e) { /* the learner presses play */ } }
+          });
         }
-        return window.Ask('Download "' + title + '" to this device? It stays for up to ' + days + (days === 1 ? ' day' : ' days') + ', then it is removed by itself. Videos are large: use Wi-Fi if you can.', { title: 'Download video', yes: 'Download' }).then(function (y) { if (y) fetchIt(); });
       });
-    });
-    outB.addEventListener('click', function () {
-      window.Ask('Remove "' + title + '" from this device? You can download it again later.', { title: 'Remove video', yes: 'Remove', danger: true }).then(function (y) {
-        if (y) caches.open(VIDEOS).then(function (c) { return c.delete(url); }).then(function () { show(null); });
+      var timer = setInterval(function () { flush(); }, 10000);
+      var leave = function () { hold(); };
+      window.addEventListener('pagehide', leave);
+      stop.push(function () { clearInterval(timer); window.removeEventListener('pagehide', leave); hold(); });
+    }
+
+    // The next video, in place. If the page cannot be fetched (no internet), the browser opens it instead.
+    function upNext() {
+      if (!frame || !frame.dataset.next) { var end = document.getElementById('cs-upnext'); if (end) end.hidden = false; return; }
+      var url = frame.dataset.next, title = frame.dataset.nextTitle, note = document.getElementById('cs-nowplaying');
+      if (note) { note.textContent = 'Up next: ' + title; note.hidden = false; }
+      (early || Promise.resolve(null)).then(function (html) {
+        return html || fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'text/html' } }).then(function (r) { if (!r.ok) throw r; return r.text(); });
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html'), next = doc.querySelector('.cs');
+        if (!next) throw new Error('no course');
+        document.querySelector('.cs').replaceWith(document.importNode(next, true));
+        document.title = doc.title;
+        history.pushState({ course: 1 }, '', url.replace(/[?&]auto=1/, ''));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        course(true);
+        // The page was fetched before the last video ended: show that one as watched.
+        var was = finished && document.querySelector('.cs-list a[data-root="' + finished + '"]');
+        if (was && document.getElementById('video-progress')) { was.classList.add('is-done'); var u = was.querySelector('use'); if (u) u.setAttribute('href', '/vendor/lucide/icons.svg#circle-check'); }
+        if (window.PortalMath) window.PortalMath.render(document.querySelector('.cs'));
+      }).catch(function () { window.location.href = url; });
+    }
+
+    if (keep && 'caches' in window && 'serviceWorker' in navigator) {
+      var url = keep.dataset.videoKeep, title = keep.dataset.title, days = +keep.dataset.days, getB = keep.querySelector('[data-keep-save]'), outB = keep.querySelector('[data-keep-remove]');
+      var kbar = keep.querySelector('progress'), words = keep.querySelector('[data-keep-words]'), first = words.textContent;
+      var state = function (r) {
+        getB.hidden = !!r; outB.hidden = !r;
+        words.textContent = r ? 'Saved on this device until ' + day(+r.headers.get('X-Until')) + '. It plays without internet.' : first;
+      };
+      saved(url).then(state);
+      var fetchIt = function () {
+        getB.disabled = true; kbar.hidden = false; kbar.value = 0; words.textContent = 'Downloading…';
+        fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Offline-Save': '1' } }).then(function (r) {
+          if (!r.ok) throw new Error(r.status === 403 ? 'Downloading videos is switched off for you.' : r.status === 503 ? 'The video storage cannot be reached now. Try again in a moment.' : 'The video could not be downloaded. Try again later.');
+          var total = +r.headers.get('Content-Length') || 0, got = 0, reader = r.body.getReader(), chunks = [];
+          var pump = function () {
+            return reader.read().then(function (x) {
+              if (x.done) return;
+              chunks.push(x.value); got += x.value.length;
+              if (total) kbar.value = Math.round(got * 100 / total);
+              words.textContent = 'Downloading: ' + size(got) + (total ? ' of ' + size(total) : '') + '. Keep this page open.';
+              return pump();
+            });
+          };
+          return pump().then(function () {
+            if (total && got < total) throw new Error('The download stopped. Try again.');
+            var h = new Headers({ 'Content-Type': 'video/mp4', 'Content-Length': String(got), 'X-Until': r.headers.get('X-Until') || String(Date.now() + days * 86400000),
+              'X-Title': encodeURIComponent(title), 'X-Saved': String(Date.now()), 'X-Page': location.pathname + location.search.replace(/[?&]auto=1/, '') });
+            return caches.open(VIDEOS).then(function (c) { return c.put(url, new Response(new Blob(chunks, { type: 'video/mp4' }), { headers: h })); });
+          });
+        }).then(function () {
+          kbar.hidden = true; getB.disabled = false;
+          return saved(url).then(function (r) { state(r); if (window.Tell) window.Tell('"' + title + '" is on this device now. It plays here without internet until ' + day(+r.headers.get('X-Until')) + '.', { title: 'Video downloaded' }); });
+        }).catch(function (e) {
+          kbar.hidden = true; getB.disabled = false;
+          words.textContent = e && e.name === 'QuotaExceededError' ? 'There is not enough room on this device. Remove other downloads and try again.' : (e && e.message) || 'The video could not be downloaded.';
+        });
+      };
+      getB.addEventListener('click', function () {
+        caches.match('/__owner', { cacheName: 'ns-pages' }).then(function (r) { return r ? r.json() : null; }).then(function (o) {
+          if (!o || +o.user !== +document.body.getAttribute('data-user')) {
+            return window.Ask('To keep videos, first switch on "Use without internet" on this device. Open that page now?', { title: 'Use without internet', yes: 'Open it' }).then(function (y) { if (y) location.href = '/offline'; });
+          }
+          return window.Ask('Download "' + title + '" to this device? It stays for up to ' + days + (days === 1 ? ' day' : ' days') + ', then it is removed by itself. Videos are large: use Wi-Fi if you can.', { title: 'Download video', yes: 'Download' }).then(function (y) { if (y) fetchIt(); });
+        });
       });
-    });
+      outB.addEventListener('click', function () {
+        window.Ask('Remove "' + title + '" from this device? You can download it again later.', { title: 'Remove video', yes: 'Remove', danger: true }).then(function (y) {
+          if (y) caches.open(VIDEOS).then(function (c) { return c.delete(url); }).then(function () { state(null); });
+        });
+      });
+    }
   }
 
-  // In a course, the next item follows a finished video after five seconds, unless the learner stays.
-  function upNext() {
-    var box = document.getElementById('cs-upnext');
-    if (!frame || !frame.dataset.next || !box) return;
-    var left = 5, words = box.querySelector('[data-count]'), timer;
-    box.hidden = false;
-    var tick = function () {
-      words.textContent = left > 0 ? 'Starting in ' + left + (left === 1 ? ' second' : ' seconds') : 'Starting…';
-      if (left-- <= 0) { clearInterval(timer); window.location.href = frame.dataset.next; }
-    };
-    tick(); timer = setInterval(tick, 1000);
-    box.querySelector('[data-stay]').addEventListener('click', function () { clearInterval(timer); box.hidden = true; }, { once: true });
-  }
+  course(false);
+  // Back and forward after a video changed in place open that page again.
+  window.addEventListener('popstate', function (e) { if (e.state && e.state.course || document.querySelector('.cs')) window.location.reload(); });
 })();

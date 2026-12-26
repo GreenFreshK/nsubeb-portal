@@ -5,7 +5,7 @@
   'use strict';
   var root = document.documentElement, body = document.body, me = body.getAttribute('data-user'), days = +(body.getAttribute('data-offline-days') || 0);
   var here = new URL(location.href), savedAt = root.getAttribute('data-saved'), able = 'serviceWorker' in navigator && 'caches' in window && window.isSecureContext;
-  var PAGES = 'ns-pages', BOOKS = 'ns-books', OWNER = '/__owner', OUT = 'ns-out-' + me + '-', sending = null;
+  var PAGES = 'ns-pages', BOOKS = 'ns-books', VIDEOS = 'ns-videos', OWNER = '/__owner', OUT = 'ns-out-' + me + '-', sending = null;
 
   function $(s, b) { return Array.prototype.slice.call((b || document).querySelectorAll(s)); }
   function key(a) {
@@ -64,6 +64,7 @@
   }
   // Letters and signs of mathematics. The style sheet names them, but a page that is only kept never asks for them.
   var MATHS = ['Main-Regular', 'Main-Bold', 'Main-Italic', 'Math-Italic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map(function (x) { return '/vendor/katex/fonts/KaTeX_' + x + '.woff2'; });
+  var READER = ['/book.js', '/vendor/pdfjs/pdf.min.js', '/vendor/pdfjs/pdf.worker.min.js'].concat(['Regular', 'Bold', 'Italic', 'BoldItalic'].map(function (x) { return '/vendor/pdfjs/standard_fonts/LiberationSans-' + x + '.ttf'; }));
   // Keeps one page with its pictures, its files and its scripts.
   function keep(url, name) {
     return caches.open(name || PAGES).then(function (c) {
@@ -74,7 +75,13 @@
           $('img[src]', doc).concat($('script[src]', doc)).forEach(function (x) { more.push(x.getAttribute('src')); });
           $('link[rel=stylesheet],a[href^="/learn/file/"]', doc).forEach(function (x) { more.push(x.getAttribute('href')); });
           if (more.some(function (u) { return /^\/vendor\/katex\//.test(u || ''); })) more = more.concat(MATHS);
-          return hold(c, url, r, text).then(function () { return parts(more); });
+          // A PDF of a lesson is read inside the portal: its reader page, the reader and the file itself stay in the app.
+          var box = doc.querySelector('#book[data-reader]');
+          if (box) more = more.concat([box.getAttribute('data-file')], READER);
+          var reads = name ? [] : $('a[href^="/learn/read/"]', doc).map(function (a) { return a.getAttribute('href'); });
+          return hold(c, url, r, text).then(function () { return parts(more); }).then(function () {
+            return reads.filter(function (u, i) { return reads.indexOf(u) === i; }).reduce(function (p, u) { return p.then(function () { return caches.match(key(u), { cacheName: PAGES }); }).then(function (have) { return have || keep(u, PAGES); }); }, Promise.resolve());
+          });
         });
       });
     });
@@ -93,11 +100,27 @@
   }
 
   // Fetches the list of what this person may keep, then every page of it. tell(done, all, words) follows the progress.
-  function update(tell) {
+  // Videos of the courses: one by one, each kept for the days the portal gives it (X-Until). A video that still has more
+  // than two days is not fetched again. Only the person's own download asks for videos, never the update in the background.
+  function saveVideo(v) {
+    return caches.open(VIDEOS).then(function (c) {
+      return c.match(v.url).then(function (have) {
+        if (have && +(have.headers.get('X-Until') || 0) - Date.now() > 2 * 86400000) return 'kept';
+        return get(v.url).then(function (r) {
+          if (!r.ok) return 'failed';
+          return r.blob().then(function (b) {
+            var h = new Headers({ 'Content-Type': 'video/mp4', 'Content-Length': String(b.size), 'X-Until': r.headers.get('X-Until') || String(Date.now() + days * 86400000), 'X-Title': encodeURIComponent(v.title), 'X-Saved': String(Date.now()), 'X-Page': v.page });
+            return c.put(v.url, new Response(b, { headers: h })).then(function () { return 'saved'; });
+          });
+        });
+      });
+    }).catch(function (e) { if (e && e.name === 'QuotaExceededError') throw new Error('There is not enough room on this device for all the videos. Free some space and download again.'); return 'failed'; });
+  }
+  function update(tell, withVideos) {
     tell = tell || function () {};
     if (!able || !days) return Promise.reject(new Error('This device or browser cannot do this.'));
     return get('/offline/pack').then(function (r) { if (!r.ok) throw new Error('The portal did not answer. Try again.'); return r.json(); }).then(function (pack) {
-      var pics = {}, n = 0, all = pack.pages.length + 1;
+      var videos = withVideos ? pack.videos || [] : [], pics = {}, n = 0, all = pack.pages.length + 1 + videos.length;
       (JSON.stringify(pack.practice).match(/\/learn\/file\/[\w-]{36}/g) || []).forEach(function (u) { pics[u] = 1; });
       pack.practice.forEach(function (t) { t.questions.forEach(function (q) { [q].concat(q.options).forEach(function (x) { if (x.image) pics['/learn/file/' + x.image] = 1; }); }); });
       return caches.open(PAGES).then(function (c) {
@@ -105,6 +128,7 @@
         return old.then(function (o) { return c.put(OWNER, json({ user: +me, days: pack.days, home: pack.home, at: Date.now(), since: o.since || Date.now() })); })
           .then(function () { return c.put('/offline/pack', json(pack)); }).then(function () { tell(++n, all, 'Practice questions'); return parts(Object.keys(pics)); })
           .then(function () { return pack.pages.reduce(function (p, url) { return p.then(function () { return keep(url); }).then(function () { tell(++n, all, 'Pages'); }); }, Promise.resolve()); })
+          .then(function () { return videos.reduce(function (p, v, i) { return p.then(function () { tell(n, all, 'Video ' + (i + 1) + ' of ' + videos.length + ': ' + v.title); return saveVideo(v).then(function (x) { return x === 'failed' ? saveVideo(v) : x; }); }).then(function (x) { if (x === 'failed') pack.failed = (pack.failed || 0) + 1; tell(++n, all, 'Videos'); }); }, Promise.resolve()); })
           .then(function () { return tidy(pack); }).then(function () { return pack; });
       });
     });

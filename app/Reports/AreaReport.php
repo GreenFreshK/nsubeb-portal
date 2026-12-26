@@ -53,6 +53,18 @@ abstract class AreaReport extends Definition
         return $part;
     }
 
+    /**
+     * A figure worked out for each subject of a row, as a percentage: fn (array $figures): ?float. When set, every row
+     * gets one column for each subject (key s<subject>), so the table reads as rows by subject (C56, owner request).
+     */
+    protected function perSubject(): ?\Closure
+    {
+        return null;
+    }
+
+    /** Subjects with a column, in the order of the catalogue: id => name. */
+    private array $subjectColumns = [];
+
     /** Last change to the rows, for another order. */
     protected function arrange(array $rows): array
     {
@@ -92,6 +104,22 @@ abstract class AreaReport extends Definition
             ->where(fn ($q) => $q->where('t.id', $now)->orWhereIn('t.parent_id', DB::table('class_groups')->select('session')))->orderByDesc('s.name')->orderBy('t.position')->get(['t.*', 's.name as session_name']);
     }
 
+    /**
+     * The term a report opens on: the current term when classes in view are in its session, else the latest term that has
+     * begun in a session that has classes in view (a school still in last session's classes sees its own term, C57).
+     */
+    private static function startTerm($terms, $schools): ?int
+    {
+        $now = AcademicCalendar::current('term');
+        $sessions = DB::table('class_groups')->whereIn('unit_id', $schools->keys())->distinct()->pluck('session')->map(fn ($s) => (int) $s)->all();
+        if ($now && in_array((int) $now->parent_id, $sessions, true)) {
+            return (int) $now->id;
+        }
+        $begun = $terms->filter(fn ($x) => in_array((int) $x->parent_id, $sessions, true) && (! $x->starts || $x->starts <= today()->toDateString()))->sortByDesc('starts')->first();
+
+        return (int) ($begun->id ?? $now->id ?? $terms->first()?->id);
+    }
+
     public function filters(Request $r): array
     {
         if ($this->f) {
@@ -100,7 +128,7 @@ abstract class AreaReport extends Definition
         $f = $r->validate(['term' => 'nullable|integer', 'lgea' => 'nullable|integer', 'school' => 'nullable|integer', 'class' => 'nullable|integer', 'by' => 'nullable|in:'.implode(',', $this->by)]);
         $schools = $this->schools();
         $terms = self::terms();
-        $f['term'] = (int) ($f['term'] ?? null ?: (AcademicCalendar::current('term')->id ?? $terms->first()?->id));
+        $f['term'] = (int) ($f['term'] ?? null ?: self::startTerm($terms, $schools));
         abort_unless($terms->contains('id', $f['term']), 404);
         abort_if(($f['school'] ?? null) && ! $schools->has($f['school']), 403);
         if ($schools->count() === 1) {
@@ -131,7 +159,12 @@ abstract class AreaReport extends Definition
 
     public function columns(): array
     {
-        return ['name' => ['label' => self::BY[$this->f['by'] ?? 'lgea'], 'type' => 'text']] + array_map(fn ($l) => ['label' => $l, 'type' => 'int'], $this->figures()) + array_map(fn ($c) => ['label' => $c[0], 'type' => 'text'], $this->derived());
+        $subjects = [];
+        foreach ($this->subjectColumns as $id => $name) {
+            $subjects["s$id"] = ['label' => $name, 'type' => 'text', 'heat' => true];
+        }
+
+        return ['name' => ['label' => self::BY[$this->f['by'] ?? 'lgea'], 'type' => 'text']] + $subjects + array_map(fn ($l) => ['label' => $l, 'type' => 'int'], $this->figures()) + array_map(fn ($c) => ['label' => $c[0], 'type' => 'text'], $this->derived());
     }
 
     public function totals(): array
@@ -176,6 +209,8 @@ abstract class AreaReport extends Definition
         $home = (int) ($f['school'] ?? $f['lgea'] ?? $hq);
         $link = fn (array $more) => '/'.request()->path().'?'.http_build_query($more + array_filter(['term' => $f['term'], 'lgea' => $f['lgea'] ?? null, 'school' => $f['school'] ?? null]));
         $zero = array_fill_keys($this->totals(), 0);
+        $each = $this->perSubject();
+        $cells = [];
         $out = [];
         foreach ($data as $c => $bySubject) {
             $class = $classes[$c];
@@ -189,7 +224,9 @@ abstract class AreaReport extends Definition
                     'class' => [$c, $class->name.(isset($f['school']) ? '' : ", $s->name"), (int) $s->id, $link(['school' => $s->id, 'class' => $c]), $class->level_position],
                     'subject' => [$subject, $names[$subject] ?? '-', $home, null, 0],
                     'topic' => [$part, $topic.', '.($names[$subject] ?? '-'), $home, null, 0],
-                    'item', 'learner' => [$part, $this->label($f['by'], (string) $part), $home, null, 0],
+                    'item' => [$part, $this->label($f['by'], (string) $part), $home, null, 0],
+                    // A learner is one row whatever the subject: the key is the part after |.
+                    'learner' => [$topic, $this->label($f['by'], $topic), $home, null, 0],
                     'level' => [(int) $class->level, $class->level_name, $home, null, $class->level_position],
                     'teacher' => [implode('; ', $teachers[$c][$subject] ?? $teachers[$c][0] ?? ['No teacher yet']), '', isset($f['school']) ? (int) $f['school'] : $home, null, 0],
                 };
@@ -198,6 +235,33 @@ abstract class AreaReport extends Definition
                 foreach ($zero as $k => $_) {
                     $out[$key][$k] += $n[$k] ?? 0;
                 }
+                if ($each && $f['by'] !== 'subject') {
+                    foreach ($zero as $k => $_) {
+                        $cells[$key][$subject][$k] = ($cells[$key][$subject][$k] ?? 0) + ($n[$k] ?? 0);
+                    }
+                }
+            }
+        }
+        if ($cells) {
+            $present = array_unique(array_merge(...array_map('array_keys', array_values($cells))));
+            $this->subjectColumns = DB::table('catalog')->whereIn('id', $present)->orderBy('position')->orderBy('name')->pluck('name', 'id')->all();
+            foreach ($out as $key => &$row) {
+                foreach ($this->subjectColumns as $s => $_) {
+                    $v = isset($cells[$key][$s]) ? $each($cells[$key][$s]) : null;
+                    $row["s$s"] = $v === null ? '-' : number_format($v, 1).'%';
+                }
+            }
+            unset($row);
+            $this->subjectTotals = [];
+            foreach ($this->subjectColumns as $s => $_) {
+                $sum = [];
+                foreach ($cells as $c) {
+                    foreach ($c[$s] ?? [] as $k => $v) {
+                        $sum[$k] = ($sum[$k] ?? 0) + $v;
+                    }
+                }
+                $v = $sum ? $each($sum) : null;
+                $this->subjectTotals["s$s"] = $v === null ? '-' : number_format($v, 1).'%';
             }
         }
         usort($out, fn ($a, $b) => [$a['_order'], $a['name']] <=> [$b['_order'], $b['name']]);
@@ -212,10 +276,25 @@ abstract class AreaReport extends Definition
         return $this->rows = $this->arrange($out);
     }
 
-    /** The derived figures of the totals line. */
+    private array $subjectTotals = [];
+
+    /** The derived figures of the totals line, and the figure of each subject over all rows. */
     public function overall(array $totals): array
     {
-        return array_map(fn ($c) => $c[1]($totals), $this->derived());
+        return array_map(fn ($c) => $c[1]($totals), $this->derived()) + $this->subjectTotals;
+    }
+
+    /** The figure of each subject over all rows, for the chart of subjects: name => percent. */
+    public function bySubject(): array
+    {
+        $out = [];
+        foreach ($this->subjectColumns as $s => $name) {
+            if (($this->subjectTotals["s$s"] ?? '-') !== '-') {
+                $out[$name] = (float) $this->subjectTotals["s$s"];
+            }
+        }
+
+        return $out;
     }
 
     public function choices(): array

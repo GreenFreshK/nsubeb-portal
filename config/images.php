@@ -10,5 +10,5 @@ return [
     'folder' => env('CLOUDINARY_FOLDER', 'nsubeb'),
     // Keep a copy on this server as well. On while the test account is in use, so the pictures can move to the
     // Board's own account later.
-    'keep_local' => filter_var(env('CLOUDINARY_KEEP_LOCAL', true), FILTER_VALIDATE_BOOL),
+    'keep_local' => filter_var(env('CLOUDINARY_KEEP_LOCAL', false), FILTER_VALIDATE_BOOL),
 ];

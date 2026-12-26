@@ -13,7 +13,7 @@
 @if($row->objectives)<div class="ln-goals"><strong>Objectives</strong><p>{!! nl2br(e($row->objectives)) !!}</p></div>@endif
 @if($kind === 'video')
 <p><x-badge :type="$row->video_state === 'ready' ? 'success' : 'warning'">{{ App\LearningItems::VIDEO[$row->video_state] }}</x-badge> @if($row->seconds) {{ gmdate($row->seconds >= 3600 ? 'G:i:s' : 'i:s', $row->seconds) }} @endif @if($row->captions) · captions added @endif</p>
-@if(App\Bunny::ready() && $row->video_state === 'ready')<div class="vd-frame"><iframe src="{{ App\Bunny::player($row->video_id) }}" title="{{ $row->title }}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>@endif
+@if($row->video_state === 'ready' && App\Bunny::embed($row->video_id))<div class="vd-frame"><iframe src="{{ App\Bunny::embed($row->video_id) }}" title="{{ $row->title }}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>@endif
 @if(! App\Bunny::ready())<x-alert type="warning">Video storage not configured. The words of this video lesson can be written now; the file can be uploaded when the storage is set up.</x-alert>
 @elseif($canWrite && App\Content::editable($row))
 <div id="video-upload" data-id="{{ $row->id }}" data-title="{{ $row->title }}" class="vd-up"><label>Video file<input type="file" accept="video/*"></label><progress hidden></progress><p role="status" class="muted">The file goes straight to the video storage.</p></div>

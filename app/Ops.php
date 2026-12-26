@@ -128,7 +128,7 @@ class Ops
         'shared_note_uses' => [2, 0, 50, 'content.assign', 'Shared lesson notes: teachers of other schools who must have used a note before it can be official'],
         'shared_note_lead' => [5, 0, 50, 'content.assign', 'Shared lesson notes: points by which another note must lead before it replaces the official one'],
         'offline_use' => [1, 0, 1, 'access-manage', 'People may use the portal without internet on their own device (1 = yes)'],
-        'offline_days' => [14, 1, 60, 'access-manage', 'Days a device keeps pages and books without being connected. After this they cannot be opened'],
+        'offline_days' => [7, 1, 60, 'access-manage', 'Days a device keeps pages and books without being connected. After this they cannot be opened'],
         'offline_video_days' => [7, 1, 7, 'access-manage', 'Days a device keeps a video a learner downloaded to watch without internet (at most a week). After this it must be downloaded again'],
         'offline_video_height' => [360, 240, 720, 'access-manage', 'Largest picture height of a downloaded video: 240, 360, 480 or 720. Smaller keeps less on the device and uses less data'],
         'website_two_officers' => [0, 0, 1, 'cms.settings', 'A second officer must approve every change to the public website (1 = yes)'],

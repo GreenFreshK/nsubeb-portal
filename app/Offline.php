@@ -75,7 +75,7 @@ class Offline
         }
         $learner && $pages[] = '/my-record';
 
-        return response()->json(['user' => (int) auth()->id(), 'days' => $days, 'home' => self::home(), 'pages' => array_values(array_unique($pages)), 'practice' => $practice, 'alts' => (object) Questions::alts(array_merge([], ...array_column($practice, 'questions'))), 'books' => self::books()]);
+        return response()->json(['user' => (int) auth()->id(), 'days' => $days, 'home' => self::home(), 'pages' => array_values(array_unique($pages)), 'practice' => $practice, 'alts' => (object) Questions::alts(array_merge([], ...array_column($practice, 'questions'))), 'books' => self::books(), 'videos' => $learner && self::videoDays() && Bunny::ready() ? Learn::offlineVideos($learner) : [], 'videoDays' => self::videoDays()]);
     }
 
     /** Books the reader may keep: only those a library officer allows, and never sound or video. */

@@ -48,6 +48,13 @@ class Bunny
         return ['endpoint' => self::API.'/tusupload', 'headers' => ['AuthorizationSignature' => hash('sha256', self::set('library').self::set('key').$ends.$video), 'AuthorizationExpire' => $ends, 'VideoId' => $video, 'LibraryId' => self::set('library')]];
     }
 
+    /** The player of a ready video in the video storage, or null while the storage is not set up. Videos come only from
+     * the video storage (owner decision, 26 December 2026). */
+    public static function embed(?string $video, bool $autoplay = false): ?string
+    {
+        return $video && self::ready() ? self::player($video, null, $autoplay) : null;
+    }
+
     /** A player address that stops working after a time (bunny.net/docs/stream-embed-token-authentication). */
     public static function player(string $video, ?int $now = null, bool $autoplay = false): string
     {

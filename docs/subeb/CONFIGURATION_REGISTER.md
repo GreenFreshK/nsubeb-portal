@@ -320,3 +320,14 @@ Configurable as policies, with history: `shared_note_auto`, `shared_note_weight`
 - offline_video_height (policy, access-manage): largest picture height of a downloaded video, default 360, 240 to 720.
 - Fixed: downloaded videos sit in the browser cache ns-videos (sw.js, lesson.js); a technical name, not an operational rule.
 - Fixed: Platform use counts the last 7 days for "Used it in the last 7 days". Justification: it is the meaning of the column; the term and the area are chosen on the page.
+
+## Learning centre, offline download, progress by subject (C57)
+- offline_days (policy, access-manage): default changed from 14 to 7 days (owner decision, 26 December 2026: the download of everything lasts a week).
+- Fixed: a learner reads a PDF only in the portal's reader. Justification: owner decision on copyright, 26 December 2026; not a setting so that no office can open downloads by mistake.
+- Fixed: a video starts the next one by itself when it ends, and the next page is fetched when 25 seconds or 15% are left. Justification: behaviour of the player, not an operational rule.
+- Fixed: a device fetches a video again only when less than two days of its keep are left. Justification: saves data on re-download; the keep itself is the policy offline_video_days.
+- Fixed: heat colours of Learning progress use one hue in six steps (0, under 20, 20 to 39, 40 to 59, 60 to 79, 80 and more). Justification: reading aid; the numbers are always written in the cells.
+- Fixed: the planners show Monday to Friday as the days of the scheme (scheme_items.day). Justification: the scheme of work is entered by day; the days come from the scheme, not from code.
+- Fixed (C58): a school's practice test draws only on the school's own questions. Justification: owner decision, 26 December 2026; SUBEB's questions already reach learners as SUBEB practice.
+- academic.manage (permission, Roles and access): now also held by Head Teacher and EMIS Officer (owner decision, 26 December 2026); changeable on the page Roles and access.
+- Fixed (C59): teachers' pages use the current term of the current session (catalog eligible), set by headquarters in Sessions and terms. Justification: owner decision, 26 December 2026; the current period itself is configurable.

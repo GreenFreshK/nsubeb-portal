@@ -10,15 +10,15 @@ use Illuminate\Support\Str;
 /**
  * One private store for question pictures, lesson files, teaching evidence and scanned mark sheets. Pictures are drawn
  * again on upload, so nothing hidden in them survives. Files are never reachable by address alone: each module serves
- * its own files after its own access check, with send(). Pictures are kept through App\Images.
+ * its own files after its own access check, with send(). Every file is kept through App\Images (Cloudinary).
  */
 class PrivateFiles
 {
     private static function store(string $bytes, string $purpose, int $unit, string $name, string $mime, ?string $alt): string
     {
         $id = (string) Str::uuid();
-        // Pictures go to Cloudinary when it is set up (App\Images); other files stay on the disk.
-        abort_unless(str_starts_with($mime, 'image/') ? Images::put("files/$id", $bytes) : Storage::disk('local')->put("files/$id", $bytes), 500);
+        // Pictures and every other file go to Cloudinary when it is set up (App\Images): nothing stays on the server.
+        abort_unless(Images::put("files/$id", $bytes), 500);
         DB::table('private_files')->insert(['id' => $id, 'purpose' => $purpose, 'unit_id' => $unit, 'name' => Str::limit(trim(preg_replace('/[^\w .()-]/', '', $name)) ?: 'file', 150, ''), 'mime' => $mime, 'size' => strlen($bytes),
             'sha' => hash('sha256', $bytes), 'alt' => $alt === null ? null : mb_substr($alt, 0, 200), 'officer' => auth()->id(), 'created_at' => now()]);
 

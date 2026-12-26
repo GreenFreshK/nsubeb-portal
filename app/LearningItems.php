@@ -161,7 +161,15 @@ class LearningItems
     // ---- Teachers ---------------------------------------------------------------------------------------------
 
     /** Classes and subjects the signed-in teacher has now: ["class-subject" => [class, subject]]. */
-    private static function taught(): array
+    /** The term a teacher works in: the current term, when it belongs to the class's session. */
+    public static function currentTerm(object $class): ?object
+    {
+        $t = AcademicCalendar::current('term');
+
+        return $t && (int) $t->parent_id === (int) $class->session ? DB::table('catalog as t')->join('catalog as s', 's.id', 't.parent_id')->where('t.id', $t->id)->first(['t.*', 's.name as session_name']) : null;
+    }
+
+    public static function taught(): array
     {
         $out = [];
         foreach (Ops::units('lesson.write')->where('kind', 'school') as $u) {
@@ -170,6 +178,23 @@ class LearningItems
                     $out["$c->id-$s->id"] = [$c, $s];
                 }
             }
+        }
+
+        return $out;
+    }
+
+    /**
+     * For each day of the scheme: the SUBEB lesson it hangs on (or null) and the notes this class has for it. A week is
+     * completed only when every day with a SUBEB lesson has a note for the class (owner decision, 26 December 2026).
+     */
+    public static function dayNotes(object $class, int $subject, $items): array
+    {
+        $roots = self::published($class, $subject)->where('kind', 'lesson')->whereIn('item_id', collect($items)->pluck('id'))->pluck('root_id', 'item_id');
+        $notes = DB::table('item_supplements')->where('class_id', $class->id)->whereNull('removed_at')->whereIn('root_id', $roots->values())->orderBy('id')->get()->groupBy('root_id');
+        $out = [];
+        foreach ($items as $i) {
+            $root = $roots[$i->id] ?? null;
+            $out[$i->id] = ['root' => $root, 'notes' => $root ? ($notes[$root] ?? collect()) : collect()];
         }
 
         return $out;
@@ -188,12 +213,21 @@ class LearningItems
         abort_if($pick && ! isset($taught[$pick]), 403);
         $pick = $pick ?: array_key_first($taught);
         [$class, $subject] = $pick ? $taught[$pick] : [null, null];
-        $term = min(3, max(1, $r->integer('term') ?: 1));
+        // Teachers teach only the current term of the current session (owner decision, 26 December 2026).
+        $now = $class ? self::currentTerm($class) : null;
+        $term = (int) ($now->position ?? 1);
         $topics = $class ? Content::items((int) $class->level, (int) $subject->id, $term) : collect();
         $items = $class ? self::published($class, (int) $subject->id)->where('term', $term)->get(['id', 'root_id', 'kind', 'title', 'item_id'])->groupBy('item_id') : collect();
         $diary = $class ? DB::table('diary_entries as d')->join('catalog as s', 's.id', 'd.delivery')->where('d.class_id', $class->id)->whereIn('d.scheme_item_id', $topics->pluck('id'))->orderBy('d.day')->get(['d.scheme_item_id', 'd.day', 's.name', 's.eligible', 'd.evidence'])->groupBy('scheme_item_id') : collect();
 
-        return view('learn.teach', compact('taught', 'pick', 'class', 'subject', 'term', 'topics', 'items', 'diary'));
+        // The planner (owner request, 26 December 2026): for each day, the teacher's notes and the practice of the class.
+        $roots = $items->map(fn ($g) => $g->firstWhere('kind', 'lesson')?->root_id)->filter();
+        $notes = $class ? DB::table('item_supplements')->where('class_id', $class->id)->whereNull('removed_at')->whereIn('root_id', $roots->values())->orderBy('id')->get()->groupBy('root_id') : collect();
+        $tests = $class ? DB::table('cbt_tests as t')->where(['t.level' => $class->level, 't.subject' => $subject->id, 't.session' => $class->session, 't.term' => $term])->whereNotIn('t.state', ['archived', 'superseded'])
+            ->where(fn ($q) => $q->where('t.scope', 'central')->where('t.state', 'published')->orWhere(fn ($w) => $w->where('t.scope', 'school')->whereIn('t.id', DB::table('cbt_targets')->where('class_id', $class->id)->select('test_id'))))
+            ->orderBy('t.id')->get(['t.id', 't.title', 't.kind', 't.scope', 't.state', 't.week', 't.day']) : collect();
+
+        return view('learn.teach', compact('now', 'taught', 'pick', 'class', 'subject', 'term', 'topics', 'items', 'diary', 'roots', 'notes', 'tests'));
     }
 
     /** The teacher's class and the topic, checked. */
@@ -212,7 +246,7 @@ class LearningItems
         [$c, $i, $lesson] = $this->topic($class, $item);
         $video = self::published($c, (int) $i->subject)->where(['item_id' => $i->id, 'kind' => 'video'])->first();
 
-        return view('learn.topic', ['shared' => SharedNotes::forTopic($i), 'class' => $c, 'i' => $i, 'lesson' => $lesson, 'video' => $video, 'player' => $video && Bunny::ready() && $video->video_state === 'ready' ? Bunny::player($video->video_id) : null, 'subject' => DB::table('catalog')->where('id', $i->subject)->value('name'), 'supplements' => $lesson ? self::supplements((int) $lesson->root_id, $class) : collect(),
+        return view('learn.topic', ['shared' => SharedNotes::forTopic($i), 'class' => $c, 'i' => $i, 'lesson' => $lesson, 'video' => $video, 'player' => $video && $video->video_state === 'ready' ? Bunny::embed($video->video_id) : null, 'subject' => DB::table('catalog')->where('id', $i->subject)->value('name'), 'supplements' => $lesson ? self::supplements((int) $lesson->root_id, $class) : collect(),
             'deliveries' => Ui::refs('delivery_status'), 'diary' => DB::table('diary_entries as d')->join('catalog as s', 's.id', 'd.delivery')->join('users as u', 'u.id', 'd.author')->where(['d.class_id' => $class, 'd.scheme_item_id' => $item])->orderByDesc('d.day')->get(['d.*', 's.name as delivery_name', 'u.name as by'])]);
     }
 

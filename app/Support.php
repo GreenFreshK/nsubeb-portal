@@ -368,6 +368,9 @@ class Support
         }
 
         // A file response answers range requests, which iPhones need to play sound.
-        return response()->file(Storage::disk('local')->path("files/$f->id"), ['Content-Type' => $f->mime, 'Content-Disposition' => ($f->mime === 'application/pdf' ? 'attachment' : 'inline').'; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff']);
+        $path = tempnam(sys_get_temp_dir(), 'chat');
+        file_put_contents($path, PrivateFiles::bytes($f->id));
+
+        return response()->file($path, ['Content-Type' => $f->mime, 'Content-Disposition' => ($f->mime === 'application/pdf' ? 'attachment' : 'inline').'; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff'])->deleteFileAfterSend(true);
     }
 }

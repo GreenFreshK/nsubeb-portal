@@ -355,6 +355,12 @@ class Questions
 
             return self::store($old, $row + $place, $scope, $unit, $r->input('then') === 'draft' ? 'draft' : 'published');
         });
+        // Written inside a test: the question joins that test, and the teacher stays on the test's page.
+        if ($scope === 'school' && $r->filled('for_test')) {
+            app(Cbt::class)->addQuestion($r->integer('for_test'), (int) $saved);
+
+            return redirect('/cbt/tests/'.$r->integer('for_test').'/questions')->with('status', 'Question added to the test.')->with('write_again', $r->input('then') === 'another');
+        }
         if ($r->input('then') === 'another') {
             return redirect('/questions/new?'.http_build_query(['scope' => $scope, 'unit' => $unit, 'pair' => $d['pair'], 'term' => $place['term']]))->with('status', 'Question saved. Write the next one.');
         }

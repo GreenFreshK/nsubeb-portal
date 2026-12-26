@@ -81,6 +81,8 @@
   }
 
   // Unit switcher submits on change.
+  // A tick box that saves at once (for example a week of the scheme completed).
+  document.querySelectorAll('input[type=checkbox][data-autosubmit]').forEach(function (c) { c.addEventListener('change', function () { c.disabled = true; c.form.requestSubmit ? c.form.requestSubmit() : c.form.submit(); }); });
   document.querySelectorAll('select[data-autosubmit]').forEach(function (s) { s.addEventListener('change', function () {
     // Another local government has other zones and schools, so those choices are cleared.
     (s.getAttribute('data-clears') || '').split(',').forEach(function (n) { if (n && s.form.elements[n]) s.form.elements[n].value = ''; });
@@ -138,7 +140,8 @@
   });
   document.querySelectorAll('dialog [data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
   // After a refused save, the modal with the form opens again.
-  document.querySelectorAll('dialog[data-auto-open]').forEach(function (d) { d.showModal(); });
+  var autoOpen = function () { document.querySelectorAll('dialog[data-auto-open]').forEach(function (d) { if (!d.open && d.showModal) d.showModal(); }); };
+  autoOpen(); window.addEventListener('load', autoOpen);
   var confirmDialog = document.getElementById('confirm-dialog'), pending = null;
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-confirm]');

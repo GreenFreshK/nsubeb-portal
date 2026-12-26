@@ -156,7 +156,7 @@ class Cbt
         $t = $id ? $this->find($id, true) : null;
         $t && $this->e->check(Content::editable($t), 'A test that is open or finished cannot be changed.');
         $scope = $t->scope ?? ($r->input('scope') === 'central' ? 'central' : 'school');
-        $kind = $t->kind ?? ($scope === 'central' && $r->input('kind') !== 'assessed' ? 'practice' : 'assessed');
+        $kind = $t->kind ?? (($scope === 'central' && $r->input('kind') !== 'assessed') || $r->input('kind') === 'practice' ? 'practice' : 'assessed');
         if ($scope === 'central') {
             $pairs = Questions::pairs('central', 0);
             abort_unless($pairs, 403, 'You are not a subject developer now. SUBEB headquarters assigns developers.');
@@ -174,10 +174,12 @@ class Cbt
         isset($pairs[$pair]) || $pair = array_key_first($pairs);
         [$level, $subject] = array_map('intval', explode('-', $pair));
         $terms = self::terms()->when($kind === 'assessed', fn ($c) => $c->filter(fn ($x) => AcademicCalendar::status($x) !== 'closed'));
+        // A school teaches only in the current term of the current session (owner decision, 26 December 2026).
+        $scope === 'school' && $terms = $terms->where('id', (int) (AcademicCalendar::current('term')->id ?? 0))->values();
         $term = $terms->firstWhere('id', (int) old('term_id', $r->input('term_id', $t->term_id ?? 0))) ?? $terms->firstWhere('eligible', 1) ?? $terms->first();
         abort_unless($term, 403, 'No term is open for tests.');
 
-        return view('cbt.form', compact('t', 'scope', 'kind', 'unit', 'pairs', 'pair', 'terms', 'term') + ['classes' => $classes->where('level', $level)->filter(fn ($c) => Results::mySubjects($c)->contains('id', $subject))->values(), 'mine' => $t ? self::targets($t->id, $scope === 'central' ? 'unit_id' : 'class_id') : [],
+        return view('cbt.form', compact('t', 'scope', 'kind', 'unit', 'pairs', 'pair', 'terms', 'term') + ['classes' => $classes->where('level', $level)->filter(fn ($c) => Results::mySubjects($c)->contains('id', $subject))->values(), 'mine' => $t ? self::targets($t->id, $scope === 'central' ? 'unit_id' : 'class_id') : ($classes->where('level', $level)->filter(fn ($c) => Results::mySubjects($c)->contains('id', $subject))->count() === 1 ? $classes->where('level', $level)->filter(fn ($c) => Results::mySubjects($c)->contains('id', $subject))->pluck('id')->map(fn ($x) => (int) $x)->all() : []),
             'components' => $kind === 'assessed' ? self::components($level, $term, $unit) : [], 'areas' => $scope === 'central' ? DB::table('units')->whereIn('kind', ['lgea', 'school'])->where('active', 1)->orderByRaw("kind='lgea' desc")->orderBy('name')->get(['id', 'name', 'kind']) : collect()]);
     }
 
@@ -186,25 +188,26 @@ class Cbt
         $t = $id ? $this->find($id, true) : null;
         $t && $this->e->check(Content::editable($t), 'A test that is open or finished cannot be changed.');
         $scope = $t->scope ?? ($r->input('scope') === 'central' ? 'central' : 'school');
-        $kind = $t->kind ?? ($scope === 'central' && $r->input('kind') !== 'assessed' ? 'practice' : 'assessed');
+        $kind = $t->kind ?? (($scope === 'central' && $r->input('kind') !== 'assessed') || $r->input('kind') === 'practice' ? 'practice' : 'assessed');
         $test = $kind === 'assessed';
         $d = $r->validate(['pair' => ['required', 'regex:/^\d+-\d+$/'], 'term_id' => 'required|integer', 'title' => 'required|string|max:120', 'instructions' => 'nullable|string|max:1000', 'mode' => $test ? 'required|in:exam,assignment' : 'nullable',
             'opens_at' => $test ? 'required|date' : 'nullable', 'closes_at' => $test ? 'required|date|after:opens_at' : 'nullable', 'minutes' => 'nullable|integer|between:1,300', 'attempts' => 'required|integer|between:0,20', 'scoring' => 'nullable|in:best,last,average', 'pass_mark' => 'required|integer|between:0,100',
             'show_score' => 'nullable|in:now,release', 'component' => $test ? 'required|string|max:32' : 'nullable', 'classes' => $scope === 'school' ? 'required|array|min:1' : 'nullable', 'classes.*' => 'integer', 'areas' => 'array|max:200', 'areas.*' => 'integer', 'shuffle_questions' => 'nullable|boolean', 'shuffle_options' => 'nullable|boolean',
-            'week' => 'nullable|integer|between:1,20', 'topic' => 'nullable|string|max:200'], ['classes.required' => 'Choose at least one class.', 'component.required' => 'Choose the column of the result sheet this test fills.', 'closes_at.after' => 'The closing time must be after the opening time.']);
+            'week' => 'nullable|integer|between:1,20', 'day' => 'nullable|integer|between:1,7', 'topic' => 'nullable|string|max:200'], ['classes.required' => 'Choose at least one class.', 'component.required' => 'Choose the column of the result sheet this test fills.', 'closes_at.after' => 'The closing time must be after the opening time.']);
         [$level, $subject] = array_map('intval', explode('-', $d['pair']));
         $unit = $scope === 'central' ? Content::hq() : (int) ($t->unit_id ?? $r->integer('unit'));
         $scope === 'school' && Ops::allow('cbt.manage', $unit);
         abort_unless(isset(Questions::pairs($scope, $unit)[$d['pair']]), 403, 'You cannot make a test for that class and subject.');
         $term = self::terms()->firstWhere('id', (int) $d['term_id']);
         $this->e->check((bool) $term, 'Choose a term of this session.');
+        $scope === 'school' && $this->e->check((int) $term->id === (int) (AcademicCalendar::current('term')->id ?? 0), 'A school test is made for the current term.');
         AcademicCalendar::assertWritable($term->id, $test ? 'formal_cbt' : 'cbt_practice');
         $test && $this->e->check(isset(self::components($level, $term, $unit)[$d['component']]), 'That column is not in the result format of this class.');
         $test && $this->e->check((int) $d['attempts'] >= 1, 'An assessed test needs a number of attempts, 1 or more.');
         $test && $d['mode'] === 'exam' && $this->e->check((int) ($d['minutes'] ?? 0) > 0, 'Give the minutes of a timed exam.');
         $set = ['title' => $d['title'], 'instructions' => $d['instructions'] ?? null, 'level' => $level, 'subject' => $subject, 'term_id' => $term->id, 'term' => $term->position, 'session' => $term->parent_id, 'mode' => $test ? $d['mode'] : 'practice', 'opens_at' => $test ? \Carbon\Carbon::parse($d['opens_at']) : null, 'closes_at' => $test ? \Carbon\Carbon::parse($d['closes_at']) : null,
             'minutes' => $d['minutes'] ?? null, 'attempts' => $d['attempts'], 'scoring' => $d['scoring'] ?? 'best', 'pass_mark' => $d['pass_mark'], 'show_score' => $test ? ($d['show_score'] ?? 'now') : 'now', 'component' => $test ? $d['component'] : null, 'shuffle_questions' => $r->boolean('shuffle_questions'), 'shuffle_options' => $r->boolean('shuffle_options'),
-            'week' => $d['week'] ?? null, 'topic' => $d['topic'] ?? null, 'curriculum' => Content::curriculum()];
+            'week' => $d['week'] ?? null, 'day' => isset($d['week']) ? ($d['day'] ?? null) : null, 'topic' => $d['topic'] ?? null, 'curriculum' => Content::curriculum()];
         $targets = [];
         if ($scope === 'school') {
             $mine = Ops::classes('cbt.manage', $unit)->keyBy('id');
@@ -251,6 +254,11 @@ class Cbt
     /** Published questions a test may use: SUBEB's own, and for a school test the school's too. */
     private static function pool(object $t)
     {
+        // A school's practice uses only the school's own questions: SUBEB's are already in the learners' practice (C57).
+        if ($t->scope === 'school' && $t->kind === 'practice') {
+            return DB::table('questions as q')->where(['q.subject' => $t->subject, 'q.level' => $t->level, 'q.state' => 'published', 'q.scope' => 'school', 'q.unit_id' => $t->unit_id]);
+        }
+
         return DB::table('questions as q')->where(['q.subject' => $t->subject, 'q.level' => $t->level, 'q.state' => 'published'])->where(fn ($w) => $w->where('q.scope', 'central')->when($t->scope === 'school', fn ($x) => $x->orWhere(fn ($y) => $y->where(['q.scope' => 'school', 'q.unit_id' => $t->unit_id]))));
     }
 
@@ -260,7 +268,8 @@ class Cbt
         $this->e->check(Content::editable($t), 'The questions of an open or finished test cannot be changed.');
         $f = array_filter($r->validate(['term' => 'nullable|integer|between:1,3', 'week' => 'nullable|integer|between:1,20', 'type' => 'nullable|in:'.implode(',', array_keys(Questions::TYPES)), 'difficulty' => 'nullable|in:easy,medium,hard']));
         $chosen = self::chosen($t);
-        $rows = self::pool($t)->where(function ($w) use ($f, $chosen) {
+        $from = $r->validate(['from' => 'nullable|in:central,school'])['from'] ?? null;
+        $rows = self::pool($t)->when($from, fn ($q) => $q->where(fn ($w) => $w->where('q.scope', $from)->orWhereIn('q.id', $chosen)))->where(function ($w) use ($f, $chosen) {
             $w->whereIn('q.id', $chosen)->orWhere(function ($x) use ($f) {
                 foreach ($f as $k => $v) {
                     $x->where("q.$k", $v);
@@ -269,7 +278,19 @@ class Cbt
             });
         })->orderBy('q.term')->orderBy('q.week')->orderBy('q.id')->limit(400)->get();
 
-        return view('cbt.picker', compact('t', 'f', 'chosen', 'rows') + ['names' => DB::table('catalog')->whereIn('id', [$t->subject, $t->level])->pluck('name', 'id')]);
+        return view('cbt.picker', compact('t', 'f', 'chosen', 'rows', 'from') + ['writing' => $t->scope === 'school', 'pair' => "$t->level-$t->subject", 'items' => Content::items((int) $t->level, (int) $t->subject, (int) $t->term), 'names' => DB::table('catalog')->whereIn('id', [$t->subject, $t->level])->pluck('name', 'id')]);
+    }
+
+    /** A question the teacher has just written, added to the end of their test (owner request, 26 December 2026). */
+    public function addQuestion(int $id, int $question): void
+    {
+        $t = $this->find($id, true);
+        $this->e->check($t->scope === 'school' && Content::editable($t), 'The questions of an open or finished test cannot be changed.');
+        $this->e->check(self::pool($t)->where('q.id', $question)->exists(), 'This question is for another class or subject.');
+        $ids = self::chosen($t);
+        $this->e->check(count($ids) < self::MOST, 'A test has at most '.self::MOST.' questions.');
+        $ids[] = $question;
+        DB::table('cbt_tests')->where('id', $id)->update(['questions' => json_encode(array_values(array_unique(array_map('intval', $ids)))), 'updated_at' => now()]);
     }
 
     public function choose(Request $r, int $id)

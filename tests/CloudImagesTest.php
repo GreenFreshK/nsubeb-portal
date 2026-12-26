@@ -15,6 +15,8 @@ class CloudImagesTest extends OperationsTestCase
 {
     private array $sent = [];
 
+    private array $kinds = [];
+
     private bool $up = true;
 
     protected function setUp(): void
@@ -34,7 +36,7 @@ class CloudImagesTest extends OperationsTestCase
     {
         Http::fake(function (Request $r) {
             $url = $r->url();
-            if (str_starts_with($url, 'https://api.cloudinary.com/v1_1/demo-cloud/image/upload')) {
+            if (preg_match('~^https://api\.cloudinary\.com/v1_1/demo-cloud/(image|raw)/upload~', $url, $kind)) {
                 if (! $this->up) {
                     return Http::response(['error' => ['message' => 'down']], 500);
                 }
@@ -43,15 +45,23 @@ class CloudImagesTest extends OperationsTestCase
                 $id = $parts['public_id']['contents'];
                 cache()->put("fake:$id", $parts['file']['contents']);
 
-                return Http::response(['public_id' => $id, 'version' => 1700000001, 'format' => 'jpg', 'bytes' => strlen($parts['file']['contents'])]);
+                $this->kinds[] = $kind[1];
+
+                return Http::response(['public_id' => $id, 'version' => 1700000001, 'bytes' => strlen($parts['file']['contents'])] + ($kind[1] === 'image' ? ['format' => 'jpg'] : []));
             }
-            if (str_starts_with($url, 'https://api.cloudinary.com/v1_1/demo-cloud/image/destroy')) {
+            if (preg_match('~^https://api\.cloudinary\.com/v1_1/demo-cloud/(image|raw)/destroy~', $url)) {
                 $this->sent[] = collect($r->data())->keyBy('name');
 
                 return Http::response(['result' => 'ok']);
             }
             if (preg_match('~^https://res\.cloudinary\.com/demo-cloud/image/authenticated/s--([A-Za-z0-9_-]{8})--/v1700000001/(.+)\.jpg$~', $url, $m)) {
                 $good = substr(strtr(base64_encode(sha1("$m[2].jpg".'qa-secret', true)), '+/', '-_'), 0, 8);
+
+                return $m[1] === $good && cache()->has("fake:$m[2]") ? Http::response(cache()->get("fake:$m[2]")) : Http::response('', 401);
+            }
+
+            if (preg_match('~^https://res\.cloudinary\.com/demo-cloud/raw/authenticated/s--([A-Za-z0-9_-]{8})--/v1700000001/(.+)$~', $url, $m)) {
+                $good = substr(strtr(base64_encode(sha1($m[2].'qa-secret', true)), '+/', '-_'), 0, 8);
 
                 return $m[1] === $good && cache()->has("fake:$m[2]") ? Http::response(cache()->get("fake:$m[2]")) : Http::response('', 401);
             }
@@ -123,7 +133,7 @@ class CloudImagesTest extends OperationsTestCase
         $this->assertFalse(Images::exists('mail/e'));
     }
 
-    public function test_private_pictures_go_to_cloudinary_but_other_files_do_not(): void
+    public function test_private_pictures_and_every_other_file_go_to_cloudinary(): void
     {
         $this->cloud(false);
         $this->fakeCloud();
@@ -135,9 +145,12 @@ class CloudImagesTest extends OperationsTestCase
         $this->assertNotSame('', PrivateFiles::bytes($id));
         $this->assertSame((int) 1, DB::table('cloud_images')->where('path', "files/$id")->count());
 
-        $text = PrivateFiles::text('a,b', 'question-import', \App\Standards::hq(), 'list.csv', 'text/csv');
-        Storage::disk('local')->assertExists("files/$text");
-        $this->assertSame(0, DB::table('cloud_images')->where('path', "files/$text")->count());
+        // A PDF or any other file goes up as a raw file and comes back through the server (owner decision, 26 December 2026).
+        $text = PrivateFiles::text('%PDF-1.4 a lesson %%EOF', 'lesson', \App\Standards::hq(), 'lesson.pdf', 'application/pdf');
+        Storage::disk('local')->assertMissing("files/$text");
+        $this->assertSame('', DB::table('cloud_images')->where('path', "files/$text")->value('format'));
+        $this->assertSame('%PDF-1.4 a lesson %%EOF', PrivateFiles::bytes($text));
+        $this->assertSame(['image', 'raw'], $this->kinds);
     }
 
     public function test_the_command_sends_and_checks_the_pictures_on_the_disk(): void
@@ -145,13 +158,16 @@ class CloudImagesTest extends OperationsTestCase
         Storage::disk('local')->put('registry/f.jpg', 'bytes-f');
         Storage::disk('local')->put('branding/g.png', 'bytes-g');
         Storage::disk('local')->put('registry/notes.txt', 'not a picture');
+        Storage::disk('local')->put('library/book-1', '%PDF-1.4 book %%EOF');
         $this->assertSame(1, Artisan::call('nsubeb:images-to-cloud'), 'refuses without the settings');
 
         $this->cloud();
         $this->fakeCloud();
         $this->assertSame(0, Artisan::call('nsubeb:images-to-cloud', ['--remove-local' => true]));
         $out = Artisan::output();
-        $this->assertStringContainsString('2 sent and checked, 0 failed, 2 disk copies removed', $out);
+        $this->assertStringContainsString('3 sent and checked, 0 failed, 3 disk copies removed', $out);
+        Storage::disk('local')->assertMissing('library/book-1');
+        $this->assertSame('%PDF-1.4 book %%EOF', Images::get('library/book-1'));
         Storage::disk('local')->assertMissing('registry/f.jpg');
         Storage::disk('local')->assertExists('registry/notes.txt');
         $this->assertSame('bytes-f', Images::get('registry/f.jpg'));

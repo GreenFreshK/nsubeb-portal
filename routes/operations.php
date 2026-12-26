@@ -76,6 +76,7 @@ Route::middleware(['auth', 'auth.session', 'throttle:120,1'])->group(function ()
     Route::get('/questions/{id}/edit', [App\Questions::class, 'form'])->whereNumber('id');
     Route::post('/questions/{id}/edit', [App\Questions::class, 'save'])->whereNumber('id');
     Route::get('/content', [App\ContentPages::class, 'index']);
+    Route::get('/content/plan', [App\ContentPages::class, 'plan']);
     Route::post('/content/submit', [App\ContentPages::class, 'submit']);
     Route::match(['get', 'post'], '/content/review', [App\ContentPages::class, 'review']);
     Route::match(['get', 'post'], '/content/developers', [App\ContentPages::class, 'developers']);
@@ -93,7 +94,7 @@ Route::middleware(['auth', 'auth.session', 'throttle:120,1'])->group(function ()
     Route::get('/teach', [App\LearningItems::class, 'teach']);
     Route::get('/teach/{class}/{item}', [App\LearningItems::class, 'topicPage'])->whereNumber(['class', 'item']);
     Route::post('/teach/{class}/{item}', [App\LearningItems::class, 'act'])->whereNumber(['class', 'item']);
-    Route::get('/reports/learning/{kind?}', fn (Illuminate\Http\Request $r, string $kind = 'practice') => App\Reports\Screen::show(new App\Reports\LearningReport($kind), $r, ['tabs' => App\Reports\LearningReport::tabs()]))->whereIn('kind', array_keys(App\Reports\LearningReport::KINDS));
+    Route::get('/reports/learning/{kind?}', fn (Illuminate\Http\Request $r, string $kind = 'progress') => App\Reports\Screen::show(new App\Reports\LearningReport($kind), $r, ['tabs' => App\Reports\LearningReport::tabs()]))->whereIn('kind', array_keys(App\Reports\LearningReport::KINDS));
 });
 
 // Learners. Saving answers has its own, wider limit, so quick answering never stops the rest of the portal.
@@ -114,6 +115,7 @@ Route::middleware(['auth', 'auth.session', 'throttle:120,1'])->prefix('learn')->
 });
 Route::middleware(['auth', 'auth.session', 'throttle:240,1,cbt-answer'])->prefix('learn')->group(function () {
     Route::get('/file/{id}', [App\Learn::class, 'file'])->whereUuid('id');
+    Route::get('/read/{id}', [App\Learn::class, 'reader'])->whereUuid('id');
     Route::post('/attempt/{id}/answer', [App\Attempts::class, 'answer'])->whereNumber('id');
     Route::post('/attempt/{id}/left', [App\Attempts::class, 'left'])->whereNumber('id');
     Route::post('/video/{root}/watched', [App\Learn::class, 'watched'])->whereNumber('root');
@@ -125,6 +127,7 @@ Route::post('/webhooks/video', [App\LearningItems::class, 'webhook'])->withoutMi
 Route::middleware(['auth', 'auth.session', 'throttle:120,1'])->group(function () {
     Route::get('/curriculum', [App\Curriculum::class, 'index']);
     Route::post('/curriculum', [App\Curriculum::class, 'save']);
+    Route::post('/curriculum/week', [App\Curriculum::class, 'week']);
     Route::get('/lessons', [App\Lessons::class, 'index']);
     Route::post('/lessons', [App\Lessons::class, 'save']);
     Route::get('/lessons/coverage', [App\Lessons::class, 'report']);

@@ -7,7 +7,7 @@
 <form class="card" method="get"><div class="grid"><label>Unit<select name="unit">@foreach($units as $u)<option value="{{ $u->id }}" @selected($u->id==$unit)>{{ $u->name }}</option>@endforeach</select></label>
 <label>Level<select name="level"><option value="">All</option>@foreach($levels as $l)<option value="{{ $l->id }}" @selected(request('level')==$l->id)>{{ $l->name }}</option>@endforeach</select></label>
 <label>Subject<select name="subject"><option value="">All</option>@foreach($subjects as $s)<option value="{{ $s->id }}" @selected(request('subject')==$s->id)>{{ $s->name }}</option>@endforeach</select></label>
-<label>Term<select name="term"><option value="">All</option>@foreach($terms as $t)<option value="{{ $t->id }}" @selected(request('term')==$t->id)>{{ $t->name }}</option>@endforeach</select></label></div><button>Filter</button> <a href="/lessons/coverage?unit={{ $unit }}">Coverage report</a></form>
+<label>Term<select name="term"><option value="">All</option>@foreach($terms as $t)<option value="{{ $t->id }}" @selected(request('term')==$t->id)>{{ $t->name }}, {{ $t->session_name }}</option>@endforeach</select></label></div><button>Filter</button> <a href="/lessons/coverage?unit={{ $unit }}">Coverage report</a></form>
 <table><thead><tr><th>Scheme</th><th>Level / subject / term</th><th>Owner</th><th>State</th><th>Actions</th></tr></thead><tbody>
 @forelse($schemes as $s)<tr><td><a href="?unit={{ $unit }}&open={{ $s->id }}">{{ $s->title }}</a>@if($s->parent_id)<br><small>Adapted from {{ $s->parent_id }}</small>@endif</td><td>{{ $s->level_name }} / {{ $s->subject_name }} / {{ $s->term_name }}</td><td>{{ $s->unit_id==$unit ? 'This unit' : 'Unit '.$s->unit_id }}</td><td>{{ $s->state }}</td>
 <td><form method="post" class="inline">@csrf<input type="hidden" name="scheme" value="{{ $s->id }}"><input type="hidden" name="unit" value="{{ $unit }}">
@@ -20,7 +20,7 @@
 <label>Title<input name="title" required maxlength="160" value="{{ $open->title ?? '' }}"></label>
 <label>Level<select name="level">@foreach($levels as $l)<option value="{{ $l->id }}" @selected(($open->level??0)==$l->id)>{{ $l->name }}</option>@endforeach</select></label>
 <label>Subject<select name="subject">@foreach($subjects as $s)<option value="{{ $s->id }}" @selected(($open->subject??0)==$s->id)>{{ $s->name }}</option>@endforeach</select></label>
-<label>Term<select name="term">@foreach($terms as $t)<option value="{{ $t->id }}" @selected(($open->term_id??0)==$t->id)>{{ $t->name }}</option>@endforeach</select></label></div>
+<label>Term<select name="term">@foreach($terms as $t)<option value="{{ $t->id }}" @selected(($open->term_id??0)==$t->id)>{{ $t->name }}, {{ $t->session_name }}</option>@endforeach</select></label></div>
 <label>Weeks, one per line: week | topic | subtopics | objectives | curriculum reference | periods<textarea name="weeks" rows="10" required>@foreach($weeks as $w){{ $w->week }} | {{ $w->topic }} | {{ $w->subtopics }} | {{ $w->objectives }} | {{ $w->reference }} | {{ $w->periods }}
 @endforeach</textarea></label><button>Save draft</button></form></details>@endif
 @endsection

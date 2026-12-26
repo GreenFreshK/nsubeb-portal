@@ -164,10 +164,15 @@ class ELearningTest extends OperationsTestCase
         // Before the assignment this teacher writes nothing central.
         $this->on($this->x['devUser'])->post('/questions', $q)->assertForbidden();
         $this->get('/content')->assertForbidden();
+        $this->get('/content/plan')->assertForbidden();
         $this->get('/content/developers')->assertForbidden();
         $this->as('hq')->get('/content/developers?q=LearnDeveloper')->assertOk()->assertSee('LearnDeveloper');
         $this->post('/content/developers', ['action' => 'assign', 'person' => $this->x['dev'], 'subject' => $this->x['english'], 'levels' => [$this->x['level']], 'starts' => today()->toDateString()])->assertSessionHasNoErrors();
         $this->on($this->x['devUser'])->get('/content')->assertOk();
+        // The planner shows the days of the scheme, each with buttons to add a video, a reading and practice.
+        $day = $this->topic();
+        $this->get('/content/plan?pair='.$this->x['level'].'-'.$this->x['english'].'&term=1')->assertOk()->assertSee('Plan by week and day')->assertSee('Nouns')->assertSee('/content/video/new?pair='.$this->x['level'].'-'.$this->x['english'].'&amp;term=1&amp;item='.$day, false);
+        $this->get('/content/plan?pair=1-1')->assertForbidden();
         $this->post('/questions', $q)->assertSessionHasNoErrors();
         $row = DB::table('questions')->where(['scope' => 'central', 'author' => $this->x['devUser']->id])->first();
         $this->assertSame('draft', $row->state);
@@ -632,13 +637,17 @@ class ELearningTest extends OperationsTestCase
         $id = $this->lesson($item);
         $before = DB::table('learning_items')->find($id);
         $url = "/teach/{$this->x['class']}/$item";
-        $this->as('teacher')->get('/teach')->assertOk()->assertSee('Nouns');
+        $this->as('teacher')->get('/teach')->assertOk()->assertSee('Nouns')->assertSee('My teaching plan')->assertSee('+ Note or PDF')->assertSee('kind=practice', false);
         $this->get($url)->assertOk()->assertSee('Lesson on Nouns');
         $this->post($url, ['action' => 'supplement', 'body' => 'Names of our market days'])->assertSessionHasErrors();
         $this->post($url, ['action' => 'supplement', 'body' => 'Names of our market days', 'reason' => 'Local examples help'])->assertSessionHasNoErrors();
         $this->assertEquals($before, DB::table('learning_items')->find($id));
         $this->on($this->x['ada'])->get("/learn/lesson/$id")->assertSee('Names of our market days')->assertDontSee('Local examples help');
-        $this->get("/learn/course/$before->subject/1?item=lesson-$id")->assertOk()->assertSee('From your teacher')->assertSee('Names of our market days')->assertDontSee('Local examples help');
+        // The lesson links to the teacher's note, which has a page and a tab of its own, in the order of the weeks.
+        $note = DB::table('item_supplements')->where(['root_id' => $id, 'class_id' => $this->x['class']])->value('id');
+        $this->get("/learn/course/$before->subject/1?item=lesson-$id")->assertOk()->assertSee('Your teacher wrote notes on this lesson')->assertSee("item=note-$note", false)->assertDontSee('Local examples help');
+        $this->get("/learn/course/$before->subject/1?item=note-$note")->assertOk()->assertSee('From your teacher')->assertSee('Names of our market days')->assertSee('My teacher')->assertDontSee('Local examples help');
+        $this->get("/learn/course/$before->subject/1?item=note-999999")->assertNotFound();
         $day = today()->subDays(3)->toDateString();
         $this->as('teacher')->post($url, ['action' => 'taught', 'day' => $day, 'period' => '2nd', 'delivery' => 'delivery_status-delivered', 'evidence' => $this->pdf()])->assertSessionHasNoErrors();
         $d = DB::table('diary_entries')->where(['class_id' => $this->x['class'], 'scheme_item_id' => $item])->first();
@@ -789,11 +798,108 @@ class ELearningTest extends OperationsTestCase
         $ada = DB::table('people')->find($this->x['people'][0]);
         $this->assertCount(3, $rows);
         $this->assertContains(trim("$ada->first_name $ada->surname"), array_column($rows, 'name'));
+        // Each learner: used it today, and the day they last used it.
+        $me = collect($rows)->firstWhere('name', trim("$ada->first_name $ada->surname"));
+        $this->assertSame([1, today()->format('j M Y')], [$me['today'], $me['last']]);
+        $this->assertSame('Not yet', collect($rows)->firstWhere('today', 0)['last'] ?? 'Not yet');
         foreach (['/usage', '/lessons'] as $k) {
             $this->get("/reports/learning$k?term=".$this->x['term'])->assertOk();
             $this->get("/reports/learning$k?export=csv&term=".$this->x['term'])->assertOk();
         }
         $this->as('teacher')->get("/reports/learning/usage?term={$this->x['term']}&class={$this->x['class']}")->assertOk()->assertSee($ada->first_name);
+    }
+
+    public function test_progress_by_subject_and_each_learner_and_pdfs_stay_in_the_portal()
+    {
+        $this->as('hq');
+        $file = \App\PrivateFiles::pdf($this->pdf(), 'lesson', $this->x['school']);
+        $a = $this->lesson($this->topic(), ['files' => json_encode([['id' => $file, 'name' => 'plan.pdf']])]);
+        $this->lesson($this->topic(1, 2, 'Plurals'));
+        $this->on($this->x['ada'])->get("/learn/lesson/$a")->assertOk();
+        $this->post("/learn/lesson/$a", ['action' => 'complete'])->assertSessionHasNoErrors();
+        // A learner reads a PDF only inside the portal: its address opens the reader, and only the reader gets the file.
+        $this->get("/learn/file/$file")->assertRedirect("/learn/read/$file");
+        $this->get("/learn/read/$file")->assertOk()->assertSee('data-reader', false)->assertSee("/learn/file/$file", false)->assertDontSee('data-file="pdf"', false);
+        $this->get("/learn/file/$file", ['X-Reader' => '1'])->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertHeader('Content-Disposition', 'inline');
+        $this->get("/learn/file/$file", ['X-Offline-Save' => '1'])->assertOk();
+        $this->get("/learn/course/{$this->x['english']}/1?item=lesson-$a")->assertOk()->assertSee("/learn/read/$file", false)->assertDontSee("href=\"/learn/file/$file", false);
+        $this->on($this->x['bola'])->get("/learn/read/$file")->assertOk();
+        // The reader follows the same rule as the file itself.
+        $this->as('other');
+        $this->assertSame($this->get("/learn/file/$file")->status(), $this->get("/learn/read/$file")->status());
+        // Progress: what there is to do for each learner and subject, and what they finished; a column for each subject.
+        $this->as('hq');
+        $of = fn ($f = []) => (new \App\Reports\LearningReport('progress'))->result(\Illuminate\Http\Request::create('/', 'GET', $f + ['term' => $this->x['term']]));
+        $r = $of();
+        $this->assertEquals([3, 6, 1, 1, 1], [$r->totals['learners'], $r->totals['could'], $r->totals['opened'], $r->totals['finished'], $r->totals['lessons']]);
+        $s = 's'.$this->x['english'];
+        $this->assertArrayHasKey($s, $r->columns);
+        $this->assertSame('16.7%', $r->rows[0][$s]);
+        // Inside a class: one row for each learner.
+        $rows = $of(['school' => $this->x['school'], 'class' => $this->x['class']])->rows;
+        $this->assertCount(3, $rows);
+        $ada = DB::table('people')->find($this->x['people'][0]);
+        $mine = collect($rows)->firstWhere('name', trim("$ada->first_name $ada->surname"));
+        $this->assertSame(['50.0%', '50.0%'], [$mine[$s], $mine['share']]);
+        $this->get('/reports/learning?term='.$this->x['term'])->assertOk()->assertSee('Learning progress by subject')->assertSee('heat-', false);
+        $this->get('/reports/learning?export=csv&term='.$this->x['term'])->assertOk();
+        $this->get('/reports/learning/practice?term='.$this->x['term'])->assertOk();
+        $this->as('teacher')->get("/reports/learning?term={$this->x['term']}&school={$this->x['school']}&class={$this->x['class']}")->assertOk()->assertSee($ada->first_name);
+    }
+
+    public function test_a_teacher_writes_practice_questions_inside_the_test_and_may_add_subeb_ones_only_to_assessed()
+    {
+        $central = $this->question([], ['scope' => 'central', 'unit_id' => Content::hq()]);
+        // Practice for the class, made from the teaching plan: the class and subject are known, the day is kept.
+        $this->as('teacher')->get('/cbt/tests/new?kind=practice&pair='.$this->x['pair'].'&unit='.$this->x['school'].'&week=1&day=2')->assertOk()->assertSee('Make a practice test')->assertSee('cbt-for', false);
+        $this->post('/cbt/tests', ['scope' => 'school', 'kind' => 'practice', 'unit' => $this->x['school'], 'pair' => $this->x['pair'], 'term_id' => $this->x['term'], 'title' => 'My practice', 'attempts' => 0, 'pass_mark' => 50, 'week' => 1, 'day' => 2, 'classes' => [$this->x['class']]])->assertSessionHasNoErrors();
+        $id = (int) DB::table('cbt_tests')->max('id');
+        $this->assertSame(['practice', 1, 2], [DB::table('cbt_tests')->find($id)->kind, (int) DB::table('cbt_tests')->find($id)->week, (int) DB::table('cbt_tests')->find($id)->day]);
+        // SUBEB's questions are not offered for practice: they are already in the learners' practice.
+        $this->get("/cbt/tests/$id/questions")->assertOk()->assertSee('Write a question')->assertDontSee(\App\RichText::plain(DB::table('questions')->find($central)->body, 160));
+        // A question written in the window joins the test at once.
+        $this->post('/questions', ['scope' => 'school', 'unit' => $this->x['school'], 'pair' => $this->x['pair'], 'term' => 1, 'week' => 1, 'for_test' => $id, 'type' => 'single', 'body' => 'Which is a naming word?', 'option' => ['jump', 'Lafia', 'quickly', ''], 'correct' => [1], 'marks' => 1, 'difficulty' => 'easy', 'then' => 'another'])
+            ->assertRedirect("/cbt/tests/$id/questions")->assertSessionHas('write_again', true);
+        $q = (int) DB::table('questions')->where('scope', 'school')->max('id');
+        $this->assertSame([$q], json_decode(DB::table('cbt_tests')->find($id)->questions, true));
+        $this->post("/cbt/tests/$id/questions", ['questions' => [$central], 'pick' => 'fixed'])->assertSessionHasErrors();
+        // An assessed test may take SUBEB's questions as well as the teacher's own.
+        $this->post('/cbt/tests', $this->settings())->assertSessionHasNoErrors();
+        $test = (int) DB::table('cbt_tests')->max('id');
+        $this->get("/cbt/tests/$test/questions")->assertOk()->assertSee(\App\RichText::plain(DB::table('questions')->find($central)->body, 160))->assertSee('SUBEB');
+        $this->post("/cbt/tests/$test/questions", ['questions' => [$central, $q], 'pick' => 'fixed'])->assertSessionHasNoErrors();
+        // The head teacher and the EMIS officer assign subject teachers.
+        $roles = DB::table('roles')->whereIn('code', ['head-teacher', 'emis-officer'])->pluck('id');
+        $this->assertSame($roles->count(), DB::table('permission_role as pr')->join('permissions as p', 'p.id', 'pr.permission_id')->where('p.code', 'academic.manage')->whereIn('pr.role_id', $roles)->count());
+        $this->assertGreaterThan(0, $roles->count());
+    }
+
+    public function test_a_teacher_sees_the_scheme_of_the_current_term_and_ticks_the_weeks_completed()
+    {
+        $monday = $this->topic(1, 1, 'Nouns');
+        $tuesday = $this->topic(1, 2, 'Plurals');
+        $this->topic(2, 1, 'Verbs');
+        $this->lesson($monday);
+        $this->lesson($tuesday);
+        $for = $this->x['class'].'-'.$this->x['english'];
+        $this->as('teacher')->get('/curriculum')->assertOk()->assertSee('Scheme of work')->assertSee('Nouns')->assertSee('Verbs')->assertSee('Add the notes first')->assertSee('+ Add note')->assertDontSee('Adapt locally');
+        // A week is completed only when the learners have a note for every day of it with a SUBEB lesson.
+        $this->post('/curriculum/week', ['for' => $for, 'term' => 1, 'week' => 2, 'done' => 1])->assertSessionHasErrors();
+        $this->post("/teach/{$this->x['class']}/$monday", ['action' => 'supplement', 'body' => 'Monday: naming words', 'reason' => 'Summary for my class'])->assertSessionHasNoErrors();
+        $this->post('/curriculum/week', ['for' => $for, 'term' => 1, 'week' => 1, 'done' => 1])->assertSessionHasErrors();
+        $this->assertStringContainsString('Tuesday', session('errors')->first());
+        $this->post("/teach/{$this->x['class']}/$tuesday", ['action' => 'supplement', 'body' => 'Tuesday: plurals', 'reason' => 'Summary for my class'])->assertSessionHasNoErrors();
+        $this->get('/curriculum')->assertSee('2 of 2 days with a note')->assertSee('Mark as completed');
+        $this->post('/curriculum/week', ['for' => $for, 'term' => 1, 'week' => 1, 'done' => 1])->assertSessionHasNoErrors();
+        $this->assertSame(1, DB::table('scheme_progress')->where(['class_id' => $this->x['class'], 'subject' => $this->x['english'], 'term' => 1, 'week' => 1])->count());
+        $this->get('/curriculum')->assertSee('1 of 2 weeks completed')->assertDontSee('/teach/'.$this->x['class'].'/'.$monday.'" class="btn', false);
+        // Only the current term: a teacher does not tick weeks of another term, nor of a class they do not teach.
+        $this->post('/curriculum/week', ['for' => $for, 'term' => 2, 'week' => 1, 'done' => 1])->assertForbidden();
+        $this->post('/curriculum/week', ['for' => '999-'.$this->x['english'], 'term' => 1, 'week' => 1, 'done' => 1])->assertForbidden();
+        $this->post('/curriculum/week', ['for' => $for, 'term' => 1, 'week' => 1, 'done' => 0])->assertSessionHasNoErrors();
+        $this->assertSame(0, DB::table('scheme_progress')->where(['class_id' => $this->x['class']])->count());
+        // The test form of a teacher offers only the current term.
+        $this->get('/cbt/tests/new?kind=practice&pair='.$this->x['pair'].'&unit='.$this->x['school'])->assertOk()->assertSee('name="term_id" value="'.$this->x['term'].'"', false)->assertDontSee('<select name="term_id"', false);
     }
 
     // ---- Pictures and reports ---------------------------------------------------------------------------------
@@ -844,7 +950,7 @@ class ELearningTest extends OperationsTestCase
         $topics = $of('topics')->rows;
         $this->assertStringStartsWith('Verbs', $topics[0]['name']);
         $this->assertSame(['0.0%', '100.0%'], array_column($topics, 'share'));
-        foreach (['', '/tests', '/topics', '/coverage', '/video'] as $k) {
+        foreach (['', '/practice', '/tests', '/topics', '/coverage', '/video'] as $k) {
             $this->get("/reports/learning$k?term=".$this->x['term'])->assertOk();
         }
         $this->get('/content/statistics')->assertOk();

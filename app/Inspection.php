@@ -199,7 +199,7 @@ class Inspection
         $ext = strtolower($file->getClientOriginalExtension());
         $this->e->check(($ext === 'jpeg' ? 'image/jpeg' : (self::FILES[$ext] ?? null)) === $file->getMimeType(), 'The file content does not match its type.');
         $id = (string) Str::uuid();
-        abort_unless(Storage::disk('local')->putFileAs('inspections', $file, $id), 500);
+        abort_unless(Images::put("inspections/$id", (string) file_get_contents($file->getRealPath())), 500);
         DB::table('inspection_evidence')->insert(['id' => $id, 'inspection_id' => $i->id, 'name' => Str::limit(preg_replace('/[^\w .-]/', '', $file->getClientOriginalName()), 150, ''), 'mime' => $file->getMimeType(), 'size' => $file->getSize(), 'officer' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
         Registry::audit('inspection.evidence', ['inspection' => $i->id, 'file' => $id]);
 
@@ -213,7 +213,7 @@ class Inspection
         DB::transaction(fn () => $this->inspection($f->inspection_id));
         Registry::audit('inspection.evidence_read', ['file' => $id]);
 
-        return response(Storage::disk('local')->get("inspections/$id"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"']);
+        return response((string) Images::get("inspections/$id"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"']);
     }
 
     private function actFinding(Request $r)

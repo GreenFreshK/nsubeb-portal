@@ -105,7 +105,10 @@ class Learn
         $tests = Cbt::visible($mine)->where(['t.kind' => 'assessed', 't.state' => 'published'])->where('t.closes_at', '>', now())->join('catalog as s', 's.id', 't.subject')->orderBy('t.closes_at')->limit(5)->get(['t.*', 's.name as subject_name'])
             ->reject(fn ($t) => DB::table('cbt_attempts')->where(['test_id' => $t->id, 'person_id' => $mine->person->id])->whereNotNull('submitted_at')->count() >= max(1, $t->attempts));
 
-        return view('learn.home', ['books' => Ops::can('library.read') ? ELibrary::shelf((int) $mine->class->level)->where(fn ($q) => $q->where('i.level', $mine->class->level)->orWhereNull('i.level'))->limit(4)->get() : collect(), 'mine' => $mine, 'cards' => $cards, 'tests' => $tests, 'at' => $at, 'term' => $term, 'streak' => Progress::streak((int) $mine->person->id), 'open' => DB::table('cbt_attempts as a')->join('cbt_tests as t', 't.id', 'a.test_id')->where('a.person_id', $mine->person->id)->whereNull('a.submitted_at')->get(['a.id', 't.title'])]);
+        $all = self::items($mine)->get(['x.id', 'x.root_id', 'x.kind', 'x.title', 'x.subject', 'x.term', 'x.week', 'x.day', 'x.files']);
+        $courses = self::courses($mine, $all, DB::table('learning_progress')->where('person_id', $mine->person->id)->get()->keyBy('root_id'));
+
+        return view('learn.home', ['courses' => $courses, 'books' => Ops::can('library.read') ? ELibrary::shelf((int) $mine->class->level)->where(fn ($q) => $q->where('i.level', $mine->class->level)->orWhereNull('i.level'))->limit(4)->get() : collect(), 'mine' => $mine, 'cards' => $cards, 'tests' => $tests, 'at' => $at, 'term' => $term, 'streak' => Progress::streak((int) $mine->person->id), 'open' => DB::table('cbt_attempts as a')->join('cbt_tests as t', 't.id', 'a.test_id')->where('a.person_id', $mine->person->id)->whereNull('a.submitted_at')->get(['a.id', 't.title'])]);
     }
 
     // ---- Practice and tests -----------------------------------------------------------------------------------
@@ -156,7 +159,7 @@ class Learn
         $mine = self::mine();
         $d = $r->validate(['subject' => 'nullable|integer', 'term' => 'nullable|integer|between:1,3', 'saved' => 'nullable|boolean']);
         $subjects = self::subjects($mine);
-        $all = self::items($mine)->get(['x.id', 'x.root_id', 'x.kind', 'x.title', 'x.subject', 'x.term', 'x.week', 'x.day', 'x.item_id', 'x.topic', 'x.minutes', 'x.seconds']);
+        $all = self::items($mine)->get(['x.id', 'x.root_id', 'x.kind', 'x.title', 'x.subject', 'x.term', 'x.week', 'x.day', 'x.item_id', 'x.topic', 'x.minutes', 'x.seconds', 'x.files']);
         $state = DB::table('learning_progress')->where('person_id', $mine->person->id)->get()->keyBy('root_id');
         if (! $r->boolean('saved') && ! $r->has('subject')) {
             return view('learn.courses', ['courses' => self::courses($mine, $all, $state)]);
@@ -176,17 +179,27 @@ class Learn
 
     // ---- Courses: one subject and term, week by week (owner request, 22 December 2026) ---------------------------
 
-    /** The courses of the learner: one card for each subject and term that has lessons or videos. */
+    /**
+     * One card for each subject of the learner's class (owner request, 26 December 2026): the term the school is in, or
+     * the latest term before it that has work, with what the subject holds and where to go on. A subject without work yet
+     * still has its card, so the learner sees all their subjects.
+     */
     private static function courses(object $mine, $all, $state): array
     {
+        $now = (int) (self::term($mine)->position ?? 1);
+        $tests = self::practices($mine)->get(['t.id', 't.subject', 't.term'])->groupBy(fn ($t) => "$t->subject-$t->term");
+        $notes = DB::table('item_supplements')->where('class_id', $mine->class->id)->whereNull('removed_at')->pluck('root_id')->countBy();
         $out = [];
         foreach (self::subjects($mine) as $s) {
-            foreach ($all->where('subject', $s->id)->groupBy('term')->sortKeys() as $term => $list) {
-                $next = $list->sortBy([['week', 'asc'], ['day', 'asc']])->first(fn ($x) => ! ($state[$x->root_id]->completed_at ?? null));
-                $out[] = (object) ['subject' => $s, 'term' => (int) $term, 'videos' => $list->where('kind', 'video')->count(), 'lessons' => $list->where('kind', 'lesson')->count(),
-                    'weeks' => $list->pluck('week')->unique()->count(), 'done' => $list->filter(fn ($x) => $state[$x->root_id]->completed_at ?? null)->count(), 'total' => $list->count(),
-                    'started' => $list->contains(fn ($x) => isset($state[$x->root_id])), 'next' => $next];
-            }
+            $terms = $all->where('subject', $s->id)->pluck('term')->unique()->sort()->values();
+            $term = $terms->contains($now) ? $now : ($terms->filter(fn ($x) => $x < $now)->last() ?? $terms->first());
+            $list = $term ? $all->where('subject', $s->id)->where('term', $term)->sortBy([['week', 'asc'], ['day', 'asc']]) : collect();
+            $videos = $list->where('kind', 'video');
+            $next = $videos->first(fn ($x) => ! ($state[$x->root_id]->completed_at ?? null)) ?? $list->first(fn ($x) => ! ($state[$x->root_id]->completed_at ?? null));
+            $out[] = (object) ['subject' => $s, 'term' => (int) $term, 'terms' => $terms->all(), 'videos' => $videos->count(), 'lessons' => $list->where('kind', 'lesson')->count(),
+                'pdfs' => $list->sum(fn ($x) => count(json_decode($x->files ?? '[]', true) ?: [])), 'notes' => $list->sum(fn ($x) => $notes[$x->root_id] ?? 0), 'practice' => count($tests["$s->id-$term"] ?? []),
+                'weeks' => $list->pluck('week')->unique()->count(), 'done' => $list->filter(fn ($x) => $state[$x->root_id]->completed_at ?? null)->count(), 'total' => $list->count(),
+                'started' => $list->contains(fn ($x) => isset($state[$x->root_id])), 'next' => $next];
         }
 
         return $out;
@@ -206,26 +219,44 @@ class Learn
         abort_if($all->isEmpty(), 404);
         $state = DB::table('learning_progress')->where('person_id', $mine->person->id)->whereIn('root_id', $all->pluck('root_id'))->get()->keyBy('root_id');
         $key = fn ($x) => "$x->kind-$x->root_id";
-        $at = $all->search(fn ($x) => $key($x) === $r->query('item'));
-        $at = $at !== false ? $at : ($all->search(fn ($x) => ! ($state[$x->root_id]->completed_at ?? null)) ?: 0);
-        $x = self::item($mine, $all[$at]->kind, (int) $all[$at]->root_id);
+        // Videos play one after another; lessons to read and their PDFs are a list of their own (owner request, C56).
+        $videos = $all->where('kind', 'video')->values();
+        $readings = $all->where('kind', 'lesson')->values();
+        $open = fn ($list) => $list->first(fn ($x) => ! ($state[$x->root_id]->completed_at ?? null));
+        // What the class teacher wrote for the lessons, in the order of the lessons (week, then day): a list of its own too.
+        $notes = DB::table('item_supplements as s')->join('users as u', 'u.id', 's.author')->leftJoin('private_files as f', 'f.id', 's.file_id')->where('s.class_id', $mine->class->id)->whereNull('s.removed_at')
+            ->whereIn('s.root_id', $readings->pluck('root_id'))->orderBy('s.id')->get(['s.id', 's.root_id', 's.body', 's.file_id', 's.created_at', 'u.name as by', 'f.name as file_name'])
+            ->map(function ($n) use ($readings) {
+                $l = $readings->firstWhere('root_id', $n->root_id);
+
+                return (object) ((array) $n + ['kind' => 'note', 'root' => $l, 'week' => (int) $l->week, 'day' => (int) $l->day, 'title' => $l->title]);
+            })->sortBy([['week', 'asc'], ['day', 'asc'], ['id', 'asc']])->values();
+        $note = str_starts_with((string) $r->query('item'), 'note-') ? $notes->firstWhere('id', (int) substr((string) $r->query('item'), 5)) : null;
+        abort_if(str_starts_with((string) $r->query('item'), 'note-') && ! $note, 404);
+        $pick = $note ? $note->root : ($all->first(fn ($x) => $key($x) === $r->query('item')) ?? $open($videos) ?? $open($readings) ?? $videos->first() ?? $readings->first());
+        $list = $note ? $notes : ($pick->kind === 'video' ? $videos : $readings);
+        $at = $note ? $notes->search(fn ($n) => $n->id === $note->id) : $list->search(fn ($x) => $key($x) === $key($pick));
+        $x = self::item($mine, $pick->kind, (int) $pick->root_id);
         $p = Impersonation::active() || Offline::saving() ? ($state[$x->root_id] ?? (object) ['completed_at' => null, 'bookmarked' => 0, 'percent' => 0]) : self::touch($mine, $x);
         $state[$x->root_id] = $p;
 
         // What each lesson brings: its own PDFs and the lesson plans of the class teacher.
         $plans = DB::table('item_supplements as s')->join('users as u', 'u.id', 's.author')->leftJoin('private_files as f', 'f.id', 's.file_id')->where('s.class_id', $mine->class->id)->whereNull('s.removed_at')
             ->whereIn('s.root_id', $all->where('kind', 'lesson')->pluck('root_id'))->orderBy('s.id')->get(['s.*', 'u.name as by', 'f.name as file_name'])->groupBy('root_id');
-        $tests = self::practices($mine)->where('t.subject', $subject)->where('t.term', $term)->orderBy('t.week')->orderBy('t.id')->get(['t.id', 't.title', 't.week', 't.minutes', 't.pick', 't.draw']);
-        $weeks = $all->groupBy('week')->map(fn ($list, $week) => (object) ['week' => (int) $week, 'items' => $list, 'done' => $list->filter(fn ($i) => $state[$i->root_id]->completed_at ?? null)->count(),
-            'minutes' => (int) ceil($list->sum(fn ($i) => $i->kind === 'video' ? (int) $i->seconds / 60 : (int) $i->minutes)), 'tests' => $tests->where('week', $week)]);
+        $tests = self::practices($mine)->where('t.subject', $subject)->where('t.term', $term)->orderBy('t.week')->orderBy('t.day')->orderBy('t.id')->get(['t.id', 't.title', 't.week', 't.day', 't.minutes', 't.pick', 't.draw']);
+        $week = fn ($list) => $list->sortBy('week')->groupBy('week')->map(fn ($g, $w) => (object) ['week' => (int) $w, 'items' => $g, 'done' => $g->filter(fn ($i) => $state[$i->root_id]->completed_at ?? null)->count(),
+            'minutes' => (int) ceil($g->sum(fn ($i) => $i->kind === 'video' ? (int) $i->seconds / 60 : (int) $i->minutes))]);
+        $weeks = $week($videos);
+        $reads = $week($readings);
         $topics = DB::table('scheme_items')->whereIn('id', $all->pluck('item_id')->filter())->get()->keyBy('id');
-        $link = fn ($i) => "/learn/course/$subject/$term?item=".$key($i);
+        $link = fn ($i) => "/learn/course/$subject/$term?item=".($i->kind === 'note' ? "note-$i->id" : $key($i));
 
-        return view('learn.course', compact('x', 'p', 'all', 'at', 'weeks', 'state', 'plans', 'topics', 'link') + [
-            'subject' => DB::table('catalog')->find($subject), 'term' => $term, 'termTests' => $tests->whereNull('week'),
-            'prev' => $all[$at - 1] ?? null, 'next' => $all[$at + 1] ?? null, 'auto' => $r->boolean('auto'),
-            'keep' => $x->kind === 'video' && $x->video_state === 'ready' ? Offline::videoDays() : 0,
-            'player' => $x->kind === 'video' && Bunny::ready() && $x->video_state === 'ready' ? Bunny::player($x->video_id, null, $r->boolean('auto')) : null,
+        return view('learn.course', compact('x', 'p', 'all', 'videos', 'readings', 'notes', 'note', 'at', 'weeks', 'reads', 'tests', 'state', 'plans', 'topics', 'link') + [
+            'subject' => DB::table('catalog')->find($subject), 'term' => $term, 'terms' => self::items($mine)->where('x.subject', $subject)->distinct()->orderBy('x.term')->pluck('x.term')->map(fn ($x) => (int) $x)->all(), 'termTests' => $tests->whereNull('week'), 'record' => self::record($mine, $tests),
+            'prev' => $list[$at - 1] ?? null, 'next' => $list[$at + 1] ?? null, 'auto' => $r->boolean('auto'),
+            'week' => $readings->where('week', $x->week)->values(), 'weekVideos' => $videos->where('week', $x->week)->values(),
+            'keep' => $x->kind === 'video' && $x->video_state === 'ready' && Bunny::ready() ? Offline::videoDays() : 0,
+            'player' => $x->kind === 'video' && $x->video_state === 'ready' ? Bunny::embed($x->video_id, $r->boolean('auto')) : null,
             'need' => Ops::policy((int) $mine->class->unit_id, 'video_watched'), 'done' => $all->filter(fn ($i) => $state[$i->root_id]->completed_at ?? null)->count()]);
     }
 
@@ -290,7 +321,7 @@ class Learn
         $next = self::items($mine)->where(['x.kind' => $kind, 'x.subject' => $x->subject, 'x.term' => $x->term])->whereRaw('(x.week * 10 + coalesce(x.day,0)) > ?', [$x->week * 10 + (int) $x->day])->orderBy('x.week')->orderBy('x.day')->first(['x.root_id', 'x.title']);
         $supplements = $kind === 'lesson' ? LearningItems::supplements($root, (int) $mine->class->id) : collect();
 
-        return view("learn.$kind", compact('x', 'p', 'item', 'practice', 'other', 'next', 'supplements') + ['subject' => DB::table('catalog')->where('id', $x->subject)->value('name'), 'player' => $kind === 'video' && Bunny::ready() && $x->video_state === 'ready' ? Bunny::player($x->video_id) : null, 'need' => Ops::policy((int) $mine->class->unit_id, 'video_watched')]);
+        return view("learn.$kind", compact('x', 'p', 'item', 'practice', 'other', 'next', 'supplements') + ['subject' => DB::table('catalog')->where('id', $x->subject)->value('name'), 'player' => $kind === 'video' && $x->video_state === 'ready' ? Bunny::embed($x->video_id) : null, 'need' => Ops::policy((int) $mine->class->unit_id, 'video_watched')]);
     }
 
     public function mark(Request $r, string $kind, int $root)
@@ -371,7 +402,19 @@ class Learn
             ->limit(240)->get(['x.root_id', 'x.kind', 'x.subject', 'x.term']);
         $courses = $steps->groupBy(fn ($x) => "$x->subject/$x->term")->flatMap(fn ($g, $c) => ["/learn/course/$c", ...$g->map(fn ($x) => "/learn/course/$c?item=$x->kind-$x->root_id")]);
 
-        return ['/learn', '/learn/offline', '/learn/practice', '/learn/lessons', ...$lists, ...$courses, '/learn/progress', '/cbt', ...$lessons->map(fn ($x) => "/learn/lesson/$x->root_id")];
+        // The notes the class teacher wrote, each on a page of its own in the course.
+        $notes = DB::table('item_supplements as s')->join('learning_items as x', fn ($j) => $j->on('x.root_id', 's.root_id')->where('x.state', 'published'))->where('s.class_id', $mine->class->id)->whereNull('s.removed_at')
+            ->whereIn('x.subject', $mine->subjects ?: [0])->limit(120)->get(['s.id', 'x.subject', 'x.term'])->map(fn ($n) => "/learn/course/$n->subject/$n->term?item=note-$n->id");
+
+        return ['/learn', '/learn/offline', '/learn/practice', '/learn/lessons', ...$lists, ...$courses, ...$notes, '/learn/progress', '/cbt', ...$lessons->map(fn ($x) => "/learn/lesson/$x->root_id")];
+    }
+
+    /** Every ready video of the learner's courses, for the one download of everything (owner request, 26 December 2026). */
+    public static function offlineVideos(object $mine): array
+    {
+        return self::items($mine)->where(['x.kind' => 'video', 'x.video_state' => 'ready'])->whereNotNull('x.video_id')->orderBy('x.term')->orderBy('x.subject')->orderBy('x.week')->orderBy('x.day')->limit(200)
+            ->get(['x.root_id', 'x.title', 'x.subject', 'x.term', 'x.seconds'])
+            ->map(fn ($v) => ['url' => "/learn/video/$v->root_id/offline", 'title' => $v->title, 'seconds' => (int) $v->seconds, 'page' => "/learn/course/$v->subject/$v->term?item=video-$v->root_id"])->all();
     }
 
     /** Practice tests as a device keeps them. Like every page of a test, they hold no answer and no explanation. */
@@ -418,7 +461,21 @@ class Learn
             'question' => Questions::mayPicture($id), default => LearningItems::mayFile($f)
         };
         abort_unless($may, 404);
+        // A learner reads a PDF only inside the portal (owner decision, 26 December 2026): the file goes to the reader
+        // of the portal, or to the app on the device, never to a plain download. Opened by its address, it opens the reader.
+        if ($f->mime === 'application/pdf' && (Ops::me()->kind ?? null) === 'learner' && ! request()->headers->has('X-Reader') && ! Offline::saving()) {
+            return redirect("/learn/read/$id");
+        }
 
-        return PrivateFiles::send(PrivateFiles::find($id, $f->purpose))->header('Cache-Control', 'private, max-age=3600');
+        return PrivateFiles::send(PrivateFiles::find($id, $f->purpose))->header('Cache-Control', 'private, max-age=3600')->header('Content-Disposition', 'inline');
+    }
+
+    /** The reader of a PDF lesson file inside the portal: pages are drawn on the screen, and there is no download. */
+    public function reader(Request $r, string $id)
+    {
+        $f = DB::table('private_files')->whereIn('purpose', ['lesson', 'supplement'])->where('mime', 'application/pdf')->find($id);
+        abort_unless($f && LearningItems::mayFile($f), 404);
+
+        return view('learn.reader', ['f' => $f, 'back' => url()->previous() !== url()->current() && str_starts_with(url()->previous(), url('/learn')) ? url()->previous() : '/learn/lessons']);
     }
 }

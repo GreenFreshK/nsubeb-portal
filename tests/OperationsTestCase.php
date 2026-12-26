@@ -18,6 +18,9 @@ abstract class OperationsTestCase extends \Illuminate\Foundation\Testing\TestCas
         }
         DB::beginTransaction();
         $this->beforeApplicationDestroyed(fn () => DB::rollBack());
+        // The demo offices and schools the tests use were closed when the real schools came in (21 December 2026).
+        // Inside this test only, they are open again; the rollback closes them.
+        DB::table('units')->where('code', 'like', 'DEV-%')->update(['active' => 1]);
     }
 
     /** Any server error fails the test, so assertions about validation or redirects cannot mask a crash. */

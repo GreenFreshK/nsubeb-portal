@@ -17,8 +17,9 @@ use Illuminate\Support\Facades\DB;
 class LearningReport extends AreaReport
 {
     const KINDS = [
+        'progress' => ['Learning progress', 'Learning progress by subject', 'Every published lesson and ready video of the term, for every learner who takes the subject. Progress is the share of them the learners finished: a video watched to the end, a lesson read and marked as finished. Each subject has its own column; open a row to go one level down, and choose a class to see each learner.'],
         'practice' => ['Practice', 'Practice on the computer', 'Learner subjects: one learner taking one subject. A learner takes part by finishing one practice test or more in the subject.'],
-        'usage' => ['Platform use', 'How learners use the portal', 'Every learner of the classes in view, in the days of the term (the current term runs to today). A learner used the portal on a day when they opened, watched or finished a lesson or video, or finished a practice test. Choose a class to see each learner.'],
+        'usage' => ['Platform use', 'How learners use the portal', 'Every learner of the classes in view, in the days of the term (the current term, or the last term of the session, runs to today). A learner used the portal on a day when they opened, watched or finished a lesson or video, or finished a practice test. Choose a class to see each learner, the day they last used it and the practice tests they did.'],
         'lessons' => ['Lessons and videos', 'Lessons and videos opened and ignored', 'Every published lesson and ready video of the term, for every learner who takes the subject. The most opened come first; those nobody opened are at the end.'],
         'tests' => ['Assessed tests', 'Assessed tests on the computer', 'Every assessed test that has opened, counted once for each class that takes it.'],
         'topics' => ['Weakest topics', 'Topics and right answers', 'Answers in practice and assessed tests that were handed in. The weakest topics come first.'],
@@ -29,6 +30,9 @@ class LearningReport extends AreaReport
 
     public function __construct(private string $kind)
     {
+        if ($kind === 'progress') {
+            $this->by = ['lgea', 'school', 'class', 'learner', 'subject', 'level'];
+        }
         if ($kind === 'usage') {
             $this->by = ['lgea', 'school', 'class', 'level', 'learner'];
         }
@@ -46,7 +50,7 @@ class LearningReport extends AreaReport
     {
         $out = [];
         foreach (self::KINDS as $k => $v) {
-            $out[$k === 'practice' ? '/reports/learning' : "/reports/learning/$k"] = $v[0];
+            $out[$k === 'progress' ? '/reports/learning' : "/reports/learning/$k"] = $v[0];
         }
 
         return $out;
@@ -75,8 +79,9 @@ class LearningReport extends AreaReport
     protected function figures(): array
     {
         return [
+            'progress' => ['learners' => 'Learner subjects', 'could' => 'Lessons and videos to do', 'opened' => 'Opened', 'finished' => 'Finished', 'videos' => 'Videos watched', 'lessons' => 'Lessons read', 'practice' => 'Practice tests done'],
             'practice' => ['learners' => 'Learner subjects', 'active' => 'Taking part', 'attempts' => 'Practice tests done'],
-            'usage' => ['learners' => 'Learners', 'week' => 'Used it in the last 7 days', 'term' => 'Used it this term', 'days' => 'Days of use', 'opened' => 'Lessons and videos opened', 'finished' => 'Finished', 'practice' => 'Practice tests done'],
+            'usage' => ['learners' => 'Learners', 'today' => 'Used it today', 'week' => 'Used it in the last 7 days', 'term' => 'Used it this term', 'days' => 'Days of use', 'opened' => 'Lessons and videos opened', 'finished' => 'Finished', 'practice' => 'Practice tests done'],
             'lessons' => ['could' => 'Learners who could open it', 'opened' => 'Opened', 'finished' => 'Finished'],
             'tests' => ['tests' => 'Class tests', 'expected' => 'Learners expected', 'taken' => 'Taken', 'passed' => 'Passed'],
             'topics' => ['answers' => 'Answers', 'right' => 'Right'],
@@ -88,7 +93,7 @@ class LearningReport extends AreaReport
 
     protected function hidden(): array
     {
-        return ['practice' => ['_points'], 'tests' => ['_points'], 'notes' => ['_stars']][$this->kind] ?? [];
+        return ['progress' => ['_points'], 'usage' => ['_last'], 'practice' => ['_points'], 'tests' => ['_points'], 'notes' => ['_stars']][$this->kind] ?? [];
     }
 
     protected function derived(): array
@@ -97,8 +102,9 @@ class LearningReport extends AreaReport
         $mean = fn ($n) => fn ($r) => $r[$n] ? number_format($r['_points'] / 10 / $r[$n], 1).'%' : '-';
 
         return [
+            'progress' => ['share' => ['Progress', fn ($r) => self::share($r['finished'], $r['could'])], 'opened_share' => ['Opened share', fn ($r) => self::share($r['opened'], $r['could'])], 'average' => ['Practice average', $mean('practice')]],
             'practice' => ['share' => ['Share taking part', fn ($r) => self::share($r['active'], $r['learners'])], 'average' => ['Average score', $mean('attempts')]],
-            'usage' => ['share' => ['Active this week', fn ($r) => self::share($r['week'], $r['learners'])], 'average' => ['Days of use per learner', fn ($r) => $r['learners'] ? number_format($r['days'] / $r['learners'], 1) : '-']],
+            'usage' => ['last' => ['Last used', fn ($r) => $r['learners'] === 1 ? ($r['_last'] ? Carbon::createFromTimestamp($r['_last'] * 86400)->format('j M Y') : 'Not yet') : '-'], 'share' => ['Active this week', fn ($r) => self::share($r['week'], $r['learners'])], 'average' => ['Days of use per learner', fn ($r) => $r['learners'] ? number_format($r['days'] / $r['learners'], 1) : '-']],
             'lessons' => ['share' => ['Opened share', fn ($r) => self::share($r['opened'], $r['could'])], 'done' => ['Finished share', fn ($r) => self::share($r['finished'], $r['could'])]],
             'tests' => ['share' => ['Completion', fn ($r) => self::share($r['taken'], $r['expected'])], 'average' => ['Average score', $mean('taken')]],
             'topics' => ['share' => ['Right answers', fn ($r) => self::share($r['right'], $r['answers'])]],
@@ -123,6 +129,12 @@ class LearningReport extends AreaReport
         return ['share' => (float) $row['share']];
     }
 
+    /** The progress of each subject of a row: finished out of what there is to do. */
+    protected function perSubject(): ?\Closure
+    {
+        return $this->kind === 'progress' ? fn (array $x) => $x['could'] ? $x['finished'] * 100 / $x['could'] : null : null;
+    }
+
     protected function arrange(array $rows): array
     {
         if ($this->kind === 'lessons' && ($this->f['by'] ?? null) === 'item') {
@@ -143,6 +155,18 @@ class LearningReport extends AreaReport
     public function filters(\Illuminate\Http\Request $r): array
     {
         $f = parent::filters($r);
+        // Progress opens on a term that has lessons: the chosen one, or the latest before it in the same session.
+        if ($this->kind === 'progress' && ! $r->filled('term')) {
+            $term = DB::table('catalog')->find($f['term']);
+            $has = DB::table('learning_items')->where('state', 'published')->where('term', '<=', $term->position ?? 3)->max('term');
+            if ($has && (int) $has !== (int) ($term->position ?? 0)) {
+                $f['term'] = $this->f['term'] = (int) (DB::table('catalog')->where(['type' => 'term', 'parent_id' => $term->parent_id, 'position' => $has, 'active' => 1])->value('id') ?: $f['term']);
+            }
+        }
+        // Inside one class, progress is shown for each learner, with a column for each subject.
+        if ($this->kind === 'progress' && isset($f['class']) && ! $r->filled('by')) {
+            $f['by'] = $this->f['by'] = 'learner';
+        }
         // How each learner uses the portal is shown inside one class; a subject means nothing here.
         if ($this->kind === 'usage' && $f['by'] === 'subject') {
             $f['by'] = $this->f['by'] = 'learner';
@@ -172,7 +196,9 @@ class LearningReport extends AreaReport
         // The days of the term; the current term runs to today, also after its last school day. Whatever a learner opened
         // in those days counts, from any term of the scheme, since learners also go back to earlier work.
         $from = substr((string) ($term->starts ?? today()->toDateString()), 0, 10);
-        $current = (int) (\App\AcademicCalendar::current('term')->id ?? 0) === (int) $term->id;
+        // The current term, and the last term of a session no later term has followed yet, run to today.
+        $current = (int) (\App\AcademicCalendar::current('term')->id ?? 0) === (int) $term->id
+            || ! DB::table('catalog')->where(['type' => 'term', 'parent_id' => $term->parent_id, 'active' => 1])->where('position', '>', $term->position)->where('starts', '<=', today()->toDateString())->exists();
         $to = $current ? today()->toDateString() : min(today()->toDateString(), substr((string) ($term->ends ?? today()->toDateString()), 0, 10));
         [$start, $end] = ["$from 00:00:00", "$to 23:59:59"];
         $week = Carbon::parse($to)->subDays(6)->toDateString();
@@ -198,10 +224,65 @@ class LearningReport extends AreaReport
                 $d = array_keys($days[$id] ?? []);
                 $s = $seen[$id] ?? null;
                 $recent = (bool) array_filter($d, fn ($x) => $x >= $week);
-                $out[$c]["0|$id"] = ['learners' => 1, 'week' => $recent ? 1 : 0, 'term' => ($d || $s || isset($practice[$id])) ? 1 : 0, 'days' => count($d),
+                $last = $d ? max($d) : null;
+                $out[$c]["0|$id"] = ['learners' => 1, 'today' => in_array(today()->toDateString(), $d, true) ? 1 : 0, '_last' => $last ? intdiv(Carbon::parse($last)->getTimestamp(), 86400) : 0, 'week' => $recent ? 1 : 0, 'term' => ($d || $s || isset($practice[$id])) ? 1 : 0, 'days' => count($d),
                     'opened' => (int) ($s->opened ?? 0), 'finished' => (int) ($s->finished ?? 0), 'practice' => (int) ($practice[$id] ?? 0)];
                 if (isset($names[$id])) {
-                    $this->labels["0|$id"] = trim($names[$id]->first_name.' '.$names[$id]->surname);
+                    $this->labels[(string) $id] = trim($names[$id]->first_name.' '.$names[$id]->surname);
+                }
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * For each learner and subject: the published lessons and ready videos of the term, how many they opened and finished,
+     * and their practice tests of the term. Keys are "subject|learner", so a class shows each learner (owner request, C56).
+     */
+    private function progress($classes, object $term, array $f): array
+    {
+        $items = DB::table('learning_items')->whereIn('kind', ['lesson', 'video'])->where(['state' => 'published', 'term' => $term->position, 'curriculum' => Content::curriculum()])
+            ->whereIn('level', $classes->pluck('level')->unique())->where(fn ($q) => $q->where('kind', 'lesson')->orWhere('video_state', 'ready'))
+            ->get(['root_id', 'kind', 'level', 'subject'])->groupBy(fn ($v) => "$v->level-$v->subject");
+        if ($items->isEmpty()) {
+            return [];
+        }
+        $takers = Marks::takers($classes, $term);
+        $people = array_values(array_unique(array_merge([], ...array_map(fn ($s) => array_merge([], ...array_values($s)), array_values($takers)))));
+        $roots = $items->flatten(1)->pluck('root_id')->all();
+        [$seen, $tries] = [[], []];
+        foreach (array_chunk($people, 2000) as $part) {
+            foreach (DB::table('learning_progress')->whereIn('person_id', $part)->whereIn('root_id', $roots)->whereNotNull('opened_at')->get(['person_id', 'root_id', 'completed_at']) as $x) {
+                $seen[$x->person_id][$x->root_id] = $x->completed_at ? 2 : 1;
+            }
+            foreach (DB::table('cbt_attempts as a')->join('cbt_tests as t', 't.id', 'a.test_id')->where(['t.kind' => 'practice', 't.term_id' => $term->id])->whereNotNull('a.submitted_at')->whereIn('a.person_id', $part)
+                ->groupBy('a.person_id', 't.subject')->selectRaw('a.person_id, t.subject, count(*) n, sum(round(if(a.maximum > 0, a.score * 1000 / a.maximum, 0))) points')->get() as $x) {
+                $tries[$x->person_id][$x->subject] = [(int) $x->n, (int) $x->points];
+            }
+        }
+        $names = ($f['by'] ?? null) === 'learner' ? DB::table('people')->whereIn('id', $people)->get(['id', 'first_name', 'surname'])->keyBy('id') : collect();
+        $out = [];
+        foreach ($takers as $c => $subjects) {
+            foreach ($subjects as $s => $ids) {
+                $list = $items["{$classes[$c]->level}-$s"] ?? collect();
+                if ($list->isEmpty()) {
+                    continue;
+                }
+                foreach ($ids as $id) {
+                    $x = ['learners' => 1, 'could' => $list->count(), 'opened' => 0, 'finished' => 0, 'videos' => 0, 'lessons' => 0, 'practice' => $tries[$id][$s][0] ?? 0, '_points' => $tries[$id][$s][1] ?? 0];
+                    foreach ($list as $v) {
+                        $state = $seen[$id][$v->root_id] ?? 0;
+                        $x['opened'] += (int) ($state > 0);
+                        if ($state === 2) {
+                            $x['finished']++;
+                            $x[$v->kind === 'video' ? 'videos' : 'lessons']++;
+                        }
+                    }
+                    $out[$c]["$s|$id"] = $x;
+                    if (isset($names[$id])) {
+                        $this->labels[(string) $id] = trim($names[$id]->first_name.' '.$names[$id]->surname);
+                    }
                 }
             }
         }

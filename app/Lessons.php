@@ -170,7 +170,7 @@ class Lessons
         $mime = $file->getMimeType();
         $this->e->check(isset(self::FILES[$ext]) && ($mime === self::FILES[$ext] || ($ext === 'docx' && $mime === 'application/zip')), 'The file content does not match its type.');
         $id = (string) Str::uuid();
-        abort_unless(Storage::disk('local')->putFileAs('lessons', $file, $id), 500);
+        abort_unless(Images::put("lessons/$id", (string) file_get_contents($file->getRealPath())), 500);
         DB::table('lesson_files')->insert(['id' => $id, 'lesson_note_id' => $note->id, 'name' => Str::limit(preg_replace('/[^\w .-]/', '', $file->getClientOriginalName()), 150, ''), 'mime' => self::FILES[$ext],
             'size' => $file->getSize(), 'officer' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
         Registry::audit('lesson.file', ['note' => $note->id, 'file' => $id]);
@@ -184,7 +184,7 @@ class Lessons
         abort_unless($f && $this->visible()->where('n.id', $f->lesson_note_id)->exists(), 403);
         Registry::audit('lesson.download', ['file' => $id]);
 
-        return response(Storage::disk('local')->get("lessons/$id"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff']);
+        return response((string) Images::get("lessons/$id"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     private function actDiary(Request $r)

@@ -200,10 +200,10 @@ class SharedNotes
         $n = self::find($id);
         abort_unless(in_array($file, array_column(json_decode($n->files, true), 'id'), true), 404);
         $f = DB::table('lesson_files')->find($file);
-        abort_unless($f && Storage::disk('local')->exists("lessons/$file"), 404);
+        abort_unless($f && Images::exists("lessons/$file"), 404);
         Registry::audit('lesson.download', ['file' => $file, 'shared' => $id]);
 
-        return response(Storage::disk('local')->get("lessons/$file"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff']);
+        return response((string) Images::get("lessons/$file"), 200, ['Content-Type' => $f->mime, 'Content-Disposition' => 'attachment; filename="'.$f->name.'"', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     // ---- Changes -----------------------------------------------------------------------------------------------

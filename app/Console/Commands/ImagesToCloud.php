@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Sends the pictures still on this server's disk to the Cloudinary account in .env, and checks each one by fetching it
+ * Sends the pictures and files still on this server's disk to the Cloudinary account in .env, and checks each one by fetching it
  * back and comparing its fingerprint. Run it again after changing to another account: it sends what that account lacks.
  * With --remove-local the disk copy of a checked picture is deleted; without it nothing on the disk changes.
  */
@@ -17,7 +17,7 @@ class ImagesToCloud extends Command
 {
     protected $signature = 'nsubeb:images-to-cloud {--dry-run : Only count} {--remove-local : Delete the disk copy of each checked picture}';
 
-    protected $description = 'Send the pictures on the disk to Cloudinary and check them';
+    protected $description = 'Send the pictures and files on the disk to Cloudinary and check them';
 
     public function handle(): int
     {
@@ -31,9 +31,12 @@ class ImagesToCloud extends Command
             ->merge(collect($disk->files('registry'))->filter(fn ($p) => str_ends_with($p, '.jpg')))
             ->merge(collect($disk->files('units'))->filter(fn ($p) => str_ends_with($p, '.jpg')))
             ->merge(collect($disk->files('branding'))->filter(fn ($p) => str_ends_with($p, '.png')))
-            ->merge(collect($disk->files('website'))->filter(fn ($p) => str_ends_with($p, '.webp')))
+            ->merge($disk->files('website'))
             ->merge(collect($disk->files('mail'))->filter(fn ($p) => str_starts_with(basename($p), 'logo-') || DB::table('mail_images')->where('id', basename($p))->exists()))
-            ->merge(DB::table('private_files')->where('mime', 'like', 'image/%')->pluck('id')->map(fn ($id) => "files/$id")->filter(fn ($p) => $disk->exists($p)))
+            // Every private file (PDFs, documents and sound as well as pictures), and the files of the e-library, lesson notes and
+            // inspections (owner decision, 26 December 2026: nothing stays on the server).
+            ->merge(DB::table('private_files')->pluck('id')->map(fn ($id) => "files/$id")->filter(fn ($p) => $disk->exists($p)))
+            ->merge($disk->files('library'))->merge($disk->files('lessons'))->merge($disk->files('inspections'))
             ->unique()->values();
         $done = DB::table('cloud_images')->where('cloud', Images::cloud())->pluck('path')->flip();
         $todo = $paths->reject(fn ($p) => $done->has($p))->values();

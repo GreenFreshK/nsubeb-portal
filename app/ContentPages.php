@@ -205,6 +205,28 @@ class ContentPages
         return view('content.index', ['mine' => $mine, 'f' => $f, 'rows' => $this->list($f, $pairs), 'counts' => $counts]);
     }
 
+    /**
+     * The planner of the e-learning centre (owner request, 26 December 2026): one class and subject, the term week by
+     * week and day by day, with the videos, lessons and practice of each day and a button to add each of them.
+     */
+    public function plan(Request $r)
+    {
+        $mine = Content::assignments();
+        abort_if($mine->isEmpty(), 403, 'You are not a subject developer now. SUBEB headquarters assigns developers.');
+        $pairs = $mine->mapWithKeys(fn ($d) => ["$d->level-$d->subject" => "$d->level_name, $d->subject_name"])->all();
+        $pair = (string) $r->input('pair', array_key_first($pairs));
+        abort_unless(isset($pairs[$pair]), 403);
+        [$level, $subject] = array_map('intval', explode('-', $pair));
+        $term = min(3, max(1, $r->integer('term') ?: 1));
+        $topics = Content::items($level, $subject, $term);
+        $items = DB::table('learning_items')->where(['level' => $level, 'subject' => $subject, 'term' => $term, 'curriculum' => Content::curriculum()])->whereNotIn('state', ['archived', 'superseded'])
+            ->orderBy('id')->get(['id', 'root_id', 'kind', 'title', 'state', 'item_id', 'video_state'])->groupBy('item_id');
+        $tests = DB::table('cbt_tests')->where(['scope' => 'central', 'kind' => 'practice', 'level' => $level, 'subject' => $subject, 'term' => $term])->whereNotIn('state', ['archived', 'superseded'])
+            ->orderBy('id')->get(['id', 'title', 'state', 'week', 'day']);
+
+        return view('content.plan', compact('pairs', 'pair', 'term', 'topics', 'items', 'tests', 'level', 'subject'));
+    }
+
     public function review(Request $r)
     {
         abort_unless(Content::reviews(), 403);

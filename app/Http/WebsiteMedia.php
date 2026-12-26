@@ -42,7 +42,7 @@ class WebsiteMedia
             if (strtolower($file->extension()) !== 'pdf' || ! str_starts_with($bytes, '%PDF-') || ! str_ends_with(trim($bytes), '%%EOF') || preg_match('~/(JavaScript|JS|Launch|EmbeddedFile|OpenAction|RichMedia|Encrypt)\b~i', $bytes)) {
                 throw ValidationException::withMessages(['file' => 'Use a complete, unencrypted PDF without active content.']);
             }
-            Storage::put($asset->path(), $bytes);
+            abort_unless(\App\Images::put($asset->path(), $bytes), 500);
         } else {
             $size = @getimagesizefromstring($bytes);
             if (! $size || $size[0] > 6500 || $size[1] > 6500) {
@@ -78,7 +78,10 @@ class WebsiteMedia
     private function deliver(WebMedia $file)
     {
         if ($file->kind === 'pdf') {
-            return Storage::download($file->path(), (Str::slug($file->alt) ?: 'document').'.pdf', ['Content-Type' => 'application/pdf']);
+            $pdf = \App\Images::get($file->path());
+            abort_unless($pdf !== null, 404);
+
+            return response($pdf, 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="'.(Str::slug($file->alt) ?: 'document').'.pdf"', 'X-Content-Type-Options' => 'nosniff']);
         }
 
         $bytes = \App\Images::get($file->path(request()->boolean('small')));

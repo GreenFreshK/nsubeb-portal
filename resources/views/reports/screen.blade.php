@@ -22,8 +22,11 @@
 <div class="bars-wrap">{!! App\Reports\Screen::bars($d, $result->rows) !!}</div>
 @if(count($result->rows) > 30)<p class="muted">The chart shows the first 30. The table has all {{ count($result->rows) }}.</p>@endif
 </section>
-<section class="card"><div class="en-table"><table><thead><tr>@foreach($result->columns as $k => $c)<th @class(['n' => $k !== 'name'])>{{ $c['label'] }}</th>@endforeach</tr></thead><tbody>
-@foreach($result->rows as $row)<tr>@foreach($result->columns as $k => $c)<td @class(['n' => $k !== 'name'])>@if($k === 'name')@if($row['_href'])<a href="{{ $row['_href'] }}">{{ $row['name'] }}</a>@else{{ $row['name'] }}@endif @else{{ $c['type'] === 'int' ? number_format($row[$k]) : $row[$k] }}@endif</td>@endforeach</tr>@endforeach</tbody>
+@php $bySubject = $d->bySubject(); $heat = fn ($v) => $v === '-' ? 'heat-na' : ((float) $v <= 0 ? 'heat-0' : 'heat-'.min(5, 1 + intdiv((int) $v, 20))); @endphp
+@if(count($bySubject) > 1)<section class="card"><div class="card-header"><h2>{{ $d->series()['share'][0] ?? 'Share' }} by subject</h2></div>
+<div class="bars-wrap">{!! App\Reports\Screen::bars($d, array_map(fn ($n, $v) => ['name' => $n, 'share' => $v], array_keys($bySubject), $bySubject)) !!}</div></section>@endif
+<section class="card">@if($bySubject)<ul class="heat-legend" aria-label="Colours of the subject columns"><li><i class="heat-0"></i>None</li><li><i class="heat-1"></i>Under 20%</li><li><i class="heat-2"></i>20 to 39%</li><li><i class="heat-3"></i>40 to 59%</li><li><i class="heat-4"></i>60 to 79%</li><li><i class="heat-5"></i>80% or more</li><li><i class="heat-na"></i>Not taken</li></ul>@endif<div class="en-table"><table><thead><tr>@foreach($result->columns as $k => $c)<th @class(['n' => $k !== 'name'])>{{ $c['label'] }}</th>@endforeach</tr></thead><tbody>
+@foreach($result->rows as $row)<tr>@foreach($result->columns as $k => $c)<td @class(['n' => $k !== 'name', 'heat' => !empty($c['heat']), $heat($row[$k] ?? '-') => !empty($c['heat'])]) @if(!empty($c['heat'])) title="{{ $row['name'] }}, {{ $c['label'] }}: {{ $row[$k] }}" @endif>@if($k === 'name')@if($row['_href'])<a href="{{ $row['_href'] }}">{{ $row['name'] }}</a>@else{{ $row['name'] }}@endif @else{{ $c['type'] === 'int' ? number_format($row[$k]) : $row[$k] }}@endif</td>@endforeach</tr>@endforeach</tbody>
 <tfoot><tr>@foreach($result->columns as $k => $c)<td @class(['n' => $k !== 'name'])>{{ $k === 'name' ? 'Total' : (isset($result->totals[$k]) ? number_format($result->totals[$k]) : ($overall[$k] ?? '')) }}</td>@endforeach</tr></tfoot></table></div>
 <p class="fingerprint">Fingerprint {{ $result->fingerprint }} · {{ $result->stamp() }}</p></section>
 @endif

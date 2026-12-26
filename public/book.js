@@ -38,7 +38,7 @@ function size(step) {
 }
 
 try {
-  const r = await fetch(box.dataset.file, { credentials: 'same-origin' });
+  const r = await fetch(box.dataset.file, { credentials: 'same-origin', headers: { 'X-Reader': '1' } });
   if (!r.ok) throw new Error(r.status === 403 ? 'You cannot read this book now.' : 'The book did not open.');
   book = await pdf.getDocument({ data: await r.arrayBuffer(), isEvalSupported: false, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/', useSystemFonts: false }).promise;
   const first = (await book.getPage(1)).getViewport({ scale: 1 }); shape = first.width + ' / ' + first.height;
@@ -48,8 +48,10 @@ try {
   let last = 1; try { last = +localStorage.getItem(place) || 1; } catch (e) { /* from the first page */ }
   if (last > 1 && last <= book.numPages) go(last);
 } catch (e) {
-  say.textContent = navigator.onLine && !(window.Offline && window.Offline.saved) ? (e.message || 'The book did not open.') + ' Try again.' : 'This book is not on this device. Connect, open the book and press "Keep to read without internet".';
+  say.textContent = box.hasAttribute('data-reader') && !navigator.onLine ? 'This file is not on this device yet. Connect, then download for offline use on the page "Use without internet".' : navigator.onLine && !(window.Offline && window.Offline.saved) ? (e.message || 'The book did not open.') + ' Try again.' : 'This book is not on this device. Connect, open the book and press "Keep to read without internet".';
 }
+// A lesson file stays inside the portal: no menu to save the drawn pages.
+if (box.hasAttribute('data-reader')) pages.addEventListener('contextmenu', (e) => e.preventDefault());
 at.addEventListener('change', () => book && go(+at.value));
 box.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => book && size(+b.dataset.zoom)));
 box.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => book && go(now + +b.dataset.turn)));
