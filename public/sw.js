@@ -4,8 +4,9 @@
 // week (owner request, 22 December 2026). It never keeps assessed tests, forms or anything about other people's
 // accounts, and it never changes what is sent to the server.
 'use strict';
+// Keep this name: a new name throws away the scripts a downloaded page needs (cbt.js, practice.js) until it is downloaded again.
 var STATIC = 'ns-static-2', PAGES = 'ns-pages', BOOKS = 'ns-books', VIDEOS = 'ns-videos', OWNER = '/__owner';
-var SHELL = ['/offline.html', '/offline-list.js', '/ask.js', '/admin.css', '/offline.js', '/admin.js', '/registry.js', '/select-search.js', '/vendor/lucide/icons.svg',
+var SHELL = ['/offline.html', '/offline-list.js', '/ask.js', '/admin.css', '/offline.js', '/admin.js', '/registry.js', '/select-search.js', '/cbt.js', '/practice.js', '/lesson.js', '/book.js', '/math.js', '/offline-hub.js', '/vendor/lucide/icons.svg',
   '/vendor/poppins/poppins-latin-400-normal.woff2', '/vendor/poppins/poppins-latin-500-normal.woff2', '/vendor/poppins/poppins-latin-600-normal.woff2', '/vendor/poppins/poppins-latin-700-normal.woff2'];
 // Pages that are kept when they are opened, for a person who uses the portal without internet.
 var KEEP = /^\/(dashboard|offline|lessons|teach(\/\d+\/\d+)?|shared-notes(\/\d+)?|marks|attendance|curriculum|cbt|library|elibrary(\/\d+(\/book)?)?|elearning(\/course\/\d+)?|results\/mine|my-record|cards\/mine|learn(\/offline|\/practice|\/lessons|\/progress|\/lesson\/\d+|\/course\/\d+\/\d+|\/attempt\/\d+\/result)?)$/;
@@ -26,8 +27,9 @@ async function expired() {
 }
 
 // The same address for the same page, whatever the order of its choices. offline.js has the same function.
+// Practice without internet chooses its test from ?test= by itself, so that page is kept once.
 function key(u) {
-  var p = Array.from(u.searchParams).filter(function (x) { return x[1] !== '' && x[0] !== 'auto'; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+  var p = Array.from(u.searchParams).filter(function (x) { return x[1] !== '' && x[0] !== 'auto' && !(u.pathname === '/learn/offline' && x[0] === 'test'); }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
   return u.pathname + (p.length ? '?' + new URLSearchParams(p) : '');
 }
 // Who uses this device without internet, or null when nobody does or the days are over.
@@ -122,5 +124,8 @@ self.addEventListener('fetch', function (e) {
   if (LOOK.test(u.pathname) && u.pathname !== '/sw.js') return e.respondWith(look(e.request, u));
   if (VIDEO.test(u.pathname)) return e.respondWith(video(e.request, u));
   if (FILE.test(u.pathname)) return e.respondWith(file(e.request, u));
-  if (e.request.mode === 'navigate') e.respondWith(page(e, u));
+  if (e.request.mode === 'navigate') return e.respondWith(page(e, u));
+  // The next video of a course is fetched by the page itself (lesson.js), so that it starts in place. Without internet
+  // the kept copy of that page answers.
+  if (KEEP.test(u.pathname) && /text\/html/.test(e.request.headers.get('Accept') || '') && !e.request.headers.has('X-Offline-Save')) e.respondWith(fetch(e.request).catch(function () { return saved(u).then(function (r) { return r || Response.error(); }); }));
 });

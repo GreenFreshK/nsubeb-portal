@@ -9,7 +9,7 @@
 
   function $(s, b) { return Array.prototype.slice.call((b || document).querySelectorAll(s)); }
   function key(a) {
-    var u = new URL(a, location.origin), p = Array.from(u.searchParams).filter(function (x) { return x[1] !== '' && x[0] !== 'auto'; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+    var u = new URL(a, location.origin), p = Array.from(u.searchParams).filter(function (x) { return x[1] !== '' && x[0] !== 'auto' && !(u.pathname === '/learn/offline' && x[0] === 'test'); }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
     return u.pathname + (p.length ? '?' + new URLSearchParams(p) : '');
   }
   function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -207,16 +207,34 @@
   // The kept copy of a page follows what was just sent.
   function again(url) { return owner().then(function (o) { return o && +o.user === +me ? keep(url).catch(function () {}) : null; }); }
 
+  // What was watched of a downloaded video without internet (lesson.js keeps it). It is sent when the connection is
+  // back, whichever page is open. Parts the portal refuses are not kept: they could never be accepted.
+  function watches(csrf) {
+    return keys('ns-watch-' + me + '-').reduce(function (p, k) {
+      return p.then(function (go) {
+        var parts = read(k), root = k.split('-').pop();
+        if (!go) return false;
+        if (!Array.isArray(parts) || !parts.length) { store(k, null); return true; }
+        return fetch('/learn/video/' + root + '/watched', { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'X-Offline-Watch': '1' }, body: JSON.stringify({ parts: parts.slice(0, 100) }) }).then(function (r) {
+          if (r.status === 401 || r.status === 419 || r.status === 429 || r.status >= 500) return false;
+          store(k, r.ok && parts.length > 100 ? parts.slice(100) : null);
+          return true;
+        });
+      });
+    }, Promise.resolve(true));
+  }
+
   function flush(retry) {
     var here = document.getElementById('marks'), mine = here && here.hasAttribute('data-open') ? ['marks', me, here.dataset.class, here.dataset.term, here.dataset.subject].join('-') : null;
     var work = waiting().filter(function (w) { return retry || !w.problem; }), lists = marks().filter(function (w) { return w.key !== mine && (retry || !w.problem); });
-    if (!me || (!work.length && !lists.length)) return Promise.resolve(true);
+    if (!me || (!work.length && !lists.length && !keys('ns-watch-' + me + '-').length)) return Promise.resolve(true);
     if (sending) return sending;
     var run = function () {
       return hello().then(function (h) {
         if (h.out || +h.user !== +me) return false;
         return work.map(function (w) { return function () { return read(w.key) ? one(w, h.csrf) : true; }; }).concat(lists.map(function (w) { return function () { return read(w.key) ? oneList(w, h.csrf) : true; }; }))
-          .reduce(function (p, f) { return p.then(function (go) { return go ? f() : false; }); }, Promise.resolve(true));
+          .reduce(function (p, f) { return p.then(function (go) { return go ? f() : false; }); }, Promise.resolve(true))
+          .then(function (go) { return go ? watches(h.csrf) : false; });
       });
     };
     sending = (navigator.locks ? navigator.locks.request('ns-send', run) : run()).catch(function () { return false; }).then(function (ok) { sending = null; badge(); return ok; });

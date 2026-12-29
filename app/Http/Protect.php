@@ -11,6 +11,11 @@ class Protect
             $request->session()->invalidate();
             abort(403);
         }
+        // A person brought back by "stay signed in" gets a new session: it keeps the version of the learner's password,
+        // because a new password also ends every remembered sign-in.
+        if ($request->user() && auth()->viaRemember() && ! $request->session()->has('learner_login')) {
+            $request->session()->put('learner_login', \App\LearnerLogin::version((int) $request->user()->id));
+        }
         // A learner whose password was changed is signed out everywhere.
         $version = $request->user() ? $request->session()->get('learner_login') : null;
         if ($version !== null && \App\LearnerLogin::version((int) $request->user()->id) !== $version) {

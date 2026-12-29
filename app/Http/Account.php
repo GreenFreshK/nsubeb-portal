@@ -27,7 +27,11 @@ class Account
         // User IDs can be guessed, so wrong passwords are also counted for the ID itself, from anywhere.
         $all = 'login-id:'.hash('sha256', strtolower($name));
         abort_if(RateLimiter::tooManyAttempts($key, 5) || (! isset($who['email']) && RateLimiter::tooManyAttempts($all, 20)), 429);
-        if (! Auth::attempt($who + ['password' => $data['password'], 'active' => true])) {
+        // A person stays signed in on this device for the days headquarters sets (owner request, 29 December 2026).
+        // A new password, or a closed account, still signs them out everywhere.
+        $days = \App\Ops::policy(\App\Content::hq(), 'signed_in_days');
+        Auth::guard()->setRememberDuration($days * 1440);
+        if (! Auth::attempt($who + ['password' => $data['password'], 'active' => true], $days > 0)) {
             RateLimiter::hit($key, 60);
             RateLimiter::hit($all, 900);
             Registry::audit('login.failed');

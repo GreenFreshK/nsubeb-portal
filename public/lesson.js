@@ -82,7 +82,7 @@
 
     var frame = document.getElementById('video-frame'), keep = document.querySelector('[data-video-keep]'), ended = false, early = null, finished = null;
     if (frame && frame.dataset.root) {
-      var root = frame.dataset.root, seen = {}, parts = [], lastPart = -1, bar = document.getElementById('video-progress'), WAIT = 'ns-watch-' + root;
+      var root = frame.dataset.root, seen = {}, parts = [], lastPart = -1, bar = document.getElementById('video-progress'), WAIT = 'ns-watch-' + document.body.getAttribute('data-user') + '-' + root;
       try { (JSON.parse(localStorage.getItem(WAIT)) || []).forEach(function (p) { if (!seen[p]) { seen[p] = 1; parts.push(p); } }); } catch (e) { /* nothing waiting */ }
       var hold = function () { try { parts.length ? localStorage.setItem(WAIT, JSON.stringify(parts)) : localStorage.removeItem(WAIT); } catch (e) { /* no room */ } };
       var show = function (d) {
@@ -98,7 +98,7 @@
       var flush = function (last) {
         if (!parts.length && !last) return Promise.resolve();
         var some = parts.splice(0, 100);
-        return send('/learn/video/' + root + '/watched', { parts: some.length ? some : [Math.max(0, lastPart)], ended: !!last }, true).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+        return (document.documentElement.getAttribute('data-saved') ? Promise.reject() : send('/learn/video/' + root + '/watched', { parts: some.length ? some : [Math.max(0, lastPart)], ended: !!last }, true)).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
           hold(); show(d);
           if (parts.length) return flush(last);
         }).catch(function () { some.forEach(function (p) { parts.push(p); }); hold(); });

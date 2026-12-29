@@ -16,7 +16,10 @@
     return caches.open('ns-pages').then(function (c) {
       return c.keys().then(function (all) { return Promise.all(all.map(function (q) { return c.match(q).then(function (r) { var u = new URL(q.url); return { href: u.pathname + u.search, title: decodeURIComponent(r.headers.get('X-Title') || '') }; }); })); });
     }).then(function (pages) {
-      pages.filter(function (p) { return p.title && !/^\/(teach|learn\/lesson)\/\d|^\/marks\?.*subject=/.test(p.href); }).sort(function (a, b) { return a.title < b.title ? -1 : 1; }).slice(0, 40).forEach(function (p) { add(ul, p.href, p.title); });
+      // One line for each title: a lesson kept both on its own and inside its course is shown once, with the shorter address.
+      var seen = {};
+      pages.filter(function (p) { return p.title && !/^\/(teach|learn\/lesson)\/\d|^\/marks\?.*subject=/.test(p.href); }).sort(function (a, b) { return a.title < b.title ? -1 : a.title > b.title ? 1 : a.href.length - b.href.length; })
+        .filter(function (p) { var k = p.title.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 40).forEach(function (p) { add(ul, p.href, p.title); });
       document.getElementById('of-kept').hidden = !ul.children.length;
     });
   }).catch(function () {});

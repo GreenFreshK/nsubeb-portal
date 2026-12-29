@@ -110,6 +110,7 @@ class Ops
         'store_approval_threshold' => [0, 0, 100000, 'store.manage', 'Requisition quantity needing approval (0 = always)'],
         'inspection_followup_days' => [14, 1, 365, 'inspection.manage', 'Default action deadline in days'],
         'intelligence_rows' => [50, 10, 500, 'intelligence.manage', 'Rows per intelligence breakdown'],
+        'signed_in_days' => [7, 0, 30, 'access-manage', 'Days a person stays signed in on the same device (0 = until the browser is closed)'],
         'impersonation_minutes' => [60, 5, 480, 'access-manage', 'Minutes before an impersonation session expires'],
         'impersonation_default_mode' => [1, 0, 1, 'access-manage', 'Default impersonation mode (1 = act, 0 = view only)'],
         'standards_second_officer' => [1, 0, 1, 'access-manage', 'A second HQ officer must publish assessment schemes made on the Assessment schemes page (1 = required)'],

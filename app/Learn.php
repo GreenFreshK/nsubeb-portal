@@ -356,11 +356,16 @@ class Learn
         $d = $r->validate(['parts' => 'required|array|max:100', 'parts.*' => 'integer|between:0,99']);
         $mine = self::mine();
         $x = self::item($mine, 'video', $root);
-        $out = DB::transaction(function () use ($mine, $x, $d, $root) {
+        // Watched without internet: the device sends it later (offline.js). The video was opened from a page kept on
+        // the device, so there may be no record of it being opened yet, and it could be played since it was downloaded.
+        $away = $r->headers->has('X-Offline-Watch');
+        $away && DB::table('learning_progress')->insertOrIgnore(['person_id' => $mine->person->id, 'root_id' => $root, 'opened_at' => now(), 'seen_at' => now()]);
+        $got = $away ? DB::table('audit_events')->where(['actor_id' => auth()->id(), 'action' => 'video.offline'])->where('details->item', (int) $x->id)->max('created_at') : null;
+        $out = DB::transaction(function () use ($mine, $x, $d, $root, $got) {
             $p = DB::table('learning_progress')->where(['person_id' => $mine->person->id, 'root_id' => $root])->lockForUpdate()->first();
             abort_unless($p, 409);
             $map = str_pad((string) $p->watched, 100, '0');
-            $since = max(0, \Carbon\Carbon::parse($p->seen_at)->diffInSeconds(now()));
+            $since = max(0, \Carbon\Carbon::parse($got && $got < $p->seen_at ? $got : $p->seen_at)->diffInSeconds(now()));
             $allowed = $x->seconds ? (int) ceil($since * 2 / ($x->seconds / 100)) + 1 : 5;
             foreach (array_unique($d['parts']) as $i) {
                 if ($map[$i] === '0' && $allowed-- > 0) {
