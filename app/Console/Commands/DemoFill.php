@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\DB;
  */
 class DemoFill extends Command
 {
-    protected $signature = 'nsubeb:demo-fill {--lgea= : Only this local government, for example LGEA-LAFIA} {--zones=5 : Wards in each local government that get schools} {--real : Fill the real schools of the NSUBEB list instead} {--per-lgea= : With --real, fill at most this many more schools in each local government} {--one-session : With --real, only the classes of the current session, no promotion}';
+    protected $signature = 'nsubeb:demo-fill {--lgea= : Only this local government, for example LGEA-LAFIA} {--zones=5 : Wards in each local government that get schools} {--real : Fill the real schools of the NSUBEB list instead} {--per-lgea= : With --real, fill at most this many more schools in each local government} {--one-session : With --real, only the classes of the current session, no promotion} {--type= : With --real, only schools of this type, for example primary-eccde}';
 
     protected $description = 'Add sample schools, staff and learners for the statistics (development only)';
 
@@ -138,7 +138,7 @@ class DemoFill extends Command
     private function real(object $last, ?object $now): int
     {
         $schools = DB::table('units as u')->join('school_profiles as p', 'p.unit_id', 'u.id')->join('units as l', 'l.id', 'u.parent_id')->join('classifications as c', 'c.id', 'u.classification_id')
-            ->where(['u.kind' => 'school', 'u.active' => 1])->where('p.extra', 'like', '%"list":%')->when($this->option('lgea'), fn ($q, $c) => $q->where('l.code', $c))
+            ->where(['u.kind' => 'school', 'u.active' => 1])->where('p.extra', 'like', '%"list":%')->when($this->option('lgea'), fn ($q, $c) => $q->where('l.code', $c))->when($this->option('type'), fn ($q, $t) => $q->where('c.code', $t))
             ->whereNotExists(fn ($q) => $q->from('enrolments as e')->whereColumn('e.unit_id', 'u.id'))->orderBy('u.id')->get(['u.id', 'u.code', 'c.code as type', 'l.code as lgea']);
         // A few schools in every local government first, taken in turn, so that a stopped run still shows each of them.
         if ($each = (int) $this->option('per-lgea')) {
