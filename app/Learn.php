@@ -276,13 +276,15 @@ class Learn
      */
     public function offlineVideo(Request $r, int $root)
     {
-        abort_unless($r->headers->has('X-Offline-Save') && Offline::videoDays() && Bunny::ready(), 403);
+        abort_unless($r->headers->has('X-Offline-Save') && Offline::videoDays(), 403);
         $mine = self::mine();
         $x = self::item($mine, 'video', $root);
-        abort_unless($x->video_state === 'ready' && $x->video_id, 404);
+        abort_unless($x->video_state === 'ready' && $x->video_id && (Bunny::ready() || Bunny::direct($x->video_id)), $x->video_id ? 403 : 404);
         // The network to the video storage may drop for a moment: one more try, then a clear answer instead of an error page.
         try {
-            $url = retry(2, fn () => Bunny::mp4($x->video_id, Ops::policy(Content::hq(), 'offline_video_height')), 800, fn ($e) => $e instanceof \Illuminate\Http\Client\ConnectionException);
+            // A demonstration video kept in Cloudinary is already one MP4 file.
+            $url = Bunny::direct($x->video_id) ? Bunny::embed($x->video_id)
+                : retry(2, fn () => Bunny::mp4($x->video_id, Ops::policy(Content::hq(), 'offline_video_height')), 800, fn ($e) => $e instanceof \Illuminate\Http\Client\ConnectionException);
             abort_unless($url, 404, 'This video cannot be downloaded yet.');
             $up = retry(2, fn () => Http::withHeaders(['Referer' => rtrim((string) config('app.url'), '/').'/'])->withOptions(['stream' => true])->timeout(1800)->get($url), 800, fn ($e) => $e instanceof \Illuminate\Http\Client\ConnectionException);
         } catch (\Illuminate\Http\Client\ConnectionException) {

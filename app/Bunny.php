@@ -52,7 +52,19 @@ class Bunny
      * the video storage (owner decision, 26 December 2026). */
     public static function embed(?string $video, bool $autoplay = false): ?string
     {
+        // Demonstration only (owner decision, 30 December 2026, while the Bunny library is reconnected): a video kept in
+        // Cloudinary ("cld:<public id>") plays from there in a plain video player. Remove when Bunny works again.
+        if ($video && self::direct($video)) {
+            return \App\Images::ready() ? \App\Images::CDN.\App\Images::cloud().'/video/upload/'.substr($video, 4).'.mp4' : null;
+        }
+
         return $video && self::ready() ? self::player($video, null, $autoplay) : null;
+    }
+
+    /** Is this a demonstration video kept in Cloudinary rather than Bunny? */
+    public static function direct(?string $video): bool
+    {
+        return str_starts_with((string) $video, 'cld:');
     }
 
     /** A player address that stops working after a time (bunny.net/docs/stream-embed-token-authentication). */

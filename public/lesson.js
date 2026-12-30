@@ -129,6 +129,13 @@
           var note = document.createElement('p'); note.className = 'of-note';
           note.textContent = 'This video is not on this device. Connect to the internet to watch it, or to download it for later.';
           frame.replaceWith(note);
+        } else if (frame.tagName === 'VIDEO') {
+          // A demonstration video kept in Cloudinary (App\Bunny::direct): a plain player with the same rules.
+          frame.autoplay = fresh || /[?&]auto=1/.test(location.search);
+          if (frame.autoplay) frame.play().catch(function () {});
+          frame.addEventListener('timeupdate', function () { tick(frame.currentTime, frame.duration); });
+          frame.addEventListener('ended', finish);
+          frame.addEventListener('pause', function () { flush(); });
         } else if (window.playerjs) {
           var player = new window.playerjs.Player(frame); frame.player = player;
           player.on('ready', function () {
