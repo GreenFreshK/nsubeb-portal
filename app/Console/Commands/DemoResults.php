@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Sample results for the classes of sample learners (owner request, 30 December 2026), so that marks, report sheets,
  * the broadsheet and the results figures can be shown: every learner gets marks in every subject of the class for the
- * term, through App\Marks::write, and the sheet is submitted, approved by another officer and released through the
- * same actions as the results page. A learner has a steady ability with some spread between subjects; schools differ.
+ * term, through App\Marks::write, and the sheet is submitted for approval through the
+ * same action as the results page; an officer approves and releases it in the portal. A learner has a steady ability with some spread between subjects; schools differ.
  * A school whose sheets for the term already have scores is left alone, so a stopped run is continued by running it
  * again. Development, or the online demonstration (config/demo.php).
  */
@@ -23,7 +23,7 @@ class DemoResults extends Command
 {
     protected $signature = 'nsubeb:demo-results {--per-lgea=0 : At most this many schools in each local government (0 = all)} {--term= : Term id (default: the current term)}';
 
-    protected $description = 'Sample marks and released results for the classes of sample learners (development or the online demonstration)';
+    protected $description = 'Sample marks, submitted for approval, for the classes of sample learners (development or the online demonstration)';
 
     public function handle(): int
     {
@@ -34,9 +34,8 @@ class DemoResults extends Command
         }
         $term = $this->option('term') ? DB::table('catalog')->where(['type' => 'term', 'id' => (int) $this->option('term')])->first() : \App\AcademicCalendar::current('term');
         $enter = User::where('email', 'hq.admin'.DemoSeed::DOMAIN)->first();
-        $approve = User::where('email', 'hq.officer2'.DemoSeed::DOMAIN)->first();
-        if (! $term || ! $enter || ! $approve) {
-            $this->error('A term and the sample officers hq.admin and hq.officer2 are needed.');
+        if (! $term || ! $enter) {
+            $this->error('A term and the sample officer hq.admin are needed.');
 
             return 1;
         }
@@ -61,7 +60,7 @@ class DemoResults extends Command
             $school = mt_rand(-12, 12);
             foreach (DB::table('class_groups')->where(['unit_id' => $s->id, 'session' => $term->parent_id])->orderBy('level')->get() as $class) {
                 try {
-                    DB::transaction(function () use ($class, $term, $enter, $approve, $school) {
+                    DB::transaction(function () use ($class, $term, $enter, $school) {
                         $this->as($enter);
                         if (! DB::table('level_subjects')->where(['unit_id' => $class->unit_id, 'level' => $class->level])->exists()) {
                             ClassSubjects::apply([[(int) $class->unit_id, (int) $class->level]], ClassSubjects::curriculum((string) DB::table('catalog')->where('id', $class->level)->value('code')));
@@ -89,8 +88,6 @@ class DemoResults extends Command
                         }
                         $go = fn (string $action, User $who) => [$this->as($who), app(Results::class)->save($this->request(['action' => $action, 'class' => $class->id, 'term' => $term->id]))];
                         $go('submit', $enter);
-                        $go('approve', $approve);
-                        $go('release', $approve);
                     });
                     $sheets++;
                 } catch (\Throwable $e) {
@@ -101,7 +98,7 @@ class DemoResults extends Command
             ++$done % 25 === 0 && $this->line("$done school(s), $sheets sheet(s)");
         }
         auth()->forgetUser();
-        $this->info("$done school(s); $sheets result sheet(s) released; $failed failed.");
+        $this->info("$done school(s); $sheets result sheet(s) submitted; $failed failed.");
 
         return 0;
     }
