@@ -249,6 +249,7 @@ Do not restart earlier phases. Do not deploy publicly or load real data without 
 
 - Learners: My Learning shows My subjects; a subject opens /learn/course/{subject}/{term} with the tabs Videos, Reading, My teacher, Practice. PDFs open only in /learn/read/{id}.
 - Use without internet: one "Download everything" (pages, PDFs, teacher notes, practice, all Bunny videos) for offline_days (7).
+- Online demonstration (30 December 2026): one session, 2025/2026, Second Term current; 2026/2027 is hidden. DEMO_SITE=true in the server .env only. Sample data: nsubeb:demo-fill --real --one-session [--type=primary-eccde] [--per-lgea=N], nsubeb:demo-usage, nsubeb:demo-results. Remove with nsubeb:sample-purge before real use.
 - Sign-in lasts signed_in_days (7) on the same device. Never rename the ns-static-2 cache in public/sw.js: a new name throws away the scripts downloaded pages need.
 - Reports: /reports/learning is now Learning progress by subject; Practice is /reports/learning/practice.
 - Videos come only from Bunny (owner decision, 26 December 2026: no YouTube links). The YouTube items and the code that played them were removed the same day; App\Bunny::embed gives the Bunny player.
