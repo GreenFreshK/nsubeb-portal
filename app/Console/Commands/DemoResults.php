@@ -95,7 +95,7 @@ class DemoResults extends Command
                     $sheets++;
                 } catch (\Throwable $e) {
                     $failed++;
-                    $failed <= 5 && $this->warn("Class $class->id: ".$e->getMessage());
+                    $failed <= 5 && $this->warn("Class $class->id: ".get_class($e).": ".$e->getMessage()." at ".basename($e->getFile()).":".$e->getLine()." ".collect($e->getTrace())->take(4)->map(fn ($t) => basename($t["file"] ?? "")." ".($t["line"] ?? ""))->implode(" < "));
                 }
             }
             ++$done % 25 === 0 && $this->line("$done school(s), $sheets sheet(s)");
