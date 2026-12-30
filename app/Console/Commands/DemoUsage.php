@@ -48,7 +48,9 @@ class DemoUsage extends Command
             ->whereNotExists(fn ($q) => $q->from('learning_activity as a')->whereColumn('a.person_id', 'p.id'))
             ->whereNotExists(fn ($q) => $q->from('learning_progress as g')->whereColumn('g.person_id', 'p.id'))
             ->orderBy('p.id')->when((int) $this->option('max'), fn ($q, $n) => $q->limit($n))
-            ->get(['p.id', 'p.user_id', 'u.code as school']);
+            ->join('catalog as lv', 'lv.id', 'c.level')->get(['p.id', 'p.user_id', 'u.code as school', 'c.unit_id as unit', 'c.level', 'lv.code as level_code']);
+        $hq = User::where('email', 'hq.admin'.DemoSeed::DOMAIN)->first();
+        $levels = [];
         $this->line($learners->count().' learner(s).');
         $items = new \ReflectionMethod(Learn::class, 'items');
         $practices = new \ReflectionMethod(Learn::class, 'practices');
@@ -59,6 +61,15 @@ class DemoUsage extends Command
                 $user = User::find($l->user_id);
                 if (! $user) {
                     continue;
+                }
+                // A school level with no subjects yet takes the core subjects of the published curriculum, as a school
+                // officer does on the page of class subjects.
+                if (! isset($levels["$l->unit/$l->level"])) {
+                    $levels["$l->unit/$l->level"] = true;
+                    if (! DB::table('level_subjects')->where(['unit_id' => $l->unit, 'level' => $l->level])->exists()) {
+                        auth()->setUser($hq);
+                        \App\ClassSubjects::apply([[(int) $l->unit, (int) $l->level]], \App\ClassSubjects::curriculum((string) $l->level_code));
+                    }
                 }
                 auth()->setUser($user);
                 app(Education::class)->beginChunk();
