@@ -18,7 +18,7 @@
 @elseif($canWrite && App\Content::editable($row))
 <div id="video-upload" data-id="{{ $row->id }}" data-title="{{ $row->title }}" class="vd-up"><label>Video file<input type="file" accept="video/*"></label><progress hidden></progress><p role="status" class="muted">The file goes straight to the video storage.</p></div>
 @if($row->video_id)<form method="post" action="/content/video/{{ $row->id }}/refresh">@csrf<button class="btn btn-secondary btn-sm"><x-icon name="rotate-ccw"/>Check again</button></form>@endif
-<script defer src="/vendor/tus/tus.min.js"></script><script defer src="/lesson.js"></script>
+<script defer src="/vendor/tus/tus.min.js"></script><script defer src="/lesson.js?v={{ filemtime(public_path('lesson.js')) }}"></script>
 @endif
 @endif
 <div class="rich ln-body">{!! $row->body !!}</div>

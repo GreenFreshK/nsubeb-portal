@@ -122,6 +122,6 @@
 </aside>
 </div>
 </div>
-@if($isVideo && $player)<script defer src="/vendor/playerjs/player-0.1.0.min.js"></script>@endif<script defer src="/lesson.js"></script>
+@if($isVideo && $player)<script defer src="/vendor/playerjs/player-0.1.0.min.js"></script>@endif<script defer src="/lesson.js?v={{ filemtime(public_path('lesson.js')) }}"></script>
 @include('questions._math')
 @endsection

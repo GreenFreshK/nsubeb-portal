@@ -12,5 +12,5 @@
 @foreach(json_decode($x->files ?? '[]', true) ?: [] as $f)<label class="check"><input type="checkbox" name="drop[]" value="{{ $f['id'] }}">Remove {{ $f['name'] }}</label>@endforeach
 <div class="ba-foot"><span class="muted">"Check your understanding" links to practice of the same week by itself.</span><button class="btn btn-success"><x-icon name="check"/>Save the draft</button></div></form>
 <x-modal id="lesson-picture" title="Add a picture"><label>Picture<input type="file" accept="image/png,image/jpeg,image/webp"></label><label>Describe it in words<input type="text" maxlength="200"></label><p role="alert" class="field-error"></p><button type="button" data-put>Add</button></x-modal>
-@include('questions._math')<script defer src="/vendor/quill/quill.js"></script><script defer src="/lesson.js"></script>
+@include('questions._math')<script defer src="/vendor/quill/quill.js"></script><script defer src="/lesson.js?v={{ filemtime(public_path('lesson.js')) }}"></script>
 @endsection
