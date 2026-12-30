@@ -62,6 +62,18 @@ class AcademicCalendar
         return DB::table('catalog')->where(['type' => 'session', 'active' => 1])->where('starts', '<=', $day)->where('ends', '>=', $day)->orderByDesc('starts')->first();
     }
 
+    /**
+     * Dated terms for a choice of term, newest first, each with the name of its session (a term name alone, such as
+     * "First Term", is the same in every session). Only sessions of the calendar (code 2025-2026), never rows that
+     * tests left behind.
+     */
+    public static function datedTerms()
+    {
+        return DB::table('catalog as t')->join('catalog as s', 's.id', '=', 't.parent_id')
+            ->where(['t.type' => 'term', 't.active' => 1, 's.type' => 'session', 's.active' => 1])->whereNotNull('t.starts')->where('s.code', 'regexp', '^[0-9]{4}-[0-9]{4}$')
+            ->orderByDesc('t.starts')->get(['t.*', 's.name as session_name']);
+    }
+
     public static function termForDay(string $day, ?int $session = null)
     {
         return DB::table('catalog')->where(['type' => 'term', 'active' => 1])->when($session, fn ($q) => $q->where('parent_id', $session))

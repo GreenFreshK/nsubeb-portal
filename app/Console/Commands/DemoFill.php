@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\DB;
  */
 class DemoFill extends Command
 {
-    protected $signature = 'nsubeb:demo-fill {--lgea= : Only this local government, for example LGEA-LAFIA} {--zones=5 : Wards in each local government that get schools} {--real : Fill the real schools of the NSUBEB list instead}';
+    protected $signature = 'nsubeb:demo-fill {--lgea= : Only this local government, for example LGEA-LAFIA} {--zones=5 : Wards in each local government that get schools} {--real : Fill the real schools of the NSUBEB list instead} {--per-lgea= : With --real, fill at most this many more schools in each local government} {--one-session : With --real, only the classes of the current session, no promotion}';
 
     protected $description = 'Add sample schools, staff and learners for the statistics (development only)';
 
@@ -33,12 +33,27 @@ class DemoFill extends Command
 
     public function handle(): int
     {
-        if ($why = DemoSeed::guardEnvironment()) {
+        // The online demonstration (config/demo.php) may fill its real schools with sample people; nothing else here.
+        if (($why = DemoSeed::guardEnvironment()) && ! ($this->option('real') && config('demo.site'))) {
             $this->error($why);
 
             return 1;
         }
         $hq = User::where('email', 'hq.admin'.DemoSeed::DOMAIN)->first();
+        // One session only (owner, 30 December 2026, for the online demonstration): the learners are placed in the
+        // classes of the current session, with no promotion into a next one.
+        if ($this->option('one-session')) {
+            $cur = \App\AcademicCalendar::current('session');
+            if (! $hq || ! $cur || $cur->status === 'closed' || ! $this->option('real')) {
+                $this->error('--one-session needs --real, the sample headquarters officer and an open current session.');
+
+                return 1;
+            }
+            auth()->setUser($hq->fresh());
+            $this->e = app(Education::class);
+
+            return $this->real($cur, null);
+        }
         $last = DB::table('catalog')->where(['type' => 'session', 'code' => '2025-2026'])->first();
         $now = DB::table('catalog')->where(['type' => 'session', 'code' => '2026-2027'])->first();
         if (! $hq || ! $last || ! $now || ! Promotion::begun($now) || $now->status === 'closed') {
@@ -120,11 +135,21 @@ class DemoFill extends Command
      * figures can be tried before the schools enter their own. Every person is tagged sample; staff get no Board
      * address. A school that already has people is left alone, so a stopped run is continued by running it again.
      */
-    private function real(object $last, object $now): int
+    private function real(object $last, ?object $now): int
     {
         $schools = DB::table('units as u')->join('school_profiles as p', 'p.unit_id', 'u.id')->join('units as l', 'l.id', 'u.parent_id')->join('classifications as c', 'c.id', 'u.classification_id')
             ->where(['u.kind' => 'school', 'u.active' => 1])->where('p.extra', 'like', '%"list":%')->when($this->option('lgea'), fn ($q, $c) => $q->where('l.code', $c))
-            ->whereNotExists(fn ($q) => $q->from('enrolments as e')->whereColumn('e.unit_id', 'u.id'))->orderBy('u.id')->get(['u.id', 'u.code', 'c.code as type']);
+            ->whereNotExists(fn ($q) => $q->from('enrolments as e')->whereColumn('e.unit_id', 'u.id'))->orderBy('u.id')->get(['u.id', 'u.code', 'c.code as type', 'l.code as lgea']);
+        // A few schools in every local government first, taken in turn, so that a stopped run still shows each of them.
+        if ($each = (int) $this->option('per-lgea')) {
+            $groups = $schools->groupBy('lgea')->map(fn ($g) => $g->take($each)->values());
+            $schools = collect();
+            for ($i = 0; $i < $each; $i++) {
+                $groups->each(function ($g) use ($i, $schools) {
+                    isset($g[$i]) && $schools->push($g[$i]);
+                });
+            }
+        }
         $this->line($schools->count().' school(s) to fill.');
         $done = 0;
         foreach ($schools as $s) {
@@ -137,7 +162,7 @@ class DemoFill extends Command
         return 0;
     }
 
-    private function fillReal(int $unit, string $code, string $type, object $last, object $now): void
+    private function fillReal(int $unit, string $code, string $type, object $last, ?object $now): void
     {
         mt_srand(crc32($code));
         $this->e->beginChunk();
@@ -146,13 +171,19 @@ class DemoFill extends Command
         DB::table('catalog')->where('id', $last->id)->update(['status' => 'open']);
         $levels = Standards::classLevels($unit)->values();
         $girls = mt_rand(40, 58);
-        $size = mt_rand(4, 9);
+        // One session (the online demonstration): fuller classes, placed from the first day of the session, and no
+        // promotion. Otherwise last session's classes, then promotion into this one.
+        $size = $now ? mt_rand(4, 9) : mt_rand(12, 24);
+        $starts = $now ? '2025-09-15' : substr((string) ($last->starts ?: '2025-09-15'), 0, 10);
         $classes = [];
         foreach ($levels as $n => $level) {
             $class = ClassArms::group($unit, $level, null, (int) $last->id, true);
-            $classes[(int) $class->id] = $this->learners($unit, (int) $class->id, max(3, $size + mt_rand(-2, 3)), $girls, $this->born('primary', $n) - 1, '2025-09-15');
+            $classes[(int) $class->id] = $this->learners($unit, (int) $class->id, max(3, $size + mt_rand(-2, 3)), $girls, $this->born('primary', $n) - 1, $starts);
         }
         DB::table('catalog')->where('id', $last->id)->update(['status' => $last->status]);
+        if (! $now) {
+            return;
+        }
         $this->e->beginChunk();
         $this->decisions($unit, $classes, array_key_last($classes));
         $first = ClassArms::group($unit, $levels[0], null, (int) $now->id, true);

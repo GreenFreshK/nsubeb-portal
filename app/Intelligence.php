@@ -208,8 +208,10 @@ class Intelligence
         $day = $f['day'] ?? today()->toDateString();
         $from = $f['from'] ?? \Carbon\Carbon::parse($day)->subDays($layout['period'])->toDateString();
         app(Education::class)->check($from <= $day && \Carbon\Carbon::parse($from)->diffInDays($day) <= 400, 'Choose a period of at most 400 days ending on the date.');
-        $terms = DB::table('catalog')->where(['type' => 'term', 'active' => 1])->whereNotNull('starts')->orderByDesc('starts')->get();
-        $term = $terms->firstWhere('id', $f['term'] ?? 0) ?? $terms->first(fn ($t) => $t->starts <= $day && $t->ends >= $day);
+        $terms = \App\AcademicCalendar::datedTerms();
+        // Between terms (a holiday) the current term is shown, not nothing.
+        $term = $terms->firstWhere('id', $f['term'] ?? 0) ?? $terms->first(fn ($t) => $t->starts <= $day && $t->ends >= $day)
+            ?? $terms->firstWhere('id', (int) (\App\AcademicCalendar::current('term')->id ?? 0));
         $ctx = compact('day', 'from', 'term');
         $groups = array_slice(self::groups($unit, $f), 0, Ops::policy($unit, 'intelligence_rows'));
         $codes = $layout['indicators'];

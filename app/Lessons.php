@@ -262,7 +262,7 @@ class Lessons
         $d = $r->validate(['unit' => 'nullable|integer', 'term' => 'nullable|integer', 'export' => 'nullable|in:xlsx,pdf']);
         $unit = (int) ($d['unit'] ?? $units->keys()->first());
         abort_unless($units->has($unit), 403);
-        $terms = DB::table('catalog')->where(['type' => 'term', 'active' => 1])->whereNotNull('starts')->orderByDesc('starts')->get();
+        $terms = \App\AcademicCalendar::datedTerms();
         $term = $terms->firstWhere('id', $d['term'] ?? 0) ?? $terms->first(fn ($t) => $t->starts <= today()->toDateString() && $t->ends >= today()->toDateString()) ?? $terms->first();
         $this->e->check((bool) $term, 'No dated term exists yet.');
         [$rows, $week] = self::coverage($unit, $term);

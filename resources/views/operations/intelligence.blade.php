@@ -5,7 +5,7 @@
 <h1>{{ $layout['title'] }}</h1>
 <form class="card" method="get"><div class="grid"><label>Unit<select name="unit">@foreach($units as $u)<option value="{{ $u->id }}" @selected($u->id==$unit)>{{ $u->name }}</option>@endforeach</select></label>
 <label>As of<input type="date" name="day" value="{{ $day }}" max="{{ today()->toDateString() }}"></label><label>Period from<input type="date" name="from" value="{{ $from }}"></label>
-<label>Term<select name="term"><option value="">Term containing the date</option>@foreach($terms as $t)<option value="{{ $t->id }}" @selected($term && $t->id==$term->id)>{{ $t->name }}</option>@endforeach</select></label>
+<label>Term<select name="term"><option value="">Term containing the date</option>@foreach($terms as $t)<option value="{{ $t->id }}" @selected($term && $t->id==$term->id)>{{ $t->name }}, {{ $t->session_name }}</option>@endforeach</select></label>
 <label>School classification<select name="classification"><option value="">All</option>@foreach($classifications as $c)<option value="{{ $c->id }}" @selected(($f['classification']??0)==$c->id)>{{ $c->name }}</option>@endforeach</select></label></div>
 <button>Show</button> <button name="export" value="xlsx">Excel</button> <button name="export" value="pdf">PDF</button></form>
 <p>Period {{ $from }} to {{ $day }}. Term: {{ $term->name ?? 'none' }}. Each figure shows its numerator and denominator. Percentages are rounded to one decimal place.</p>
